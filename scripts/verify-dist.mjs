@@ -16,8 +16,18 @@ function assertFile(relPath, validator) {
 }
 
 // 1. Required routes & static files
-const indexHtml = assertFile('index.html');
-assertFile('404.html');
+const htmlPages = [
+  'index.html',
+  'services/index.html',
+  'auto-body/index.html',
+  '404.html',
+];
+
+const pageContents = {};
+for (const page of htmlPages) {
+  pageContents[page] = assertFile(page);
+}
+
 assertFile('CNAME', (c) => {
   if (c.trim() !== 'pcsautomotive.com') {
     errors.push(`dist/CNAME must equal "pcsautomotive.com", got "${c.trim()}"`);
@@ -30,68 +40,79 @@ assertFile('robots.txt', (c) => {
   }
 });
 assertFile('llms.txt', (c) => {
-  if (!c.includes('13920 Triskett Rd') || !c.includes('13801 Triskett Rd')) {
-    errors.push('dist/llms.txt missing Triskett Rd addresses');
+  if (!c.includes('13920 Triskett Rd') || !c.includes('13801 Triskett Rd') || !c.includes('/auto-body/')) {
+    errors.push('dist/llms.txt missing Triskett Rd addresses or /auto-body/ link');
   }
 });
 assertFile('sitemap-index.xml');
+assertFile('sitemap-0.xml', (c) => {
+  if (!c.includes('https://pcsautomotive.com/services/') || !c.includes('https://pcsautomotive.com/auto-body/')) {
+    errors.push('dist/sitemap-0.xml missing /services/ or /auto-body/ URLs');
+  }
+});
 assertFile('favicon.ico');
 assertFile('favicon-32x32.png');
 assertFile('apple-touch-icon.png');
 assertFile('site.webmanifest');
 assertFile('og-image.jpg');
 
-// 2. Inspect HTML content, JSON-LD, local assets, and typos
-if (indexHtml) {
-  if (/deductables/i.test(indexHtml)) {
-    errors.push('Found legacy typo "deductables" in dist/index.html');
+// 2. Inspect every HTML page for typos, JSON-LD validity, and local asset/link integrity
+const forbiddenLegacyTypos = /\b(deductables|collison|comeplete\s+tune|qualityn|serivce|uncoating)\b/i;
+const totalRefs = new Set();
+let webpCount = 0;
+
+for (const [page, html] of Object.entries(pageContents)) {
+  if (!html) continue;
+
+  const typoMatch = html.match(forbiddenLegacyTypos);
+  if (typoMatch) {
+    errors.push(`Found forbidden legacy typo "${typoMatch[0]}" in dist/${page}`);
   }
 
   // Verify JSON-LD structured data parses cleanly
-  const jsonLdMatches = [...indexHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  const jsonLdMatches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   if (jsonLdMatches.length === 0) {
-    errors.push('No JSON-LD structured data found in dist/index.html');
+    errors.push(`No JSON-LD structured data found in dist/${page}`);
   } else {
     for (const match of jsonLdMatches) {
       try {
         const parsed = JSON.parse(match[1]);
         const serialized = JSON.stringify(parsed);
         if (!serialized.includes('+1-216-251-3130') || !serialized.includes('+1-216-251-4242')) {
-          errors.push('JSON-LD missing expected shop phone numbers');
+          errors.push(`JSON-LD missing shop phone numbers in dist/${page}`);
         }
       } catch (err) {
-        errors.push(`Invalid JSON-LD block: ${err.message}`);
+        errors.push(`Invalid JSON-LD block in dist/${page}: ${err.message}`);
       }
     }
   }
 
-  // Verify all local href/src/srcset assets exist in dist/
-  const assetRefs = new Set();
-  for (const m of indexHtml.matchAll(/(?:src|href)="(\/[^"#?]+)"/g)) {
-    assetRefs.add(m[1]);
+  // Verify all local href/src/srcset references exist in dist/
+  const refs = new Set();
+  for (const m of html.matchAll(/(?:src|href)="(\/[^"#?]*)"/g)) {
+    refs.add(m[1]);
   }
-  for (const m of indexHtml.matchAll(/srcset="([^"]+)"/g)) {
+  for (const m of html.matchAll(/srcset="([^"]+)"/g)) {
     for (const part of m[1].split(',')) {
       const url = part.trim().split(/\s+/)[0];
-      if (url && url.startsWith('/')) assetRefs.add(url);
+      if (url && url.startsWith('/')) refs.add(url);
     }
   }
 
-  let webpOrAvifCount = 0;
-  for (const ref of assetRefs) {
+  for (const ref of refs) {
+    totalRefs.add(ref);
     if (ref === '/') continue;
-    const target = path.join(distDir, ref);
-    if (!fs.existsSync(target)) {
-      errors.push(`Broken local asset/link in dist/index.html: ${ref}`);
+    const directTarget = path.join(distDir, ref);
+    const indexTarget = path.join(distDir, ref, 'index.html');
+    if (!fs.existsSync(directTarget) && !fs.existsSync(indexTarget)) {
+      errors.push(`Broken local asset/link in dist/${page}: ${ref}`);
     }
-    if (/\.(webp|avif)$/i.test(ref)) webpOrAvifCount++;
+    if (/\.webp$/i.test(ref)) webpCount++;
   }
+}
 
-  if (webpOrAvifCount === 0) {
-    errors.push('Expected optimized AVIF/WebP assets in dist/index.html, found none');
-  }
-
-  console.log(`Checked ${assetRefs.size} local asset/link references (${webpOrAvifCount} AVIF/WebP variants).`);
+if (webpCount === 0) {
+  errors.push('Expected optimized WebP assets in dist HTML, found none');
 }
 
 if (errors.length > 0) {
@@ -100,4 +121,6 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log('Verification PASSED: All routes, SEO artifacts, JSON-LD, and optimized assets are valid.');
+console.log(
+  `Verification PASSED: Checked ${htmlPages.length} pages and ${totalRefs.size} unique local references (${webpCount} WebP references).`
+);

@@ -24,9 +24,10 @@ Edit **`src/data/business.json`** directly on GitHub (click the pencil icon → 
 
 ## How to Swap Logos
 
-Replace either file in `src/assets/brand/` keeping the same filename:
-- `src/assets/brand/pcsauto-banner.png` — Horizontal navigation banner
-- `src/assets/brand/pcsauto-logo.png` — Circular badge logo
+Replace files in `src/assets/brand/` keeping the same filename:
+- `src/assets/brand/pcsauto-logo.png` — Circular badge logo (header & footer)
+- `src/assets/brand/pcsauto-wordmark.png` — Expanded horizontal `PCS AUTOMOTIVE / WHERE QUALITY AND SERVICE MEET` wordmark (header)
+- `src/assets/brand/pcsauto-banner.png` — Full combined banner reference asset
 
 ---
 

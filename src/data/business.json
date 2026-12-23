@@ -8,6 +8,8 @@
   "email": "pcsauto1@gmail.com",
   "facebookUrl": "https://www.facebook.com/PCS-Automotive-118290299566860",
   "mapEmbedUrl": "https://www.google.com/maps/d/embed?mid=1e1clh1ai4mJ1Phwax7u_p7PvtxDP0K98",
+  "dropOffNote": "Walk-ins limited — drop-off recommended",
+  "loanerFootnote": "Full coverage insurance required for loaner vehicles; subject to availability. Final pricing confirmed upon inspection.",
   "hours": {
     "summary": "Mon – Fri: 7:30 AM – 5:00 PM",
     "weekend": "Sat – Sun: Closed",
@@ -17,7 +19,7 @@
   },
   "locations": {
     "autoRepair": {
-      "name": "PCS Automotive (Auto Repair)",
+      "name": "PCS Automotive (Mechanic Shop)",
       "shortLabel": "Auto Shop",
       "street": "13920 Triskett Rd",
       "cityStateZip": "Cleveland, OH 44111",
@@ -29,7 +31,7 @@
       "lng": -81.7891
     },
     "autoBody": {
-      "name": "PCS Auto Body (Collision & Frame Shop)",
+      "name": "PCS Auto Body & Detailing",
       "shortLabel": "Body Shop",
       "street": "13801 Triskett Rd",
       "cityStateZip": "Cleveland, OH 44111",
@@ -43,45 +45,47 @@
   },
   "highlights": [
     {
-      "label": "Free Diagnostics",
-      "detail": "All diagnostics, estimates & inspections are FREE"
+      "label": "Free Diagnostics & Estimates",
+      "detail": "Honest mechanical inspections & collision estimates at no charge"
     },
     {
-      "label": "50 Free Loaner Cars",
-      "detail": "Available with qualifying insurance coverage"
+      "label": "Free Loaner Cars*",
+      "detail": "Available while your vehicle is in our shop (full coverage required)"
     },
     {
-      "label": "Free Tire Plugs",
-      "detail": "Plus full tire service & complete mechanical care"
+      "label": "Undercoating & Detailing",
+      "detail": "Ohio road-salt rust protection plus inside & outside detailing"
     },
     {
-      "label": "Deductible Coverage",
-      "detail": "We cover deductibles on qualifying body shop repairs"
+      "label": "Two Triskett Rd Shops",
+      "detail": "Dedicated mechanical, fleet, collision & frame bays under one name"
     }
   ],
   "services": {
     "autoRepair": {
       "heading": "Complete Automotive Repair",
-      "intro": "With our fast turnaround times and affordable pricing, we are the choice for all of your auto repair needs. Call us today!",
+      "intro": "With fast turnaround times and honest pricing, our Mechanic Shop handles everyday maintenance, major repairs, and commercial fleets. Walk-ins are limited — drop-off is recommended.",
       "items": [
-        "All diagnostics and inspections are FREE",
-        "50 FREE loaner cars available (with insurance)",
-        "Oil changes, brakes, shocks, tune-ups, exhaust, A/C & heating — even tires!",
-        "FREE tire plugs",
-        "Wheelchair-lift vehicles, box trucks, and fleet vehicles — visit us today!",
-        "Towing available upon request"
+        "FREE diagnostics & inspections",
+        "Oil changes (standard & full synthetic) & preventative maintenance",
+        "Brakes, rotors, shocks, struts, CV axles & hub bearings",
+        "Tires, tire rotations, alignments & FREE tire plugs",
+        "Transmission repair, complete tune-ups, exhaust, A/C & heating",
+        "Wheelchair-lift vehicles, box trucks & commercial fleet service",
+        "Free loaner cars available* & towing available upon request"
       ]
     },
     "autoBody": {
-      "heading": "Body Shop & Collision Center",
-      "intro": "From minor dents to full structural frame restoration, our dedicated Triskett Road body shop gets your vehicle looking factory-new.",
+      "heading": "Auto Body, Undercoating & Detailing",
+      "intro": "From minor fender benders to full structural frame restoration, Ohio road-salt undercoating, and showroom-level inside & outside detailing.",
       "items": [
-        "Complete collision repair",
-        "We cover deductibles",
+        "Complete collision repair for all makes & models",
+        "Full structural frame shop & precision paint refinishing",
+        "Insurance claim support & deductible options on qualifying repairs",
+        "Undercoating — Ohio road-salt & undercarriage rust protection",
+        "Inside & outside detailing for cars & trucks",
         "FREE estimates & inspections",
-        "Auto detailing",
-        "Full frame shop",
-        "FREE loaner cars available"
+        "Free loaner cars available*"
       ]
     }
   }

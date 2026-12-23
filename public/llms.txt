@@ -1,27 +1,35 @@
 # PCS Automotive Inc. & PCS Auto Body
 
-> Complete automotive repair, collision repair, frame shop, auto detailing, and commercial fleet/wheelchair-lift service on Triskett Road in Cleveland, Ohio (Kamm's Corners / West Park). Where Quality and Service Meet.
+> Complete automotive repair, collision repair, structural frame shop, Ohio road-salt undercoating, inside & outside detailing, and commercial fleet/wheelchair-lift service on Triskett Road in Cleveland, Ohio (Kamm's Corners / West Park). Where Quality and Service Meet.
+
+## Website Pages
+- Home: https://pcsautomotive.com/
+- Complete Automotive Services: https://pcsautomotive.com/services/
+- PCS Auto Body, Undercoating & Detailing: https://pcsautomotive.com/auto-body/ (also canonical destination for pcsautobody.com)
 
 ## Locations & Contact
-- **PCS Automotive (Complete Auto Repair)**: 13920 Triskett Rd, Cleveland, OH 44111 — Phone: (216) 251-3130
-- **PCS Auto Body (Collision & Frame Shop)**: 13801 Triskett Rd, Cleveland, OH 44111 — Phone: (216) 251-4242
+- **PCS Automotive (Mechanic Shop)**: 13920 Triskett Rd, Cleveland, OH 44111 — Phone: (216) 251-3130
+- **PCS Auto Body & Detailing**: 13801 Triskett Rd, Cleveland, OH 44111 — Phone: (216) 251-4242
 - **Email**: pcsauto1@gmail.com
 - **Hours**: Monday – Friday, 7:30 AM – 5:00 PM (Closed Saturday & Sunday)
-- **Website**: https://pcsautomotive.com/
+- **Scheduling Note**: Walk-ins limited — drop-off recommended
 - **Facebook**: https://www.facebook.com/PCS-Automotive-118290299566860
 
-## Complete Automotive Repair (13920 Triskett Rd)
+## Mechanic Shop Services (13920 Triskett Rd)
 - Free diagnostics and inspections
-- 50 free loaner cars available (with insurance)
-- Oil changes, brakes, shocks, tune-ups, exhaust, A/C & heating, and tires
-- Free tire plugs
+- Standard & full synthetic oil changes and preventative maintenance
+- Brakes, pads & rotors (cars & trucks), shocks, struts, CV axles, and hub bearings
+- Tires, tire rotations, wheel alignments, and free tire plugs
+- Transmission repair, complete tune-ups, batteries, cooling system drain & fill, exhaust, heating & A/C
 - Wheelchair-lift vehicles, box trucks, and commercial fleet vehicles
-- Towing available upon request
+- Free loaner cars available (full coverage insurance required; subject to availability)
+- Towing and pick-up/drop-off available upon request
 
-## Auto Body & Collision Shop (13801 Triskett Rd)
-- Full collision repair
-- Deductible coverage / assistance available
+## Body Shop, Undercoating & Detailing (13801 Triskett Rd)
+- Complete collision repair for all makes and models
+- Full structural frame shop and precision auto body paint
+- Insurance claim coordination and deductible options on qualifying repairs
+- Undercoating (Northeast Ohio road-salt & undercarriage rust protection)
+- Inside & outside detailing for cars, SUVs, and trucks
 - Free estimates and inspections
-- Auto detailing
-- Frame shop
-- Free loaner cars available
+- Free loaner cars available (full coverage insurance required; subject to availability)

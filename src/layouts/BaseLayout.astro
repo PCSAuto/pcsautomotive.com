@@ -6,6 +6,7 @@ import '@fontsource/barlow-condensed/800.css';
 import '@/styles/global.css';
 
 import business from '@/data/business.json';
+import type { FaqItem } from '@/data/services';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import MobileActionBar from '@/components/MobileActionBar.astro';
@@ -15,12 +16,16 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  breadcrumbs?: Array<{ name: string; url: string }>;
+  faqs?: FaqItem[];
 }
 
 const {
   title = `${business.name} | Cleveland Auto Repair & Collision Body Shop`,
-  description = 'Complete automotive repair and collision body shop on Triskett Rd in Cleveland, OH (44111). Free diagnostics & estimates, 50 free loaner cars with insurance, free tire plugs, frame shop, and fleet/wheelchair-lift service.',
+  description = 'Complete automotive repair, collision body shop, undercoating, and inside & outside detailing on Triskett Rd in Cleveland, OH (44111). Free diagnostics & estimates, free loaner cars available, and fleet service.',
   noindex = false,
+  breadcrumbs = [],
+  faqs = [],
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, business.siteUrl).toString();
@@ -60,7 +65,7 @@ const ogImageUrl = `${business.siteUrl}/og-image.jpg`;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <SeoSchema />
+    <SeoSchema breadcrumbs={breadcrumbs} faqs={faqs} />
   </head>
   <body class="bg-pcs-black text-gray-900 antialiased pb-16 md:pb-0">
     <a

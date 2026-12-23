@@ -97,4 +97,4 @@ When you are ready to route DNS and redirects through **Cloudflare**:
 4. Update the 2 Nameservers in Squarespace Domains to the Cloudflare nameservers.
 5. *(Optional — Legacy Domain Consolidation)* Add **`pcsautobody.com`** (currently on IONOS `ui-dns`) to Cloudflare and create a **Single Redirect Rule** (`301 Permanent Redirect`):
    - Match: `http.host in {"pcsautobody.com" "www.pcsautobody.com"}`
-   - Target: `https://pcsautomotive.com/` (or `https://pcsautomotive.com/#services` / future `/auto-body/` page)
+   - Target: `https://pcsautomotive.com/auto-body/` (dedicated PCS Auto Body landing page)

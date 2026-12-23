@@ -1,0 +1,424 @@
+---
+import { Picture } from 'astro:assets';
+import {
+  Phone,
+  Clock,
+  ShieldCheck,
+  Sparkles,
+  Wrench,
+  Car,
+  BadgeCheck,
+  CircleCheck,
+  Navigation,
+  ArrowRight,
+  ChevronDown,
+  Truck,
+} from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroSlideshow from '@/components/HeroSlideshow.astro';
+import LocationsSection from '@/components/LocationsSection.astro';
+import business from '@/data/business.json';
+import { autoBodyFaqs } from '@/data/services';
+import { getGalleryPhotos } from '@/lib/gallery';
+
+const allPhotos = getGalleryPhotos();
+const bodyPhotos = allPhotos.filter(
+  (p) => p.category === 'auto-body' || p.filename.includes('auto-body')
+);
+
+const collisionCapabilities = [
+  {
+    icon: ShieldCheck,
+    title: 'Complete Collision Repair',
+    description:
+      'Minor dents, bumper replacements, panel repair, and major accident restoration for all makes and models — with fast turnaround so your vehicle does not sit around waiting.',
+  },
+  {
+    icon: Wrench,
+    title: 'Full Structural Frame Shop',
+    description:
+      'In-house frame straightening and precision structural alignment performed on dedicated Triskett Road frame equipment to restore factory safety standards.',
+  },
+  {
+    icon: Sparkles,
+    title: 'Precision Auto Body Paint',
+    description:
+      'Color-matched refinishing, seamless blending, and clear-coat finishing designed to bring back a factory-fresh look.',
+  },
+  {
+    icon: BadgeCheck,
+    title: 'Insurance & Deductible Support',
+    description:
+      'We work directly with all major insurance carriers. Under Ohio law, you choose your body shop — ask our estimators about deductible assistance options on qualifying claims.',
+  },
+  {
+    icon: Car,
+    title: 'Free Loaner Cars Available*',
+    description:
+      'Do not let a collision leave you stranded, even if your policy does not include rental coverage. Free loaner vehicles are available with full-coverage insurance.',
+  },
+  {
+    icon: Truck,
+    title: 'Free Estimates & Towing Support',
+    description:
+      'All collision estimates and inspections are 100% free with zero obligation, and towing is available upon request if your vehicle is not drivable.',
+  },
+];
+
+const repairSteps = [
+  {
+    step: '01',
+    title: 'Free Estimate & Inspection',
+    detail:
+      'Call (216) 251-4242 or stop by 13801 Triskett Rd Mon–Fri 7:30 AM – 5:00 PM for a transparent, no-obligation damage assessment.',
+  },
+  {
+    step: '02',
+    title: 'Insurance & Loaner Setup',
+    detail:
+      'We coordinate directly with your insurance company and set you up with a free loaner car* so your week stays on schedule.',
+  },
+  {
+    step: '03',
+    title: 'Body, Frame & Paint Work',
+    detail:
+      'Our staffed Triskett Road body and frame technicians complete structural repairs, panel replacement, and precision paint matching quickly.',
+  },
+  {
+    step: '04',
+    title: 'Final Quality Check & Finish',
+    detail:
+      'Every vehicle undergoes a thorough fit-and-finish inspection and cleanup before handoff — and our mechanical shop is right across the street if mechanical work is needed too.',
+  },
+];
+
+const breadcrumbs = [
+  { name: 'Home', url: `${business.siteUrl}/` },
+  { name: 'PCS Auto Body', url: `${business.siteUrl}/auto-body/` },
+];
+---
+
+<BaseLayout
+  title="PCS Auto Body | Collision Repair, Frame Shop, Undercoating & Detailing — Cleveland, OH"
+  description="PCS Auto Body at 13801 Triskett Rd in Cleveland, OH (44111). Complete collision repair, frame shop, auto body paint, Ohio road-salt undercoating, inside & outside detailing, free estimates, and free loaner cars available."
+  breadcrumbs={breadcrumbs}
+  faqs={autoBodyFaqs}
+>
+  <!-- AUTO BODY HERO -->
+  <section id="top" class="pcs-mesh-bg relative overflow-hidden text-white">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-6">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-pcs-red/40 bg-pcs-red/15 px-3 py-1 text-xs font-bold uppercase tracking-widest text-pcs-red-light">
+              <ShieldCheck class="h-3.5 w-3.5" aria-hidden="true" />
+              <span>PCS Auto Body &bull; 13801 Triskett Rd</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-pcs-chrome">
+              <span>Free Estimates &amp; Inspections</span>
+            </span>
+          </div>
+
+          <h1 class="mt-5 font-display text-5xl font-extrabold uppercase leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-7xl">
+            Collision Repair, <span class="text-pcs-red-light">Frame Shop</span> &amp; Detailing
+          </h1>
+
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-gray-300 sm:text-lg">
+            Dedicated Cleveland collision center, structural frame shop, <strong class="text-white">Ohio road-salt undercoating</strong>, and <strong class="text-white">inside &amp; outside detailing</strong> — backed by fast turnaround times and free loaner cars available*.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3.5 sm:flex-row">
+            <a
+              href={business.locations.autoBody.phoneHref}
+              class="group flex flex-1 items-center justify-between gap-4 rounded-xl bg-pcs-red px-5 py-3.5 text-white shadow-lg shadow-pcs-red/30 transition hover:bg-pcs-red-dark"
+            >
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-white/85">
+                  Body Shop &bull; 13801 Triskett Rd
+                </p>
+                <p class="mt-0.5 whitespace-nowrap font-display text-2xl font-extrabold tracking-wide sm:text-3xl">
+                  {business.locations.autoBody.phoneDisplay}
+                </p>
+              </div>
+              <span class="shrink-0 rounded-full bg-white/15 p-2.5 transition group-hover:bg-white/25">
+                <Phone class="h-5 w-5" aria-hidden="true" />
+              </span>
+            </a>
+            <a
+              href={business.locations.autoBody.directionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-pcs-chrome/25 bg-pcs-charcoal px-5 py-4 text-sm font-bold uppercase tracking-wider text-white transition hover:border-pcs-red hover:bg-pcs-gunmetal"
+            >
+              <Navigation class="h-4 w-4 text-pcs-red-light" aria-hidden="true" />
+              <span>13801 Triskett Map</span>
+            </a>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-gray-300">
+            <span class="inline-flex items-center gap-2">
+              <Clock class="h-4 w-4 text-pcs-red-light" aria-hidden="true" />
+              <span>{business.hours.summary}</span>
+            </span>
+            <a
+              href="#undercoating-detailing"
+              class="inline-flex items-center gap-1.5 font-semibold text-white underline decoration-pcs-red decoration-2 underline-offset-4 transition hover:text-pcs-red-light"
+            >
+              <span>Undercoating &amp; Detailing</span>
+              <ArrowRight class="h-4 w-4 text-pcs-red-light" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <HeroSlideshow photos={bodyPhotos.length > 0 ? bodyPhotos : allPhotos} />
+        </div>
+      </div>
+    </div>
+    <div class="pcs-pinstripe" aria-hidden="true"></div>
+  </section>
+
+  <!-- COLLISION & FRAME SHOP CAPABILITIES -->
+  <section class="bg-pcs-light py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="mx-auto max-w-3xl text-center">
+        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-pcs-red">
+          <ShieldCheck class="h-4 w-4" aria-hidden="true" />
+          <span>13801 Triskett Rd &bull; Cleveland, OH 44111</span>
+        </span>
+        <h2 class="mt-2 font-display text-4xl font-extrabold uppercase tracking-tight text-pcs-black sm:text-5xl">
+          Full-Service Collision Center
+        </h2>
+        <p class="mt-3 text-base text-gray-600 sm:text-lg">
+          Whether you are filing an insurance claim or paying out of pocket, our body and frame bays get your vehicle restored cleanly and back on Cleveland roads fast.
+        </p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {collisionCapabilities.map((item) => {
+          const Icon = item.icon;
+          return (
+            <article class="flex flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-md transition hover:border-pcs-red/40 hover:shadow-lg">
+              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-pcs-red/10 text-pcs-red">
+                <Icon class="h-6 w-6" aria-hidden="true" />
+              </div>
+              <h3 class="mt-4 font-display text-2xl font-extrabold uppercase tracking-wide text-pcs-black">
+                {item.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-gray-600">
+                {item.description}
+              </p>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- UNDERCOATING & INSIDE/OUTSIDE DETAILING FEATURE SECTION -->
+  <section id="undercoating-detailing" class="bg-pcs-charcoal py-16 text-white sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="mx-auto max-w-3xl text-center">
+        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-pcs-red-light">
+          <Sparkles class="h-4 w-4" aria-hidden="true" />
+          <span>Stop Ohio Road Salt &bull; Protect Your Investment</span>
+        </span>
+        <h2 class="mt-2 font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl">
+          Undercoating &amp; Inside/Outside Detailing
+        </h2>
+        <p class="mt-3 text-base text-gray-300 sm:text-lg">
+          Northeast Ohio road salt eats frames, rockers, and paint fast — and tunnel washes do not touch what sits underneath. Our 13801 Triskett Rd body and detailing bays handle complete protection and deep cleaning under one roof.
+        </p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <!-- Undercoating Card -->
+        <article class="flex flex-col rounded-2xl border border-white/15 bg-pcs-black p-8 shadow-xl">
+          <span class="inline-block w-fit rounded bg-pcs-red px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
+            Ohio Winter &amp; Rust Protection
+          </span>
+          <h3 class="mt-4 font-display text-3xl font-extrabold uppercase tracking-wide text-white sm:text-4xl">
+            Undercoating
+          </h3>
+          <p class="mt-3 text-base leading-relaxed text-gray-300">
+            Protect your frame, rocker panels, floor pans, and underbody components from corrosive Cleveland winter brine and road salt before rust takes hold.
+          </p>
+          <ul class="mt-6 space-y-3 text-sm text-gray-200">
+            <li class="flex items-start gap-2.5">
+              <CircleCheck class="mt-0.5 h-5 w-5 shrink-0 text-pcs-red-light" aria-hidden="true" />
+              <span>Thorough undercarriage inspection &amp; protective coating for cars, SUVs, and trucks</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CircleCheck class="mt-0.5 h-5 w-5 shrink-0 text-pcs-red-light" aria-hidden="true" />
+              <span>Ideal before winter hits or as part of post-winter salt defense</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CircleCheck class="mt-0.5 h-5 w-5 shrink-0 text-pcs-red-light" aria-hidden="true" />
+              <span>Walk-ins limited — call to schedule drop-off &amp; confirm quote based on vehicle size</span>
+            </li>
+          </ul>
+          <div class="mt-8 border-t border-white/10 pt-6">
+            <a
+              href={business.locations.autoBody.phoneHref}
+              class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-pcs-red px-5 py-3.5 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-pcs-red-dark"
+            >
+              <Phone class="h-4 w-4" aria-hidden="true" />
+              <span>Call for Undercoating Quote: {business.locations.autoBody.phoneDisplay}</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Detailing Card -->
+        <article class="flex flex-col rounded-2xl border border-white/15 bg-pcs-black p-8 shadow-xl">
+          <span class="inline-block w-fit rounded border border-pcs-chrome/40 bg-pcs-gunmetal px-3 py-1 text-xs font-bold uppercase tracking-wider text-pcs-chrome">
+            Cars, SUVs &amp; Trucks
+          </span>
+          <h3 class="mt-4 font-display text-3xl font-extrabold uppercase tracking-wide text-white sm:text-4xl">
+            Inside &amp; Outside Detailing
+          </h3>
+          <p class="mt-3 text-base leading-relaxed text-gray-300">
+            Restore that showroom shine inside and out with a full detail — perfect for post-winter salt and grime cleanup, family vehicles, or work trucks.
+          </p>
+          <ul class="mt-6 space-y-3 text-sm text-gray-200">
+            <li class="flex items-start gap-2.5">
+              <CircleCheck class="mt-0.5 h-5 w-5 shrink-0 text-pcs-red-light" aria-hidden="true" />
+              <span>Car Detailing (Inside &amp; Outside) — deep interior clean, exterior wash &amp; polish</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CircleCheck class="mt-0.5 h-5 w-5 shrink-0 text-pcs-red-light" aria-hidden="true" />
+              <span>Truck &amp; SUV Detailing (Inside &amp; Outside) — priced based on size &amp; condition</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CircleCheck class="mt-0.5 h-5 w-5 shrink-0 text-pcs-red-light" aria-hidden="true" />
+              <span>Walk-ins limited — drop-off recommended at 13801 Triskett Rd</span>
+            </li>
+          </ul>
+          <div class="mt-8 border-t border-white/10 pt-6">
+            <a
+              href={business.locations.autoBody.phoneHref}
+              class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-pcs-chrome/30 bg-pcs-gunmetal px-5 py-3.5 text-sm font-bold uppercase tracking-wider text-white transition hover:border-pcs-red hover:bg-pcs-red"
+            >
+              <Phone class="h-4 w-4" aria-hidden="true" />
+              <span>Schedule Detailing: {business.locations.autoBody.phoneDisplay}</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-STEP COLLISION PROCESS + BODY SHOP PHOTOS -->
+  <section class="bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="mx-auto max-w-3xl text-center">
+        <span class="text-xs font-bold uppercase tracking-widest text-pcs-red">
+          Simple, Stress-Free Claims
+        </span>
+        <h2 class="mt-2 font-display text-4xl font-extrabold uppercase tracking-tight text-pcs-black sm:text-5xl">
+          How Collision Repair Works at PCS
+        </h2>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {repairSteps.map((s) => (
+          <div class="rounded-2xl border border-gray-200 bg-pcs-light p-6">
+            <span class="font-display text-4xl font-extrabold text-pcs-red">
+              {s.step}
+            </span>
+            <h3 class="mt-2 font-display text-2xl font-bold uppercase text-pcs-black">
+              {s.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-600">{s.detail}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Body Shop Photo Strip -->
+      {bodyPhotos.length > 0 && (
+        <div class="mt-14">
+          <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <h3 class="font-display text-3xl font-extrabold uppercase text-pcs-black">
+                Inside 13801 Triskett Rd
+              </h3>
+              <p class="mt-1 text-sm text-gray-600">
+                Our dedicated collision, frame, and detailing facility.
+              </p>
+            </div>
+            <a
+              href="/services/"
+              class="inline-flex items-center gap-1.5 text-sm font-bold text-pcs-red hover:text-pcs-red-dark"
+            >
+              <span>Need Mechanical Repair Too? View All Services</span>
+              <ArrowRight class="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+
+          <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
+            {bodyPhotos.map((photo) => (
+              <figure class="overflow-hidden rounded-xl border border-gray-200 bg-pcs-black shadow">
+                <div class="aspect-[4/3] overflow-hidden">
+                  <Picture
+                    src={photo.image}
+                    formats={['webp']}
+                    fallbackFormat="jpg"
+                    width={640}
+                    widths={[480, 640]}
+                    sizes="(max-width: 640px) 100vw, 33vw"
+                    alt={photo.alt}
+                    class="h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption class="bg-pcs-charcoal px-4 py-3 font-display text-lg font-bold text-white">
+                  {photo.title}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- AUTO BODY FAQ ACCORDION -->
+  <section class="bg-pcs-light py-16 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <div class="text-center">
+        <span class="text-xs font-bold uppercase tracking-widest text-pcs-red">
+          Frequently Asked Questions
+        </span>
+        <h2 class="mt-2 font-display text-4xl font-extrabold uppercase tracking-tight text-pcs-black sm:text-5xl">
+          Collision, Insurance &amp; Detailing FAQs
+        </h2>
+      </div>
+
+      <div class="mt-10 space-y-3">
+        {autoBodyFaqs.map((faq, idx) => (
+          <details
+            open={idx === 0}
+            class="group rounded-xl border border-gray-200 bg-white shadow-sm open:border-pcs-red/40"
+          >
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-display text-xl font-bold text-pcs-black">
+              <span>{faq.question}</span>
+              <ChevronDown
+                class="h-5 w-5 shrink-0 text-pcs-red transition-transform group-open:rotate-180"
+                aria-hidden="true"
+              />
+            </summary>
+            <div class="border-t border-gray-100 px-6 py-4 text-sm leading-relaxed text-gray-700">
+              {faq.answer}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATIONS & DIRECTIONS (Highlighting 13801 Triskett Rd Body Shop First) -->
+  <LocationsSection
+    highlightShop="autoBody"
+    heading="Visit PCS Auto Body on Triskett Rd"
+    subtitle="Bring your vehicle straight to our dedicated Body Shop & Detailing facility at 13801 Triskett Rd — right across from our Mechanic Shop."
+  />
+</BaseLayout>

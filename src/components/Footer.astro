@@ -34,39 +34,48 @@ const year = new Date().getFullYear();
           </div>
         </div>
         <p class="text-sm leading-relaxed text-gray-400">
-          Complete automotive repair, collision &amp; frame shop, detailing, and fleet service on Triskett Road in Cleveland&rsquo;s {business.neighborhood} neighborhood.
+          Complete automotive repair, collision &amp; frame shop, Ohio road-salt undercoating, and inside &amp; outside detailing on Triskett Road in Cleveland&rsquo;s {business.neighborhood} neighborhood.
         </p>
       </div>
 
-      <!-- Direct Contact -->
+      <!-- Quick Links & Services -->
       <div>
         <h2 class="font-display text-2xl font-bold uppercase tracking-wide text-white">
-          Contact Us
+          Explore
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href="/" class="transition hover:text-white">Home</a></li>
+          <li><a href="/services/" class="transition hover:text-white">All Automotive Services</a></li>
+          <li><a href="/services/#oil-maintenance" class="transition hover:text-white">Oil Changes &amp; Maintenance</a></li>
+          <li><a href="/services/#brakes-tires" class="transition hover:text-white">Brakes, Tires &amp; Alignments</a></li>
+          <li><a href="/auto-body/" class="font-semibold text-white transition hover:text-pcs-red-light">PCS Auto Body &amp; Collision</a></li>
+          <li><a href="/auto-body/#undercoating-detailing" class="transition hover:text-white">Undercoating &amp; Detailing</a></li>
+        </ul>
+      </div>
+
+      <!-- Locations & Contact -->
+      <div>
+        <h2 class="font-display text-2xl font-bold uppercase tracking-wide text-white">
+          Contact &amp; Locations
         </h2>
         <ul class="mt-4 space-y-3 text-sm">
-          <li>
-            <a
-              href={business.locations.autoRepair.phoneHref}
-              class="inline-flex items-center gap-2.5 transition hover:text-white"
-            >
-              <Phone class="h-4 w-4 shrink-0 text-pcs-red-light" aria-hidden="true" />
-              <span>
-                <strong class="text-white">Auto Shop:</strong>{' '}
+          <li class="flex items-start gap-2.5">
+            <MapPin class="mt-0.5 h-4 w-4 shrink-0 text-pcs-red-light" aria-hidden="true" />
+            <div>
+              <p class="font-semibold text-white">Mechanic Shop — 13920 Triskett Rd</p>
+              <a href={business.locations.autoRepair.phoneHref} class="text-pcs-red-light hover:text-white">
                 {business.locations.autoRepair.phoneDisplay}
-              </span>
-            </a>
+              </a>
+            </div>
           </li>
-          <li>
-            <a
-              href={business.locations.autoBody.phoneHref}
-              class="inline-flex items-center gap-2.5 transition hover:text-white"
-            >
-              <Phone class="h-4 w-4 shrink-0 text-pcs-red-light" aria-hidden="true" />
-              <span>
-                <strong class="text-white">Body Shop:</strong>{' '}
+          <li class="flex items-start gap-2.5">
+            <MapPin class="mt-0.5 h-4 w-4 shrink-0 text-pcs-red-light" aria-hidden="true" />
+            <div>
+              <p class="font-semibold text-white">Body Shop &amp; Detailing — 13801 Triskett Rd</p>
+              <a href={business.locations.autoBody.phoneHref} class="text-pcs-red-light hover:text-white">
                 {business.locations.autoBody.phoneDisplay}
-              </span>
-            </a>
+              </a>
+            </div>
           </li>
           <li>
             <a
@@ -74,40 +83,12 @@ const year = new Date().getFullYear();
               class="inline-flex items-center gap-2.5 transition hover:text-white"
             >
               <Mail class="h-4 w-4 shrink-0 text-pcs-red-light" aria-hidden="true" />
-              <span>
-                <strong class="text-white">Email:</strong> {business.email}
-              </span>
+              <span>{business.email}</span>
             </a>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Addresses & Hours -->
-      <div>
-        <h2 class="font-display text-2xl font-bold uppercase tracking-wide text-white">
-          Locations &amp; Hours
-        </h2>
-        <ul class="mt-4 space-y-3 text-sm">
-          <li class="flex items-start gap-2.5">
-            <MapPin class="mt-0.5 h-4 w-4 shrink-0 text-pcs-red-light" aria-hidden="true" />
-            <div>
-              <p class="font-semibold text-white">Auto Shop</p>
-              <p>{business.locations.autoRepair.street}, {business.locations.autoRepair.cityStateZip}</p>
-            </div>
-          </li>
-          <li class="flex items-start gap-2.5">
-            <MapPin class="mt-0.5 h-4 w-4 shrink-0 text-pcs-red-light" aria-hidden="true" />
-            <div>
-              <p class="font-semibold text-white">Body Shop</p>
-              <p>{business.locations.autoBody.street}, {business.locations.autoBody.cityStateZip}</p>
-            </div>
           </li>
           <li class="flex items-start gap-2.5">
             <Clock class="mt-0.5 h-4 w-4 shrink-0 text-pcs-red-light" aria-hidden="true" />
-            <div>
-              <p class="font-semibold text-white">{business.hours.summary}</p>
-              <p class="text-gray-400">{business.hours.weekend}</p>
-            </div>
+            <span>{business.hours.summary} ({business.hours.weekend})</span>
           </li>
         </ul>
       </div>
@@ -118,7 +99,7 @@ const year = new Date().getFullYear();
           Find Us
         </h2>
         <p class="mt-4 text-sm text-gray-400">
-          Follow PCS Automotive on Facebook for shop updates and Cleveland community news.
+          Follow PCS Automotive on Facebook for shop updates and Cleveland West Side community news.
         </p>
         <a
           href={business.facebookUrl}
@@ -136,12 +117,19 @@ const year = new Date().getFullYear();
           <span>PCS Automotive on Facebook</span>
           <ExternalLink class="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
         </a>
+        <div class="mt-4 flex items-center gap-2 text-xs text-gray-400">
+          <Phone class="h-3.5 w-3.5 shrink-0 text-pcs-red-light" aria-hidden="true" />
+          <span>{business.dropOffNote}.</span>
+        </div>
       </div>
     </div>
 
-    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-gray-400 sm:flex-row">
-      <p>&copy; {year} {business.name}. All rights reserved.</p>
-      <p>13801 &amp; 13920 Triskett Rd &bull; Cleveland, OH 44111</p>
+    <div class="mt-10 border-t border-white/10 pt-5 text-xs text-gray-400">
+      <p>* {business.loanerFootnote}</p>
+      <div class="mt-3 flex flex-col items-center justify-between gap-2 sm:flex-row">
+        <p>&copy; {year} {business.name}. All rights reserved.</p>
+        <p>13801 &amp; 13920 Triskett Rd &bull; Cleveland, OH 44111</p>
+      </div>
     </div>
   </div>
 </footer>

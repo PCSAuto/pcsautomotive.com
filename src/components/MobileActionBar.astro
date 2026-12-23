@@ -1,6 +1,8 @@
 ---
 import { Phone, Navigation } from '@lucide/astro';
 import business from '@/data/business.json';
+
+const isAutoBody = Astro.url.pathname.startsWith('/auto-body');
 ---
 
 <div
@@ -10,20 +12,26 @@ import business from '@/data/business.json';
 >
   <a
     href={business.locations.autoRepair.phoneHref}
-    class="flex flex-col items-center justify-center gap-1 bg-pcs-red py-2.5 text-white active:bg-pcs-red-dark"
+    class:list={[
+      'flex flex-col items-center justify-center gap-1 py-2.5 text-white',
+      isAutoBody ? 'bg-pcs-charcoal active:bg-pcs-gunmetal' : 'bg-pcs-red active:bg-pcs-red-dark',
+    ]}
   >
-    <Phone class="h-4 w-4" aria-hidden="true" />
+    <Phone class:list={['h-4 w-4', isAutoBody && 'text-pcs-red-light']} aria-hidden="true" />
     <span>Auto Shop</span>
   </a>
   <a
     href={business.locations.autoBody.phoneHref}
-    class="flex flex-col items-center justify-center gap-1 border-l border-white/10 bg-pcs-charcoal py-2.5 text-white active:bg-pcs-gunmetal"
+    class:list={[
+      'flex flex-col items-center justify-center gap-1 border-l border-white/10 py-2.5 text-white',
+      isAutoBody ? 'bg-pcs-red active:bg-pcs-red-dark' : 'bg-pcs-charcoal active:bg-pcs-gunmetal',
+    ]}
   >
-    <Phone class="h-4 w-4 text-pcs-red-light" aria-hidden="true" />
+    <Phone class:list={['h-4 w-4', !isAutoBody && 'text-pcs-red-light']} aria-hidden="true" />
     <span>Body Shop</span>
   </a>
   <a
-    href="/#locations"
+    href="#locations"
     class="flex flex-col items-center justify-center gap-1 border-l border-white/10 bg-pcs-charcoal py-2.5 text-gray-200 active:bg-pcs-gunmetal"
   >
     <Navigation class="h-4 w-4 text-pcs-chrome" aria-hidden="true" />

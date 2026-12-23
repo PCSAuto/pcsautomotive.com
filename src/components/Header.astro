@@ -1,14 +1,25 @@
 ---
 import { Picture } from 'astro:assets';
 import { Phone, MapPin, Clock, Menu, X } from '@lucide/astro';
-import bannerLogo from '@/assets/brand/pcsauto-banner.png';
+import circleLogo from '@/assets/brand/pcsauto-logo.png';
+import wordmarkLogo from '@/assets/brand/pcsauto-wordmark.png';
 import business from '@/data/business.json';
 
+const pathname = Astro.url.pathname;
+const isAutoBody = pathname.startsWith('/auto-body');
+const isServices = pathname.startsWith('/services');
+const isHome = pathname === '/' || pathname === '/index.html';
+
+const primaryCall = isAutoBody
+  ? { label: 'Call Body Shop', href: business.locations.autoBody.phoneHref }
+  : { label: 'Call Auto Shop', href: business.locations.autoRepair.phoneHref };
+
 const navLinks = [
-  { label: 'Services', href: '/#services' },
-  { label: 'Shop Photos', href: '/#gallery' },
-  { label: 'Locations & Hours', href: '/#locations' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Home', href: '/', active: isHome },
+  { label: 'Services', href: '/services/', active: isServices },
+  { label: 'Auto Body', href: '/auto-body/', active: isAutoBody },
+  { label: 'Shop Photos', href: '/#gallery', active: false },
+  { label: 'Locations', href: '#locations', active: false },
 ];
 ---
 
@@ -16,7 +27,7 @@ const navLinks = [
   <!-- Top Utility Bar -->
   <div class="hidden border-b border-white/10 bg-pcs-charcoal text-xs text-gray-300 md:block">
     <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-2">
-      <div class="flex items-center gap-6">
+      <div class="flex items-center gap-5">
         <span class="inline-flex items-center gap-1.5">
           <MapPin class="h-3.5 w-3.5 text-pcs-red-light" aria-hidden="true" />
           <span>13801 &amp; 13920 Triskett Rd, Cleveland, OH 44111</span>
@@ -46,43 +57,61 @@ const navLinks = [
     </div>
   </div>
 
-  <!-- Main Nav Bar -->
-  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
+  <!-- Main Nav Bar with Large Circular Logo + Expanded Wordmark Banner -->
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
     <a
-      href="/#top"
-      class="flex shrink-0 items-center rounded focus-visible:outline-2"
-      aria-label="PCS Automotive — Home"
+      href="/"
+      class="group flex min-w-0 shrink items-center gap-2.5 rounded focus-visible:outline-2 sm:gap-3.5"
+      aria-label="PCS Automotive — Where Quality and Service Meet (Home)"
     >
       <Picture
-        src={bannerLogo}
+        src={circleLogo}
         formats={['webp']}
         fallbackFormat="png"
-        width={720}
-        widths={[380, 720]}
-        sizes="(max-width: 640px) 230px, 340px"
+        width={180}
+        widths={[120, 180]}
+        sizes="(max-width: 640px) 56px, 76px"
+        alt="PCS Auto circular logo"
+        class="h-14 w-14 shrink-0 object-contain drop-shadow-[0_2px_10px_rgba(200,25,30,0.35)] sm:h-16 sm:w-16 lg:h-[76px] lg:w-[76px]"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <Picture
+        src={wordmarkLogo}
+        formats={['webp']}
+        fallbackFormat="png"
+        width={760}
+        widths={[380, 760]}
+        sizes="(max-width: 640px) 205px, (max-width: 1024px) 270px, 350px"
         alt="PCS Automotive — Where Quality and Service Meet"
-        class="h-12 w-auto object-contain sm:h-16 md:h-[72px]"
+        class="h-12 w-auto max-w-[210px] object-contain sm:h-15 sm:max-w-[275px] lg:h-[74px] lg:max-w-[350px]"
         loading="eager"
         fetchpriority="high"
       />
     </a>
 
     <!-- Desktop Navigation -->
-    <nav aria-label="Primary" class="hidden items-center gap-7 lg:flex">
+    <nav aria-label="Primary" class="hidden shrink-0 items-center gap-5 xl:gap-7 lg:flex">
       {navLinks.map((link) => (
         <a
           href={link.href}
-          class="font-display text-lg font-semibold uppercase tracking-wide text-gray-200 transition hover:text-white"
+          aria-current={link.active ? 'page' : undefined}
+          class:list={[
+            'font-display text-lg font-bold uppercase tracking-wide transition',
+            link.active
+              ? 'text-white underline decoration-pcs-red decoration-2 underline-offset-8'
+              : 'text-gray-300 hover:text-white',
+          ]}
         >
           {link.label}
         </a>
       ))}
       <a
-        href={business.locations.autoRepair.phoneHref}
+        href={primaryCall.href}
         class="inline-flex items-center gap-2 rounded-md bg-pcs-red px-4 py-2.5 text-sm font-bold uppercase tracking-wide text-white shadow-md shadow-pcs-red/30 transition hover:bg-pcs-red-dark"
       >
         <Phone class="h-4 w-4" aria-hidden="true" />
-        <span>Call Now</span>
+        <span>{primaryCall.label}</span>
       </a>
     </nav>
 
@@ -90,7 +119,7 @@ const navLinks = [
     <button
       id="mobile-menu-toggle"
       type="button"
-      class="inline-flex items-center justify-center rounded-md border border-white/15 bg-pcs-charcoal p-2.5 text-gray-200 transition hover:border-pcs-red hover:text-white lg:hidden"
+      class="inline-flex shrink-0 items-center justify-center rounded-md border border-white/15 bg-pcs-charcoal p-2.5 text-gray-200 transition hover:border-pcs-red hover:text-white lg:hidden"
       aria-controls="mobile-nav-panel"
       aria-expanded="false"
       aria-label="Open navigation menu"
@@ -109,7 +138,13 @@ const navLinks = [
       {navLinks.map((link) => (
         <a
           href={link.href}
-          class="mobile-nav-link rounded-md px-3 py-2.5 font-display text-xl font-semibold uppercase tracking-wide text-gray-100 hover:bg-white/5 hover:text-white"
+          aria-current={link.active ? 'page' : undefined}
+          class:list={[
+            'mobile-nav-link rounded-md px-3 py-2.5 font-display text-xl font-bold uppercase tracking-wide',
+            link.active
+              ? 'bg-pcs-red/20 text-white'
+              : 'text-gray-200 hover:bg-white/5 hover:text-white',
+          ]}
         >
           {link.label}
         </a>
