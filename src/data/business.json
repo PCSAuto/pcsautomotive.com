@@ -27,8 +27,8 @@
       "phoneHref": "tel:+12162513130",
       "phoneSchema": "+1-216-251-3130",
       "directionsUrl": "https://www.google.com/maps/search/?api=1&query=13920+Triskett+Rd,+Cleveland,+OH+44111",
-      "lat": 41.4645,
-      "lng": -81.7891
+      "lat": 41.4641932,
+      "lng": -81.7892903
     },
     "autoBody": {
       "name": "PCS Auto Body & Detailing",
@@ -39,8 +39,8 @@
       "phoneHref": "tel:+12162514242",
       "phoneSchema": "+1-216-251-4242",
       "directionsUrl": "https://www.google.com/maps/search/?api=1&query=13801+Triskett+Rd,+Cleveland,+OH+44111",
-      "lat": 41.4645,
-      "lng": -81.7888
+      "lat": 41.4638532,
+      "lng": -81.7874294
     }
   },
   "highlights": [

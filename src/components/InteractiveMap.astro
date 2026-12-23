@@ -1,0 +1,286 @@
+---
+import { Navigation, MapPin } from '@lucide/astro';
+import business from '@/data/business.json';
+
+interface Props {
+  highlightShop?: 'autoRepair' | 'autoBody';
+}
+
+const { highlightShop = 'autoRepair' } = Astro.props;
+
+const mapConfig = {
+  highlightShop,
+  autoRepair: {
+    name: business.locations.autoRepair.name,
+    badge: 'AUTO REPAIR • 13920',
+    street: business.locations.autoRepair.street,
+    cityStateZip: business.locations.autoRepair.cityStateZip,
+    phoneDisplay: business.locations.autoRepair.phoneDisplay,
+    phoneHref: business.locations.autoRepair.phoneHref,
+    directionsUrl: business.locations.autoRepair.directionsUrl,
+    lat: business.locations.autoRepair.lat,
+    lng: business.locations.autoRepair.lng,
+  },
+  autoBody: {
+    name: business.locations.autoBody.name,
+    badge: 'AUTO BODY • 13801',
+    street: business.locations.autoBody.street,
+    cityStateZip: business.locations.autoBody.cityStateZip,
+    phoneDisplay: business.locations.autoBody.phoneDisplay,
+    phoneHref: business.locations.autoBody.phoneHref,
+    directionsUrl: business.locations.autoBody.directionsUrl,
+    lat: business.locations.autoBody.lat,
+    lng: business.locations.autoBody.lng,
+  },
+};
+---
+
+<div class="pcs-map-container overflow-hidden rounded-2xl border-2 border-white/25 bg-pcs-black shadow-2xl">
+  <!-- Interactive Map Controls Bar -->
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 bg-pcs-black px-3.5 py-2.5">
+    <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Focus map location">
+      <button
+        type="button"
+        data-map-focus="both"
+        class="pcs-map-btn inline-flex items-center gap-1.5 rounded-lg bg-pcs-red px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-pcs-red-dark"
+      >
+        <MapPin class="h-3.5 w-3.5" aria-hidden="true" />
+        <span>Both Shops</span>
+      </button>
+      <button
+        type="button"
+        data-map-focus="autoRepair"
+        class="pcs-map-btn inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-pcs-charcoal px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-gray-200 transition hover:border-pcs-red hover:text-white"
+      >
+        <span>13920 Auto Repair</span>
+      </button>
+      <button
+        type="button"
+        data-map-focus="autoBody"
+        class="pcs-map-btn inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-pcs-charcoal px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-gray-200 transition hover:border-pcs-red hover:text-white"
+      >
+        <span>13801 Auto Body</span>
+      </button>
+    </div>
+
+    <a
+      href={highlightShop === 'autoBody'
+        ? business.locations.autoBody.directionsUrl
+        : business.locations.autoRepair.directionsUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-1.5 text-xs font-bold text-pcs-chrome transition hover:text-white"
+    >
+      <Navigation class="h-3.5 w-3.5 text-pcs-red-light" aria-hidden="true" />
+      <span>Open in Google Maps</span>
+    </a>
+  </div>
+
+  <!-- Leaflet Canvas -->
+  <div
+    id="pcs-interactive-map"
+    data-config={JSON.stringify(mapConfig)}
+    class="h-[370px] w-full sm:h-[430px]"
+    role="region"
+    aria-label="Interactive street map showing PCS Automotive at 13920 Triskett Rd and PCS Auto Body at 13801 Triskett Rd in Cleveland, Ohio"
+  ></div>
+
+  <!-- Legend Strip -->
+  <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/15 bg-pcs-charcoal px-4 py-2.5 text-xs text-gray-200">
+    <div class="flex flex-wrap items-center gap-4">
+      <span class="inline-flex items-center gap-2 font-semibold">
+        <span
+          class:list={[
+            'h-3 w-3 rounded-full ring-2 ring-white',
+            highlightShop === 'autoBody' ? 'bg-pcs-black' : 'bg-pcs-red',
+          ]}
+          aria-hidden="true"
+        ></span>
+        <span>13920 Triskett Rd — Mechanic Shop</span>
+      </span>
+      <span class="inline-flex items-center gap-2 font-semibold">
+        <span
+          class:list={[
+            'h-3 w-3 rounded-full ring-2',
+            highlightShop === 'autoBody'
+              ? 'bg-pcs-red ring-white'
+              : 'bg-pcs-black ring-pcs-red',
+          ]}
+          aria-hidden="true"
+        ></span>
+        <span>13801 Triskett Rd — Body Shop &amp; Detailing</span>
+      </span>
+    </div>
+    <span class="text-[11px] text-gray-400">Click either pin for phone &amp; directions</span>
+  </div>
+</div>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+
+  interface ShopPin {
+    name: string;
+    badge: string;
+    street: string;
+    cityStateZip: string;
+    phoneDisplay: string;
+    phoneHref: string;
+    directionsUrl: string;
+    lat: number;
+    lng: number;
+  }
+
+  interface MapConfig {
+    highlightShop: 'autoRepair' | 'autoBody';
+    autoRepair: ShopPin;
+    autoBody: ShopPin;
+  }
+
+  const mapEl = document.getElementById('pcs-interactive-map');
+  if (mapEl && mapEl.dataset.config) {
+    const cfg: MapConfig = JSON.parse(mapEl.dataset.config);
+
+    const map = L.map(mapEl, {
+      scrollWheelZoom: false,
+      zoomControl: true,
+    });
+
+    // OpenStreetMap street tiles (zero API key, building footprints & street names)
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+    }).addTo(map);
+
+    function createPinIcon(options: {
+      isPrimary: boolean;
+      label: string;
+      labelPosition: 'top' | 'bottom';
+      iconPath: string;
+    }) {
+      const fill = options.isPrimary ? '#C8191E' : '#0B0C0F';
+      const innerRing = options.isPrimary ? '#FFFFFF' : '#C8191E';
+      const labelStyle = options.isPrimary ? 'pcs-pin-label--red' : 'pcs-pin-label--dark';
+      const pulseClass = options.isPrimary ? 'pcs-pin-pulse' : 'pcs-pin-pulse pcs-pin-pulse--secondary';
+      const posClass =
+        options.labelPosition === 'top' ? 'pcs-pin-label--top' : 'pcs-pin-label--bottom';
+
+      return L.divIcon({
+        className: 'pcs-map-pin-wrapper',
+        iconSize: [48, 58],
+        iconAnchor: [24, 56],
+        popupAnchor: [0, -56],
+        html: `
+          <div class="pcs-pin-root">
+            <span class="${pulseClass}"></span>
+            <span class="pcs-pin-label ${labelStyle} ${posClass}">${options.label}</span>
+            <svg class="pcs-pin-svg" viewBox="0 0 48 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M24 2C11.85 2 2 11.85 2 24C2 37.9 18.2 51.3 22.8 55.1C23.5 55.68 24.5 55.68 25.2 55.1C29.8 51.3 46 37.9 46 24C46 11.85 36.15 2 24 2Z" fill="${fill}" stroke="#FFFFFF" stroke-width="3"/>
+              <circle cx="24" cy="23" r="14" fill="rgba(0,0,0,0.22)" stroke="${innerRing}" stroke-width="2"/>
+              <g transform="translate(15, 14) scale(0.75)" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                ${options.iconPath}
+              </g>
+            </svg>
+          </div>
+        `,
+      });
+    }
+
+    function popupHtml(shop: ShopPin) {
+      return `
+        <div style="min-width: 210px; font-family: inherit;">
+          <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #E63940;">
+            ${shop.badge}
+          </div>
+          <div style="margin-top: 3px; font-size: 16px; font-weight: 800; color: #FFFFFF;">
+            ${shop.name}
+          </div>
+          <div style="margin-top: 2px; font-size: 13px; color: #D1D5DB;">
+            ${shop.street}, ${shop.cityStateZip}
+          </div>
+          <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 6px;">
+            <a href="${shop.phoneHref}" style="display: block; text-align: center; background: #C8191E; color: #FFFFFF; font-weight: 800; font-size: 13px; padding: 7px 10px; border-radius: 8px; text-decoration: none;">
+              Call ${shop.phoneDisplay}
+            </a>
+            <a href="${shop.directionsUrl}" target="_blank" rel="noopener noreferrer" style="display: block; text-align: center; background: #1F2329; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.2); font-weight: 700; font-size: 12px; padding: 6px 10px; border-radius: 8px; text-decoration: none;">
+              Get Directions in Google Maps ↗
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    // Wrench icon (Auto Repair) & Shield icon (Auto Body)
+    const wrenchSvg =
+      '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>';
+    const shieldSvg =
+      '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>';
+
+    const autoRepairMarker = L.marker([cfg.autoRepair.lat, cfg.autoRepair.lng], {
+      icon: createPinIcon({
+        isPrimary: cfg.highlightShop !== 'autoBody',
+        label: cfg.autoRepair.badge,
+        labelPosition: 'top',
+        iconPath: wrenchSvg,
+      }),
+      zIndexOffset: cfg.highlightShop !== 'autoBody' ? 500 : 200,
+    })
+      .addTo(map)
+      .bindPopup(popupHtml(cfg.autoRepair));
+
+    const autoBodyMarker = L.marker([cfg.autoBody.lat, cfg.autoBody.lng], {
+      icon: createPinIcon({
+        isPrimary: cfg.highlightShop === 'autoBody',
+        label: cfg.autoBody.badge,
+        labelPosition: 'bottom',
+        iconPath: shieldSvg,
+      }),
+      zIndexOffset: cfg.highlightShop === 'autoBody' ? 500 : 200,
+    })
+      .addTo(map)
+      .bindPopup(popupHtml(cfg.autoBody));
+
+    const bothBounds = L.latLngBounds(
+      [cfg.autoRepair.lat, cfg.autoRepair.lng],
+      [cfg.autoBody.lat, cfg.autoBody.lng]
+    );
+
+    function fitBoth() {
+      map.fitBounds(bothBounds, { padding: [90, 95], maxZoom: 17 });
+    }
+
+    fitBoth();
+
+    // Quick-focus button handling
+    const focusButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.pcs-map-btn'));
+    function setActiveBtn(target: string) {
+      focusButtons.forEach((btn) => {
+        const active = btn.dataset.mapFocus === target;
+        btn.classList.toggle('bg-pcs-red', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border', !active);
+        btn.classList.toggle('border-white/20', !active);
+        btn.classList.toggle('bg-pcs-charcoal', !active);
+        btn.classList.toggle('text-gray-200', !active);
+      });
+    }
+
+    focusButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.mapFocus ?? 'both';
+        setActiveBtn(target);
+        if (target === 'autoRepair') {
+          map.flyTo([cfg.autoRepair.lat, cfg.autoRepair.lng], 18, { duration: 0.6 });
+          autoRepairMarker.openPopup();
+        } else if (target === 'autoBody') {
+          map.flyTo([cfg.autoBody.lat, cfg.autoBody.lng], 18, { duration: 0.6 });
+          autoBodyMarker.openPopup();
+        } else {
+          map.closePopup();
+          fitBoth();
+        }
+      });
+    });
+  }
+</script>

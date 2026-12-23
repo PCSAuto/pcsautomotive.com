@@ -1,5 +1,6 @@
 ---
 import { Phone, MapPin, Clock, Navigation } from '@lucide/astro';
+import InteractiveMap from '@/components/InteractiveMap.astro';
 import business from '@/data/business.json';
 
 interface Props {
@@ -61,15 +62,8 @@ const cards =
           {subtitle}
         </p>
 
-        <div class="mt-6 overflow-hidden rounded-2xl border-2 border-white/25 bg-pcs-black shadow-2xl">
-          <iframe
-            title="Map showing PCS Automotive at 13920 Triskett Rd and PCS Auto Body at 13801 Triskett Rd in Cleveland, OH"
-            src={business.mapEmbedUrl}
-            class="h-[360px] w-full border-0 sm:h-[420px]"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen
-          ></iframe>
+        <div class="mt-6">
+          <InteractiveMap highlightShop={highlightShop} />
         </div>
       </div>
 
