@@ -1,8 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import { Phone, MapPin, Clock, Menu, X } from '@lucide/astro';
-import circleLogo from '@/assets/brand/pcsauto-logo.png';
-import wordmarkLogo from '@/assets/brand/pcsauto-wordmark.png';
+import bannerLogo from '@/assets/brand/pcsauto-banner.png';
 import business from '@/data/business.json';
 
 const pathname = Astro.url.pathname;
@@ -57,34 +56,22 @@ const navLinks = [
     </div>
   </div>
 
-  <!-- Main Nav Bar with Large Circular Logo + Expanded Wordmark Banner -->
-  <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+  <!-- Main Nav Bar with Unified Seamless Brand Banner -->
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-1.5 sm:px-6">
     <a
       href="/"
-      class="group flex min-w-0 shrink items-center gap-2.5 rounded focus-visible:outline-2 sm:gap-3.5"
+      class="flex shrink-0 items-center rounded focus-visible:outline-2"
       aria-label="PCS Automotive — Where Quality and Service Meet (Home)"
     >
       <Picture
-        src={circleLogo}
+        src={bannerLogo}
         formats={['webp']}
         fallbackFormat="png"
-        width={180}
-        widths={[120, 180]}
-        sizes="(max-width: 640px) 56px, 76px"
-        alt="PCS Auto circular logo"
-        class="h-14 w-14 shrink-0 object-contain drop-shadow-[0_2px_10px_rgba(200,25,30,0.35)] sm:h-16 sm:w-16 lg:h-[76px] lg:w-[76px]"
-        loading="eager"
-        fetchpriority="high"
-      />
-      <Picture
-        src={wordmarkLogo}
-        formats={['webp']}
-        fallbackFormat="png"
-        width={760}
-        widths={[380, 760]}
-        sizes="(max-width: 640px) 205px, (max-width: 1024px) 270px, 350px"
+        width={900}
+        widths={[480, 900]}
+        sizes="(max-width: 640px) 220px, (max-width: 1024px) 260px, 340px"
         alt="PCS Automotive — Where Quality and Service Meet"
-        class="h-12 w-auto max-w-[210px] object-contain sm:h-15 sm:max-w-[275px] lg:h-[74px] lg:max-w-[350px]"
+        class="h-16 w-auto object-contain sm:h-20 lg:h-[96px] xl:h-[108px]"
         loading="eager"
         fetchpriority="high"
       />
