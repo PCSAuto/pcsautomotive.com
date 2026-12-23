@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  /* PCS Corporate Identity Palette (aligned with PCSAUTO_BANNER & PCSAUTO_LOGO) */
+  --color-pcs-red: #C8191E;
+  --color-pcs-red-dark: #9F1217;
+  --color-pcs-red-light: #E63940;
+  --color-pcs-black: #0B0C0F;
+  --color-pcs-charcoal: #15181E;
+  --color-pcs-gunmetal: #222731;
+  --color-pcs-chrome: #D1D5DB;
+  --color-pcs-silver: #9CA3AF;
+  --color-pcs-light: #F3F4F6;
+
+  /* Typography */
+  --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-pcs-black);
+    color: #111827;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-pcs-red-light);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle metallic carbon-mesh texture echoing the PCS logo background */
+.pcs-mesh-bg {
+  background-color: var(--color-pcs-black);
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(200, 25, 30, 0.22), transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(209, 213, 219, 0.08), transparent 40%),
+    linear-gradient(180deg, #0b0c0f 0%, #15181e 100%);
+}
+
+/* Red accent pinstripe divider matching PCSAUTO_BANNER */
+.pcs-pinstripe {
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #9ca3af 15%,
+    #c8191e 50%,
+    #9ca3af 85%,
+    transparent 100%
+  );
+}

@@ -1,0 +1,27 @@
+{
+  "01-pcs-auto-repair-13920-triskett.jpg": {
+    "title": "PCS Auto Repair — 13920 Triskett Rd",
+    "alt": "Exterior storefront of PCS Auto Repair at 13920 Triskett Rd in Cleveland, Ohio with service bays",
+    "order": 1
+  },
+  "02-pcs-auto-body-13801-triskett.jpg": {
+    "title": "PCS Auto Body — 13801 Triskett Rd",
+    "alt": "Brick exterior of the PCS Auto Body collision and frame shop at 13801 Triskett Rd in Cleveland, Ohio",
+    "order": 2
+  },
+  "03-mechanic-service-bay.jpg": {
+    "title": "Complete Mechanical & Undercarriage Service",
+    "alt": "PCS Automotive technicians inspecting and servicing a vehicle on a hydraulic lift",
+    "order": 3
+  },
+  "04-collision-frame-repair-bay.jpg": {
+    "title": "Collision & Frame Straightening Bay",
+    "alt": "PCS Auto Body technician performing collision bodywork and frame prep in the Triskett Rd body shop",
+    "order": 4
+  },
+  "05-auto-detailing-finishing-bay.jpg": {
+    "title": "Auto Detailing & Final Finish",
+    "alt": "Technician detailing and polishing a freshly finished black sedan inside the PCS Auto Body bay",
+    "order": 5
+  }
+}

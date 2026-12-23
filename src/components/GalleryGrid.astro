@@ -1,0 +1,180 @@
+---
+import { Picture } from 'astro:assets';
+import { Camera, X } from '@lucide/astro';
+import type { GalleryPhoto } from '@/lib/gallery';
+
+interface Props {
+  photos: GalleryPhoto[];
+}
+
+const { photos } = Astro.props;
+
+const categories = [
+  { id: 'all', label: 'All Photos' },
+  { id: 'facility', label: 'Facilities' },
+  { id: 'auto-repair', label: 'Auto Repair' },
+  { id: 'auto-body', label: 'Auto Body' },
+];
+---
+
+<section id="gallery" class="bg-pcs-charcoal py-16 text-white sm:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div>
+        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-pcs-red-light">
+          <Camera class="h-4 w-4" aria-hidden="true" />
+          <span>Our Triskett Road Facilities</span>
+        </span>
+        <h2 class="mt-2 font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl">
+          Inside Our Shops
+        </h2>
+        <p class="mt-2 max-w-2xl text-base text-gray-300">
+          Real photos of our Cleveland mechanical repair bays, collision frame shop, and detailing facilities.
+        </p>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter shop photos by category">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            data-gallery-filter={cat.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'gallery-filter-btn rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider transition',
+              idx === 0
+                ? 'bg-pcs-red text-white shadow-sm'
+                : 'border border-white/15 bg-pcs-gunmetal text-gray-300 hover:border-pcs-red hover:text-white',
+            ]}
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {photos.map((photo) => (
+        <article
+          data-gallery-item={photo.category}
+          class="gallery-card group overflow-hidden rounded-xl border border-white/10 bg-pcs-black shadow-lg transition hover:border-pcs-red/70"
+        >
+          <button
+            type="button"
+            class="lightbox-trigger block w-full text-left"
+            data-title={photo.title}
+            data-category={photo.categoryLabel}
+            aria-label={`View larger photo: ${photo.title}`}
+          >
+            <div class="relative aspect-[4/3] overflow-hidden bg-pcs-gunmetal">
+              <Picture
+                src={photo.image}
+                formats={['webp']}
+                fallbackFormat="jpg"
+                width={800}
+                widths={[480, 800, 1200]}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                alt={photo.alt}
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
+              <span class="absolute top-3 left-3 rounded bg-black/75 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-pcs-chrome backdrop-blur-sm">
+                {photo.categoryLabel}
+              </span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-display text-xl font-bold tracking-wide text-white group-hover:text-pcs-red-light">
+                {photo.title}
+              </h3>
+            </div>
+          </button>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <!-- Zero-dependency accessible native dialog Lightbox -->
+  <dialog
+    id="photo-lightbox"
+    class="m-auto max-h-[92vh] w-[92vw] max-w-5xl rounded-2xl border border-white/20 bg-pcs-black p-0 text-white shadow-2xl backdrop:bg-black/85 backdrop:backdrop-blur-sm"
+    aria-labelledby="lightbox-caption"
+  >
+    <div class="relative">
+      <button
+        type="button"
+        id="lightbox-close"
+        class="absolute top-3 right-3 z-10 rounded-full border border-white/25 bg-black/80 p-2 text-white transition hover:bg-pcs-red"
+        aria-label="Close photo preview"
+      >
+        <X class="h-5 w-5" aria-hidden="true" />
+      </button>
+      <img
+        id="lightbox-img"
+        src=""
+        alt=""
+        class="max-h-[78vh] w-full bg-black object-contain"
+      />
+      <div class="flex items-center justify-between gap-4 border-t border-white/10 bg-pcs-charcoal px-5 py-3.5">
+        <div>
+          <span
+            id="lightbox-badge"
+            class="inline-block rounded bg-pcs-red px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white"
+          ></span>
+          <p id="lightbox-caption" class="mt-1 font-display text-xl font-bold text-white"></p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  // Category filtering
+  const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.gallery-filter-btn'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.gallery-card'));
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.dataset.galleryFilter ?? 'all';
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute('aria-pressed', String(active));
+        b.classList.toggle('bg-pcs-red', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('border', !active);
+        b.classList.toggle('border-white/15', !active);
+        b.classList.toggle('bg-pcs-gunmetal', !active);
+        b.classList.toggle('text-gray-300', !active);
+      });
+
+      cards.forEach((card) => {
+        const cat = card.dataset.galleryItem;
+        const show = selected === 'all' || cat === selected;
+        card.classList.toggle('hidden', !show);
+      });
+    });
+  });
+
+  // Lightbox modal
+  const dialog = document.getElementById('photo-lightbox') as HTMLDialogElement | null;
+  const dialogImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const dialogCaption = document.getElementById('lightbox-caption');
+  const dialogBadge = document.getElementById('lightbox-badge');
+  const closeBtn = document.getElementById('lightbox-close');
+
+  document.querySelectorAll<HTMLButtonElement>('.lightbox-trigger').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const imgEl = trigger.querySelector('img');
+      if (!dialog || !dialogImg || !imgEl) return;
+      dialogImg.src = imgEl.currentSrc || imgEl.src;
+      dialogImg.alt = imgEl.alt;
+      if (dialogCaption) dialogCaption.textContent = trigger.dataset.title ?? '';
+      if (dialogBadge) dialogBadge.textContent = trigger.dataset.category ?? '';
+      dialog.showModal();
+    });
+  });
+
+  closeBtn?.addEventListener('click', () => dialog?.close());
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+</script>

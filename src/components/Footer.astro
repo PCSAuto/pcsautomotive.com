@@ -1,0 +1,147 @@
+---
+import { Picture } from 'astro:assets';
+import { Phone, Mail, MapPin, Clock, ExternalLink } from '@lucide/astro';
+import circleLogo from '@/assets/brand/pcsauto-logo.png';
+import business from '@/data/business.json';
+
+const year = new Date().getFullYear();
+---
+
+<footer id="contact" class="border-t border-pcs-red/40 bg-pcs-black text-gray-300">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <!-- Brand Identity -->
+      <div class="flex flex-col items-start gap-4">
+        <div class="flex items-center gap-4">
+          <Picture
+            src={circleLogo}
+            formats={['webp']}
+            fallbackFormat="png"
+            width={200}
+            widths={[160, 240]}
+            sizes="88px"
+            alt="PCS Auto circular logo — Where Quality and Service Meet"
+            class="h-20 w-20 shrink-0 object-contain"
+            loading="lazy"
+          />
+          <div>
+            <p class="font-display text-2xl font-extrabold uppercase tracking-wide text-white">
+              PCS Automotive
+            </p>
+            <p class="text-xs font-semibold uppercase tracking-widest text-pcs-red-light">
+              {business.tagline}
+            </p>
+          </div>
+        </div>
+        <p class="text-sm leading-relaxed text-gray-400">
+          Complete automotive repair, collision &amp; frame shop, detailing, and fleet service on Triskett Road in Cleveland&rsquo;s {business.neighborhood} neighborhood.
+        </p>
+      </div>
+
+      <!-- Direct Contact -->
+      <div>
+        <h2 class="font-display text-2xl font-bold uppercase tracking-wide text-white">
+          Contact Us
+        </h2>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li>
+            <a
+              href={business.locations.autoRepair.phoneHref}
+              class="inline-flex items-center gap-2.5 transition hover:text-white"
+            >
+              <Phone class="h-4 w-4 shrink-0 text-pcs-red-light" aria-hidden="true" />
+              <span>
+                <strong class="text-white">Auto Shop:</strong>{' '}
+                {business.locations.autoRepair.phoneDisplay}
+              </span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={business.locations.autoBody.phoneHref}
+              class="inline-flex items-center gap-2.5 transition hover:text-white"
+            >
+              <Phone class="h-4 w-4 shrink-0 text-pcs-red-light" aria-hidden="true" />
+              <span>
+                <strong class="text-white">Body Shop:</strong>{' '}
+                {business.locations.autoBody.phoneDisplay}
+              </span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={`mailto:${business.email}`}
+              class="inline-flex items-center gap-2.5 transition hover:text-white"
+            >
+              <Mail class="h-4 w-4 shrink-0 text-pcs-red-light" aria-hidden="true" />
+              <span>
+                <strong class="text-white">Email:</strong> {business.email}
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Addresses & Hours -->
+      <div>
+        <h2 class="font-display text-2xl font-bold uppercase tracking-wide text-white">
+          Locations &amp; Hours
+        </h2>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li class="flex items-start gap-2.5">
+            <MapPin class="mt-0.5 h-4 w-4 shrink-0 text-pcs-red-light" aria-hidden="true" />
+            <div>
+              <p class="font-semibold text-white">Auto Shop</p>
+              <p>{business.locations.autoRepair.street}, {business.locations.autoRepair.cityStateZip}</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <MapPin class="mt-0.5 h-4 w-4 shrink-0 text-pcs-red-light" aria-hidden="true" />
+            <div>
+              <p class="font-semibold text-white">Body Shop</p>
+              <p>{business.locations.autoBody.street}, {business.locations.autoBody.cityStateZip}</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <Clock class="mt-0.5 h-4 w-4 shrink-0 text-pcs-red-light" aria-hidden="true" />
+            <div>
+              <p class="font-semibold text-white">{business.hours.summary}</p>
+              <p class="text-gray-400">{business.hours.weekend}</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Find Us / Social -->
+      <div>
+        <h2 class="font-display text-2xl font-bold uppercase tracking-wide text-white">
+          Find Us
+        </h2>
+        <p class="mt-4 text-sm text-gray-400">
+          Follow PCS Automotive on Facebook for shop updates and Cleveland community news.
+        </p>
+        <a
+          href={business.facebookUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-4 inline-flex items-center gap-2.5 rounded-lg bg-[#1877F2] px-4 py-2.5 text-sm font-semibold text-white shadow transition hover:bg-[#166FE5]"
+        >
+          <svg
+            class="h-5 w-5 fill-current"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d="M22.675 0h-21.35C.597 0 0 .597 0 1.326v21.348C0 23.403.597 24 1.326 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.597 1.323-1.326V1.326C24 .597 23.403 0 22.675 0z" />
+          </svg>
+          <span>PCS Automotive on Facebook</span>
+          <ExternalLink class="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-gray-400 sm:flex-row">
+      <p>&copy; {year} {business.name}. All rights reserved.</p>
+      <p>13801 &amp; 13920 Triskett Rd &bull; Cleveland, OH 44111</p>
+    </div>
+  </div>
+</footer>

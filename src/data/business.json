@@ -1,0 +1,88 @@
+{
+  "name": "PCS Automotive Inc. & Auto Body",
+  "shortName": "PCS Automotive",
+  "tagline": "Where Quality and Service Meet",
+  "siteUrl": "https://pcsautomotive.com",
+  "cityRegion": "Cleveland, OH",
+  "neighborhood": "Kamm's Corners / West Park",
+  "email": "pcsauto1@gmail.com",
+  "facebookUrl": "https://www.facebook.com/PCS-Automotive-118290299566860",
+  "mapEmbedUrl": "https://www.google.com/maps/d/embed?mid=1e1clh1ai4mJ1Phwax7u_p7PvtxDP0K98",
+  "hours": {
+    "summary": "Mon – Fri: 7:30 AM – 5:00 PM",
+    "weekend": "Sat – Sun: Closed",
+    "schemaDays": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "opens": "07:30",
+    "closes": "17:00"
+  },
+  "locations": {
+    "autoRepair": {
+      "name": "PCS Automotive (Auto Repair)",
+      "shortLabel": "Auto Shop",
+      "street": "13920 Triskett Rd",
+      "cityStateZip": "Cleveland, OH 44111",
+      "phoneDisplay": "(216) 251-3130",
+      "phoneHref": "tel:+12162513130",
+      "phoneSchema": "+1-216-251-3130",
+      "directionsUrl": "https://www.google.com/maps/search/?api=1&query=13920+Triskett+Rd,+Cleveland,+OH+44111",
+      "lat": 41.4645,
+      "lng": -81.7891
+    },
+    "autoBody": {
+      "name": "PCS Auto Body (Collision & Frame Shop)",
+      "shortLabel": "Body Shop",
+      "street": "13801 Triskett Rd",
+      "cityStateZip": "Cleveland, OH 44111",
+      "phoneDisplay": "(216) 251-4242",
+      "phoneHref": "tel:+12162514242",
+      "phoneSchema": "+1-216-251-4242",
+      "directionsUrl": "https://www.google.com/maps/search/?api=1&query=13801+Triskett+Rd,+Cleveland,+OH+44111",
+      "lat": 41.4645,
+      "lng": -81.7888
+    }
+  },
+  "highlights": [
+    {
+      "label": "Free Diagnostics",
+      "detail": "All diagnostics, estimates & inspections are FREE"
+    },
+    {
+      "label": "50 Free Loaner Cars",
+      "detail": "Available with qualifying insurance coverage"
+    },
+    {
+      "label": "Free Tire Plugs",
+      "detail": "Plus full tire service & complete mechanical care"
+    },
+    {
+      "label": "Deductible Coverage",
+      "detail": "We cover deductibles on qualifying body shop repairs"
+    }
+  ],
+  "services": {
+    "autoRepair": {
+      "heading": "Complete Automotive Repair",
+      "intro": "With our fast turnaround times and affordable pricing, we are the choice for all of your auto repair needs. Call us today!",
+      "items": [
+        "All diagnostics and inspections are FREE",
+        "50 FREE loaner cars available (with insurance)",
+        "Oil changes, brakes, shocks, tune-ups, exhaust, A/C & heating — even tires!",
+        "FREE tire plugs",
+        "Wheelchair-lift vehicles, box trucks, and fleet vehicles — visit us today!",
+        "Towing available upon request"
+      ]
+    },
+    "autoBody": {
+      "heading": "Body Shop & Collision Center",
+      "intro": "From minor dents to full structural frame restoration, our dedicated Triskett Road body shop gets your vehicle looking factory-new.",
+      "items": [
+        "Complete collision repair",
+        "We cover deductibles",
+        "FREE estimates & inspections",
+        "Auto detailing",
+        "Full frame shop",
+        "FREE loaner cars available"
+      ]
+    }
+  }
+}

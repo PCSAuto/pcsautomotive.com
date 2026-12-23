@@ -1,0 +1,159 @@
+---
+import { Picture } from 'astro:assets';
+import { Phone, MapPin, Clock, Menu, X } from '@lucide/astro';
+import bannerLogo from '@/assets/brand/pcsauto-banner.png';
+import business from '@/data/business.json';
+
+const navLinks = [
+  { label: 'Services', href: '/#services' },
+  { label: 'Shop Photos', href: '/#gallery' },
+  { label: 'Locations & Hours', href: '/#locations' },
+  { label: 'Contact', href: '/#contact' },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-white/10 bg-pcs-black/95 backdrop-blur-md">
+  <!-- Top Utility Bar -->
+  <div class="hidden border-b border-white/10 bg-pcs-charcoal text-xs text-gray-300 md:block">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-2">
+      <div class="flex items-center gap-6">
+        <span class="inline-flex items-center gap-1.5">
+          <MapPin class="h-3.5 w-3.5 text-pcs-red-light" aria-hidden="true" />
+          <span>13801 &amp; 13920 Triskett Rd, Cleveland, OH 44111</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <Clock class="h-3.5 w-3.5 text-pcs-red-light" aria-hidden="true" />
+          <span>{business.hours.summary}</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-5 font-semibold text-white">
+        <a
+          href={business.locations.autoRepair.phoneHref}
+          class="inline-flex items-center gap-1.5 transition hover:text-pcs-red-light"
+        >
+          <Phone class="h-3.5 w-3.5 text-pcs-red-light" aria-hidden="true" />
+          <span>Auto Shop: {business.locations.autoRepair.phoneDisplay}</span>
+        </a>
+        <span class="text-white/20" aria-hidden="true">|</span>
+        <a
+          href={business.locations.autoBody.phoneHref}
+          class="inline-flex items-center gap-1.5 transition hover:text-pcs-red-light"
+        >
+          <Phone class="h-3.5 w-3.5 text-pcs-red-light" aria-hidden="true" />
+          <span>Body Shop: {business.locations.autoBody.phoneDisplay}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Nav Bar -->
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
+    <a
+      href="/#top"
+      class="flex shrink-0 items-center rounded focus-visible:outline-2"
+      aria-label="PCS Automotive — Home"
+    >
+      <Picture
+        src={bannerLogo}
+        formats={['webp']}
+        fallbackFormat="png"
+        width={720}
+        widths={[380, 720]}
+        sizes="(max-width: 640px) 230px, 340px"
+        alt="PCS Automotive — Where Quality and Service Meet"
+        class="h-12 w-auto object-contain sm:h-16 md:h-[72px]"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav aria-label="Primary" class="hidden items-center gap-7 lg:flex">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="font-display text-lg font-semibold uppercase tracking-wide text-gray-200 transition hover:text-white"
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href={business.locations.autoRepair.phoneHref}
+        class="inline-flex items-center gap-2 rounded-md bg-pcs-red px-4 py-2.5 text-sm font-bold uppercase tracking-wide text-white shadow-md shadow-pcs-red/30 transition hover:bg-pcs-red-dark"
+      >
+        <Phone class="h-4 w-4" aria-hidden="true" />
+        <span>Call Now</span>
+      </a>
+    </nav>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      class="inline-flex items-center justify-center rounded-md border border-white/15 bg-pcs-charcoal p-2.5 text-gray-200 transition hover:border-pcs-red hover:text-white lg:hidden"
+      aria-controls="mobile-nav-panel"
+      aria-expanded="false"
+      aria-label="Open navigation menu"
+    >
+      <Menu id="menu-icon-open" class="h-6 w-6" aria-hidden="true" />
+      <X id="menu-icon-close" class="hidden h-6 w-6" aria-hidden="true" />
+    </button>
+  </div>
+
+  <!-- Mobile Dropdown Navigation -->
+  <div
+    id="mobile-nav-panel"
+    class="hidden border-t border-white/10 bg-pcs-charcoal px-4 pt-3 pb-5 lg:hidden"
+  >
+    <nav aria-label="Mobile" class="flex flex-col gap-1">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="mobile-nav-link rounded-md px-3 py-2.5 font-display text-xl font-semibold uppercase tracking-wide text-gray-100 hover:bg-white/5 hover:text-white"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+    <div class="mt-4 grid grid-cols-1 gap-2.5 border-t border-white/10 pt-4 sm:grid-cols-2">
+      <a
+        href={business.locations.autoRepair.phoneHref}
+        class="flex items-center justify-center gap-2 rounded-md bg-pcs-red px-4 py-3 text-sm font-bold text-white"
+      >
+        <Phone class="h-4 w-4" aria-hidden="true" />
+        <span>Auto: {business.locations.autoRepair.phoneDisplay}</span>
+      </a>
+      <a
+        href={business.locations.autoBody.phoneHref}
+        class="flex items-center justify-center gap-2 rounded-md border border-pcs-chrome/30 bg-pcs-gunmetal px-4 py-3 text-sm font-bold text-white"
+      >
+        <Phone class="h-4 w-4 text-pcs-red-light" aria-hidden="true" />
+        <span>Body: {business.locations.autoBody.phoneDisplay}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const panel = document.getElementById('mobile-nav-panel');
+  const openIcon = document.getElementById('menu-icon-open');
+  const closeIcon = document.getElementById('menu-icon-close');
+
+  function setMenuOpen(open: boolean) {
+    if (!toggleBtn || !panel || !openIcon || !closeIcon) return;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    panel.classList.toggle('hidden', !open);
+    openIcon.classList.toggle('hidden', open);
+    closeIcon.classList.toggle('hidden', !open);
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!isOpen);
+  });
+
+  document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+</script>

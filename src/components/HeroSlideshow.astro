@@ -1,0 +1,163 @@
+---
+import { Picture } from 'astro:assets';
+import { ChevronLeft, ChevronRight } from '@lucide/astro';
+import type { GalleryPhoto } from '@/lib/gallery';
+
+interface Props {
+  photos: GalleryPhoto[];
+}
+
+const { photos } = Astro.props;
+---
+
+<div
+  id="hero-slideshow"
+  class="relative overflow-hidden rounded-2xl border border-white/15 bg-pcs-charcoal shadow-2xl shadow-black/60"
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="PCS Automotive and Auto Body facility photos"
+>
+  <div class="relative aspect-[4/3] w-full">
+    {photos.map((photo, index) => (
+      <figure
+        data-slide={index}
+        class:list={[
+          'hero-slide absolute inset-0 m-0 transition-opacity duration-700',
+          index === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none',
+        ]}
+        aria-hidden={index === 0 ? 'false' : 'true'}
+      >
+        <Picture
+          src={photo.image}
+          formats={['webp']}
+          fallbackFormat="jpg"
+          width={960}
+          widths={[640, 960, 1280]}
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          alt={photo.alt}
+          class="h-full w-full object-cover"
+          loading={index === 0 ? 'eager' : 'lazy'}
+          fetchpriority={index === 0 ? 'high' : 'auto'}
+        />
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-5 pt-14 pb-4">
+          <span class="inline-block rounded bg-pcs-red px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">
+            {photo.categoryLabel}
+          </span>
+          <p class="mt-1.5 font-display text-xl font-bold tracking-wide text-white sm:text-2xl">
+            {photo.title}
+          </p>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+
+  {photos.length > 1 && (
+    <>
+      <button
+        type="button"
+        id="slide-prev"
+        class="absolute top-1/2 left-3 z-20 -translate-y-1/2 rounded-full border border-white/20 bg-black/65 p-2 text-white backdrop-blur-sm transition hover:border-pcs-red hover:bg-pcs-red"
+        aria-label="Previous photo"
+      >
+        <ChevronLeft class="h-5 w-5" aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        id="slide-next"
+        class="absolute top-1/2 right-3 z-20 -translate-y-1/2 rounded-full border border-white/20 bg-black/65 p-2 text-white backdrop-blur-sm transition hover:border-pcs-red hover:bg-pcs-red"
+        aria-label="Next photo"
+      >
+        <ChevronRight class="h-5 w-5" aria-hidden="true" />
+      </button>
+
+      <div
+        class="absolute top-3 right-3 z-20 flex items-center gap-1.5 rounded-full border border-white/15 bg-black/65 px-2.5 py-1.5 backdrop-blur-sm"
+        role="tablist"
+        aria-label="Select slide"
+      >
+        {photos.map((photo, index) => (
+          <button
+            type="button"
+            data-slide-dot={index}
+            aria-label={`Show photo ${index + 1}: ${photo.title}`}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            class:list={[
+              'hero-dot h-2.5 rounded-full transition-all',
+              index === 0 ? 'w-7 bg-pcs-red' : 'w-2.5 bg-white/50 hover:bg-white',
+            ]}
+          />
+        ))}
+      </div>
+    </>
+  )}
+</div>
+
+<script>
+  const container = document.getElementById('hero-slideshow');
+  const slides = Array.from(document.querySelectorAll<HTMLElement>('.hero-slide'));
+  const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('.hero-dot'));
+  const prevBtn = document.getElementById('slide-prev');
+  const nextBtn = document.getElementById('slide-next');
+
+  if (slides.length > 1) {
+    let current = 0;
+    let timer: number | undefined;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function goTo(index: number) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const active = i === current;
+        slide.classList.toggle('opacity-100', active);
+        slide.classList.toggle('z-10', active);
+        slide.classList.toggle('opacity-0', !active);
+        slide.classList.toggle('z-0', !active);
+        slide.classList.toggle('pointer-events-none', !active);
+        slide.setAttribute('aria-hidden', String(!active));
+      });
+      dots.forEach((dot, i) => {
+        const active = i === current;
+        dot.classList.toggle('w-7', active);
+        dot.classList.toggle('bg-pcs-red', active);
+        dot.classList.toggle('w-2.5', !active);
+        dot.classList.toggle('bg-white/50', !active);
+        dot.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    function startAuto() {
+      if (prefersReducedMotion) return;
+      stopAuto();
+      timer = window.setInterval(() => goTo(current + 1), 5000);
+    }
+
+    function stopAuto() {
+      if (timer !== undefined) {
+        window.clearInterval(timer);
+        timer = undefined;
+      }
+    }
+
+    prevBtn?.addEventListener('click', () => {
+      goTo(current - 1);
+      startAuto();
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      goTo(current + 1);
+      startAuto();
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = Number(dot.dataset.slideDot ?? 0);
+        goTo(idx);
+        startAuto();
+      });
+    });
+
+    container?.addEventListener('mouseenter', stopAuto);
+    container?.addEventListener('mouseleave', startAuto);
+    startAuto();
+  }
+</script>

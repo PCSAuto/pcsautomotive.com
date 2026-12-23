@@ -1,0 +1,61 @@
+---
+import { Picture } from 'astro:assets';
+import { Phone, ArrowLeft } from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import business from '@/data/business.json';
+import circleLogo from '@/assets/brand/pcsauto-logo.png';
+---
+
+<BaseLayout
+  title="Page Not Found | PCS Automotive & Auto Body"
+  description="The page you requested could not be found. Visit PCS Automotive & Auto Body in Cleveland, OH or call our Auto Shop or Body Shop directly."
+  noindex={true}
+>
+  <section class="pcs-mesh-bg py-20 text-white sm:py-28">
+    <div class="mx-auto flex max-w-2xl flex-col items-center px-4 text-center sm:px-6">
+      <Picture
+        src={circleLogo}
+        formats={['webp']}
+        fallbackFormat="png"
+        width={240}
+        widths={[160, 240]}
+        sizes="120px"
+        alt="PCS Auto Logo"
+        class="h-28 w-28 object-contain"
+      />
+      <p class="mt-6 text-xs font-bold uppercase tracking-widest text-pcs-red-light">
+        Error 404
+      </p>
+      <h1 class="mt-2 font-display text-5xl font-extrabold uppercase tracking-tight sm:text-6xl">
+        Page Not Found
+      </h1>
+      <p class="mt-4 text-base text-gray-300">
+        The link you followed may have moved as we upgrade our new website. Head back to our home page or call our Cleveland shops directly.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 rounded-lg bg-pcs-red px-6 py-3 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-pcs-red-dark"
+        >
+          <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+          <span>Back to Home</span>
+        </a>
+        <a
+          href={business.locations.autoRepair.phoneHref}
+          class="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-pcs-charcoal px-5 py-3 text-sm font-bold text-white transition hover:border-pcs-red"
+        >
+          <Phone class="h-4 w-4 text-pcs-red-light" aria-hidden="true" />
+          <span>Auto: {business.locations.autoRepair.phoneDisplay}</span>
+        </a>
+        <a
+          href={business.locations.autoBody.phoneHref}
+          class="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-pcs-charcoal px-5 py-3 text-sm font-bold text-white transition hover:border-pcs-red"
+        >
+          <Phone class="h-4 w-4 text-pcs-red-light" aria-hidden="true" />
+          <span>Body: {business.locations.autoBody.phoneDisplay}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

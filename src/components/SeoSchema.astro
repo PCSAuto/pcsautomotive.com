@@ -1,0 +1,86 @@
+---
+import business from '@/data/business.json';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'AutoRepair',
+      '@id': `${business.siteUrl}/#auto-repair`,
+      name: business.locations.autoRepair.name,
+      alternateName: 'PCS Automotive of Cleveland',
+      slogan: business.tagline,
+      url: `${business.siteUrl}/`,
+      image: `${business.siteUrl}/og-image.jpg`,
+      logo: `${business.siteUrl}/icon-512.png`,
+      telephone: business.locations.autoRepair.phoneSchema,
+      email: business.email,
+      priceRange: '$$',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: business.locations.autoRepair.street,
+        addressLocality: 'Cleveland',
+        addressRegion: 'OH',
+        postalCode: '44111',
+        addressCountry: 'US',
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: business.locations.autoRepair.lat,
+        longitude: business.locations.autoRepair.lng,
+      },
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: business.hours.schemaDays,
+          opens: business.hours.opens,
+          closes: business.hours.closes,
+        },
+      ],
+      areaServed: [
+        'Cleveland, OH',
+        "Kamm's Corners, Cleveland, OH",
+        'West Park, Cleveland, OH',
+        'Lakewood, OH',
+        'Rocky River, OH',
+        'Fairview Park, OH',
+        'Brook Park, OH',
+        'Parma, OH',
+      ],
+      sameAs: [business.facebookUrl],
+      department: [
+        {
+          '@type': 'AutoBodyShop',
+          '@id': `${business.siteUrl}/#auto-body`,
+          name: business.locations.autoBody.name,
+          telephone: business.locations.autoBody.phoneSchema,
+          email: business.email,
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: business.locations.autoBody.street,
+            addressLocality: 'Cleveland',
+            addressRegion: 'OH',
+            postalCode: '44111',
+            addressCountry: 'US',
+          },
+          geo: {
+            '@type': 'GeoCoordinates',
+            latitude: business.locations.autoBody.lat,
+            longitude: business.locations.autoBody.lng,
+          },
+          openingHoursSpecification: [
+            {
+              '@type': 'OpeningHoursSpecification',
+              dayOfWeek: business.hours.schemaDays,
+              opens: business.hours.opens,
+              closes: business.hours.closes,
+            },
+          ],
+        },
+      ],
+    },
+  ],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
