@@ -1,0 +1,234 @@
+export interface AttributionData {
+  click_id: string;
+  code: string;
+  utm_source: string;
+  utm_medium: string;
+  utm_campaign: string;
+  utm_content: string;
+  utm_term: string;
+  gclid: string;
+  fbclid: string;
+  landing_path: string;
+  captured_at: string;
+}
+
+export interface TrackingEventPayload {
+  shop?: 'auto_repair' | 'auto_body' | 'both' | '';
+  placement?: string;
+  target_value?: string;
+}
+
+declare global {
+  interface Window {
+    __pcsTrackEndpoint?: string;
+    __pcsTrackEvent?: (eventName: string, payload?: TrackingEventPayload) => void;
+    gtag?: (...args: unknown[]) => void;
+    dataLayer?: Record<string, unknown>[];
+    zaraz?: { track?: (name: string, props?: Record<string, unknown>) => void };
+  }
+}
+
+const SESSION_KEY = 'pcs_attr_session_v1';
+const FIRST_TOUCH_KEY = 'pcs_attr_first_v1';
+const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+
+function safeGet(storage: Storage, key: string): AttributionData | null {
+  try {
+    const raw = storage.getItem(key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as AttributionData;
+    if (storage === localStorage && parsed.captured_at) {
+      const age = Date.now() - Date.parse(parsed.captured_at);
+      if (Number.isFinite(age) && age > THIRTY_DAYS_MS) {
+        storage.removeItem(key);
+        return null;
+      }
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function safeSet(storage: Storage, key: string, value: AttributionData): void {
+  try {
+    storage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Storage unavailable (private browsing / strict quota)
+  }
+}
+
+function readUrlAttribution(): AttributionData | null {
+  const params = new URLSearchParams(window.location.search);
+  const gclid =
+    params.get('gclid') || params.get('gbraid') || params.get('wbraid') || '';
+  const fbclid = params.get('fbclid') || '';
+  const utm_source = params.get('utm_source') || '';
+  const utm_medium = params.get('utm_medium') || '';
+  const utm_campaign = params.get('utm_campaign') || '';
+  const utm_content = params.get('utm_content') || '';
+  const utm_term = params.get('utm_term') || '';
+  const code = (params.get('code') || '').toUpperCase();
+  const click_id = params.get('cid') || '';
+
+  const hasSignal = Boolean(
+    click_id || code || utm_source || utm_campaign || gclid || fbclid
+  );
+  if (!hasSignal) return null;
+
+  return {
+    click_id,
+    code,
+    utm_source: utm_source || (gclid ? 'google' : fbclid ? 'facebook' : ''),
+    utm_medium: utm_medium || (gclid ? 'cpc' : fbclid ? 'paid_social' : ''),
+    utm_campaign,
+    utm_content,
+    utm_term,
+    gclid,
+    fbclid,
+    landing_path: window.location.pathname,
+    captured_at: new Date().toISOString(),
+  };
+}
+
+export function getAttribution(): AttributionData {
+  const sessionAttr = safeGet(sessionStorage, SESSION_KEY);
+  if (sessionAttr) return sessionAttr;
+  const firstAttr = safeGet(localStorage, FIRST_TOUCH_KEY);
+  if (firstAttr) return firstAttr;
+  return {
+    click_id: '',
+    code: '',
+    utm_source: '',
+    utm_medium: '',
+    utm_campaign: '',
+    utm_content: '',
+    utm_term: '',
+    gclid: '',
+    fbclid: '',
+    landing_path: window.location.pathname,
+    captured_at: '',
+  };
+}
+
+function inferShopFromUrl(href: string): 'auto_repair' | 'auto_body' | '' {
+  if (href.includes('2513130') || href.includes('13920')) return 'auto_repair';
+  if (href.includes('2514242') || href.includes('13801')) return 'auto_body';
+  return '';
+}
+
+function inferPlacement(el: Element): string {
+  const explicit = el.closest('[data-track-placement]')?.getAttribute('data-track-placement');
+  if (explicit) return explicit;
+  if (el.closest('header')) return 'header';
+  if (el.closest('footer')) return 'footer';
+  if (el.closest('.leaflet-popup')) return 'map_popup';
+  if (el.closest('#locations')) return 'locations_section';
+  if (el.closest('#top')) return 'hero';
+  return 'page_body';
+}
+
+export function trackEvent(eventName: string, payload: TrackingEventPayload = {}): void {
+  const attr = getAttribution();
+  const data = {
+    event_name: eventName,
+    shop: payload.shop ?? '',
+    placement: payload.placement ?? '',
+    target_value: payload.target_value ?? '',
+    page_path: window.location.pathname,
+    click_id: attr.click_id,
+    code: attr.code,
+    utm_source: attr.utm_source,
+    utm_medium: attr.utm_medium,
+    utm_campaign: attr.utm_campaign,
+    utm_content: attr.utm_content,
+    gclid: attr.gclid,
+    fbclid: attr.fbclid,
+  };
+
+  // 1. First-party Cloudflare Worker beacon (zero ad-blocker loss, $0/mo)
+  const endpoint = window.__pcsTrackEndpoint;
+  if (endpoint) {
+    const json = JSON.stringify(data);
+    try {
+      if (navigator.sendBeacon) {
+        const blob = new Blob([json], { type: 'application/json' });
+        navigator.sendBeacon(endpoint, blob);
+      } else {
+        fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: json,
+          keepalive: true,
+        }).catch(() => {});
+      }
+    } catch {
+      // Never interfere with user navigation or tel: dialer
+    }
+  }
+
+  // 2. GA4 / GTM / Cloudflare Zaraz fan-out (if enabled)
+  try {
+    window.gtag?.('event', eventName, data);
+    if (Array.isArray(window.dataLayer)) {
+      window.dataLayer.push({ event: eventName, ...data });
+    }
+    window.zaraz?.track?.(eventName, data);
+  } catch {
+    // Ignore third-party script errors
+  }
+}
+
+export function initTracking(eventEndpoint: string): void {
+  window.__pcsTrackEndpoint = eventEndpoint;
+  window.__pcsTrackEvent = trackEvent;
+
+  // Capture & persist incoming campaign attribution silently
+  const incoming = readUrlAttribution();
+  if (incoming) {
+    safeSet(sessionStorage, SESSION_KEY, incoming);
+    if (!safeGet(localStorage, FIRST_TOUCH_KEY)) {
+      safeSet(localStorage, FIRST_TOUCH_KEY, incoming);
+    }
+
+    const landedKey = 'pcs_attr_landed_sent';
+    if (!sessionStorage.getItem(landedKey)) {
+      sessionStorage.setItem(landedKey, '1');
+      trackEvent('attributed_landing', {
+        placement: 'landing',
+        target_value: window.location.pathname,
+      });
+    }
+  }
+
+  // Delegated click tracking across all tel: phone links and Google Maps direction links
+  document.addEventListener(
+    'click',
+    (event) => {
+      const target = event.target as Element | null;
+      const anchor = target?.closest('a[href]') as HTMLAnchorElement | null;
+      if (!anchor) return;
+
+      const href = anchor.getAttribute('href') || '';
+      const explicitShop = anchor.getAttribute('data-track-shop') as
+        | 'auto_repair'
+        | 'auto_body'
+        | null;
+
+      if (href.startsWith('tel:')) {
+        trackEvent('call_click', {
+          shop: explicitShop || inferShopFromUrl(href),
+          placement: inferPlacement(anchor),
+          target_value: href.replace(/^tel:/, ''),
+        });
+      } else if (href.includes('google.com/maps') || href.includes('maps.google.com')) {
+        trackEvent('directions_click', {
+          shop: explicitShop || inferShopFromUrl(href),
+          placement: inferPlacement(anchor),
+          target_value: href,
+        });
+      }
+    },
+    { capture: true }
+  );
+}

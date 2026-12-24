@@ -8,6 +8,11 @@
   "email": "pcsauto1@gmail.com",
   "facebookUrl": "https://www.facebook.com/PCS-Automotive-118290299566860",
   "mapEmbedUrl": "https://www.google.com/maps/d/embed?mid=1e1clh1ai4mJ1Phwax7u_p7PvtxDP0K98",
+  "tracking": {
+    "eventEndpoint": "https://go.pcsautomotive.com/e",
+    "ga4MeasurementId": "",
+    "gtmContainerId": ""
+  },
   "dropOffNote": "Walk-ins limited — drop-off recommended",
   "loanerFootnote": "Full coverage insurance required for loaner vehicles; subject to availability. Final pricing confirmed upon inspection.",
   "hours": {

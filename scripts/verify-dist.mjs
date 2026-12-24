@@ -64,6 +64,13 @@ let webpCount = 0;
 for (const [page, html] of Object.entries(pageContents)) {
   if (!html) continue;
 
+  if (!html.includes('https://go.pcsautomotive.com/e')) {
+    errors.push(`Missing first-party tracking endpoint meta in dist/${page}`);
+  }
+  if (/cfat_|PCS_TRACKING_ADMIN_KEY/i.test(html)) {
+    errors.push(`Potential secret leak detected in dist/${page}`);
+  }
+
   const typoMatch = html.match(forbiddenLegacyTypos);
   if (typoMatch) {
     errors.push(`Found forbidden legacy typo "${typoMatch[0]}" in dist/${page}`);

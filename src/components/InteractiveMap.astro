@@ -69,6 +69,8 @@ const mapConfig = {
         : business.locations.autoRepair.directionsUrl}
       target="_blank"
       rel="noopener noreferrer"
+      data-track-placement="map_header_directions"
+      data-track-shop={highlightShop === 'autoBody' ? 'auto_body' : 'auto_repair'}
       class="inline-flex items-center gap-1.5 text-xs font-bold text-pcs-chrome transition hover:text-white"
     >
       <Navigation class="h-3.5 w-3.5 text-pcs-red-light" aria-hidden="true" />
@@ -187,7 +189,7 @@ const mapConfig = {
       });
     }
 
-    function popupHtml(shop: ShopPin) {
+    function popupHtml(shop: ShopPin, shopKey: 'auto_repair' | 'auto_body') {
       return `
         <div style="min-width: 210px; font-family: inherit;">
           <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #E63940;">
@@ -200,10 +202,10 @@ const mapConfig = {
             ${shop.street}, ${shop.cityStateZip}
           </div>
           <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 6px;">
-            <a href="${shop.phoneHref}" style="display: block; text-align: center; background: #C8191E; color: #FFFFFF; font-weight: 800; font-size: 13px; padding: 7px 10px; border-radius: 8px; text-decoration: none;">
+            <a href="${shop.phoneHref}" data-track-placement="map_popup" data-track-shop="${shopKey}" style="display: block; text-align: center; background: #C8191E; color: #FFFFFF; font-weight: 800; font-size: 13px; padding: 7px 10px; border-radius: 8px; text-decoration: none;">
               Call ${shop.phoneDisplay}
             </a>
-            <a href="${shop.directionsUrl}" target="_blank" rel="noopener noreferrer" style="display: block; text-align: center; background: #1F2329; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.2); font-weight: 700; font-size: 12px; padding: 6px 10px; border-radius: 8px; text-decoration: none;">
+            <a href="${shop.directionsUrl}" target="_blank" rel="noopener noreferrer" data-track-placement="map_popup" data-track-shop="${shopKey}" style="display: block; text-align: center; background: #1F2329; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.2); font-weight: 700; font-size: 12px; padding: 6px 10px; border-radius: 8px; text-decoration: none;">
               Get Directions in Google Maps ↗
             </a>
           </div>
@@ -227,7 +229,15 @@ const mapConfig = {
       zIndexOffset: cfg.highlightShop !== 'autoBody' ? 500 : 200,
     })
       .addTo(map)
-      .bindPopup(popupHtml(cfg.autoRepair));
+      .bindPopup(popupHtml(cfg.autoRepair, 'auto_repair'));
+
+    autoRepairMarker.on('click', () => {
+      window.__pcsTrackEvent?.('map_interaction', {
+        shop: 'auto_repair',
+        placement: 'map_pin',
+        target_value: 'pin_13920',
+      });
+    });
 
     const autoBodyMarker = L.marker([cfg.autoBody.lat, cfg.autoBody.lng], {
       icon: createPinIcon({
@@ -239,7 +249,15 @@ const mapConfig = {
       zIndexOffset: cfg.highlightShop === 'autoBody' ? 500 : 200,
     })
       .addTo(map)
-      .bindPopup(popupHtml(cfg.autoBody));
+      .bindPopup(popupHtml(cfg.autoBody, 'auto_body'));
+
+    autoBodyMarker.on('click', () => {
+      window.__pcsTrackEvent?.('map_interaction', {
+        shop: 'auto_body',
+        placement: 'map_pin',
+        target_value: 'pin_13801',
+      });
+    });
 
     const bothBounds = L.latLngBounds(
       [cfg.autoRepair.lat, cfg.autoRepair.lng],
@@ -273,12 +291,27 @@ const mapConfig = {
         if (target === 'autoRepair') {
           map.flyTo([cfg.autoRepair.lat, cfg.autoRepair.lng], 18, { duration: 0.6 });
           autoRepairMarker.openPopup();
+          window.__pcsTrackEvent?.('map_interaction', {
+            shop: 'auto_repair',
+            placement: 'map_focus_button',
+            target_value: 'focus_13920',
+          });
         } else if (target === 'autoBody') {
           map.flyTo([cfg.autoBody.lat, cfg.autoBody.lng], 18, { duration: 0.6 });
           autoBodyMarker.openPopup();
+          window.__pcsTrackEvent?.('map_interaction', {
+            shop: 'auto_body',
+            placement: 'map_focus_button',
+            target_value: 'focus_13801',
+          });
         } else {
           map.closePopup();
           fitBoth();
+          window.__pcsTrackEvent?.('map_interaction', {
+            shop: 'both',
+            placement: 'map_focus_button',
+            target_value: 'focus_both',
+          });
         }
       });
     });

@@ -1,0 +1,56 @@
+---
+import business from '@/data/business.json';
+
+const tracking = (business as {
+  tracking?: {
+    eventEndpoint?: string;
+    ga4MeasurementId?: string;
+    gtmContainerId?: string;
+  };
+}).tracking ?? {};
+
+const eventEndpoint = tracking.eventEndpoint || 'https://go.pcsautomotive.com/e';
+const ga4Id = tracking.ga4MeasurementId || '';
+const gtmId = tracking.gtmContainerId || '';
+---
+
+{gtmId && (
+  <script is:inline define:vars={{ gtmId }}>
+    window.dataLayer = window.dataLayer || [];
+    (function (w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s),
+        dl = l != 'dataLayer' ? '&l=' + l : '';
+      j.async = true;
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', gtmId);
+  </script>
+)}
+
+{!gtmId && ga4Id && (
+  <>
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}></script>
+    <script is:inline define:vars={{ ga4Id }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', ga4Id);
+    </script>
+  </>
+)}
+
+<meta name="pcs-track-endpoint" content={eventEndpoint} />
+
+<script>
+  import { initTracking } from '@/lib/tracking';
+
+  const meta = document.querySelector('meta[name="pcs-track-endpoint"]');
+  const endpoint = meta?.getAttribute('content') || 'https://go.pcsautomotive.com/e';
+  initTracking(endpoint);
+</script>

@@ -11,6 +11,7 @@ import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import MobileActionBar from '@/components/MobileActionBar.astro';
 import SeoSchema from '@/components/SeoSchema.astro';
+import TrackingScripts from '@/components/TrackingScripts.astro';
 
 interface Props {
   title?: string;
@@ -66,6 +67,7 @@ const ogImageUrl = `${business.siteUrl}/og-image.jpg`;
     <meta name="twitter:image" content={ogImageUrl} />
 
     <SeoSchema breadcrumbs={breadcrumbs} faqs={faqs} />
+    <TrackingScripts />
   </head>
   <body class="bg-pcs-black text-gray-900 antialiased pb-16 md:pb-0">
     <a
