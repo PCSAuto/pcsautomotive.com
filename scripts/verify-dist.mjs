@@ -72,6 +72,9 @@ for (const [page, html] of Object.entries(pageContents)) {
   if (!html.includes('https://go.pcsautomotive.com/e')) {
     errors.push(`Missing first-party tracking endpoint meta in dist/${page}`);
   }
+  if (!html.includes('https://www.googletagmanager.com/gtm.js?id=GTM-M6DWNCPP')) {
+    errors.push(`Missing GTM-M6DWNCPP script tag in dist/${page}`);
+  }
   if (/cfat_|PCS_TRACKING_ADMIN_KEY/i.test(html)) {
     errors.push(`Potential secret leak detected in dist/${page}`);
   }
