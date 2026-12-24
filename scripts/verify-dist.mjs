@@ -45,6 +45,11 @@ assertFile('llms.txt', (c) => {
   }
 });
 assertFile('sitemap-index.xml');
+assertFile('sitemap.xml', (c) => {
+  if (!c.includes('https://pcsautomotive.com/sitemap-0.xml')) {
+    errors.push('dist/sitemap.xml missing sitemap-0.xml reference');
+  }
+});
 assertFile('sitemap-0.xml', (c) => {
   if (!c.includes('https://pcsautomotive.com/services/') || !c.includes('https://pcsautomotive.com/auto-body/')) {
     errors.push('dist/sitemap-0.xml missing /services/ or /auto-body/ URLs');
