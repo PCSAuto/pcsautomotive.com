@@ -6,18 +6,22 @@ const tracking = (business as {
     eventEndpoint?: string;
     ga4MeasurementId?: string;
     gtmContainerId?: string;
+    googleAdsId?: string;
+    googleAdsConversions?: Record<string, string>;
   };
 }).tracking ?? {};
 
 const eventEndpoint = tracking.eventEndpoint || 'https://go.pcsautomotive.com/e';
 const ga4Id = tracking.ga4MeasurementId || '';
 const gtmId = tracking.gtmContainerId || '';
+const googleAdsId = tracking.googleAdsId || '';
+const googleAdsConversions = tracking.googleAdsConversions ?? {};
 ---
 
 {gtmId && (
   <>
     <script async src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}></script>
-    <script is:inline>
+    <script is:inline define:vars={{ googleAdsId }}>
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
       function gtag() {
@@ -25,6 +29,9 @@ const gtmId = tracking.gtmContainerId || '';
       }
       window.gtag = gtag;
       gtag('js', new Date());
+      if (googleAdsId) {
+        gtag('config', googleAdsId);
+      }
     </script>
   </>
 )}
@@ -32,7 +39,7 @@ const gtmId = tracking.gtmContainerId || '';
 {!gtmId && ga4Id && (
   <>
     <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}></script>
-    <script is:inline define:vars={{ ga4Id }}>
+    <script is:inline define:vars={{ ga4Id, googleAdsId }}>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         window.dataLayer.push(arguments);
@@ -40,16 +47,32 @@ const gtmId = tracking.gtmContainerId || '';
       window.gtag = gtag;
       gtag('js', new Date());
       gtag('config', ga4Id);
+      if (googleAdsId) {
+        gtag('config', googleAdsId);
+      }
     </script>
   </>
 )}
 
 <meta name="pcs-track-endpoint" content={eventEndpoint} />
+<meta name="pcs-gads-conversions" content={JSON.stringify(googleAdsConversions)} />
 
 <script>
   import { initTracking } from '@/lib/tracking';
 
   const meta = document.querySelector('meta[name="pcs-track-endpoint"]');
   const endpoint = meta?.getAttribute('content') || 'https://go.pcsautomotive.com/e';
-  initTracking(endpoint);
+
+  let conversions: Record<string, string> = {};
+  const convMeta = document.querySelector('meta[name="pcs-gads-conversions"]');
+  const rawConv = convMeta?.getAttribute('content');
+  if (rawConv) {
+    try {
+      conversions = JSON.parse(rawConv) as Record<string, string>;
+    } catch {
+      conversions = {};
+    }
+  }
+
+  initTracking(endpoint, conversions);
 </script>

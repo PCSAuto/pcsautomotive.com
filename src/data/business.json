@@ -11,7 +11,12 @@
   "tracking": {
     "eventEndpoint": "https://go.pcsautomotive.com/e",
     "ga4MeasurementId": "",
-    "gtmContainerId": "GTM-M6DWNCPP"
+    "gtmContainerId": "GTM-M6DWNCPP",
+    "googleAdsId": "AW-18653030783",
+    "googleAdsConversions": {
+      "call_click": "AW-18653030783/pdCmCKvo6dQdEP_Sur5F",
+      "directions_click": "AW-18653030783/KjhjCK7o6dQdEP_Sur5F"
+    }
   },
   "dropOffNote": "Walk-ins limited — drop-off recommended",
   "loanerFootnote": "Full coverage insurance required for loaner vehicles; subject to availability. Final pricing confirmed upon inspection.",

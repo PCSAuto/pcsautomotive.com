@@ -32,6 +32,8 @@ const SESSION_KEY = 'pcs_attr_session_v1';
 const FIRST_TOUCH_KEY = 'pcs_attr_first_v1';
 const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
+let googleAdsConversions: Record<string, string> = {};
+
 function safeGet(storage: Storage, key: string): AttributionData | null {
   try {
     const raw = storage.getItem(key);
@@ -167,10 +169,20 @@ export function trackEvent(eventName: string, payload: TrackingEventPayload = {}
     }
   }
 
-  // 2. GA4 / GTM / Cloudflare Zaraz fan-out (if enabled)
+  // 2. GA4 / GTM / Google Ads Conversions / Cloudflare Zaraz fan-out (if enabled)
   try {
-    window.gtag?.('event', eventName, data);
-    if (Array.isArray(window.dataLayer)) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, data);
+      const sendTo = googleAdsConversions[eventName];
+      if (sendTo) {
+        window.gtag('event', 'conversion', {
+          send_to: sendTo,
+          value: 1.0,
+          currency: 'USD',
+          transport_type: 'beacon',
+        });
+      }
+    } else if (Array.isArray(window.dataLayer)) {
       window.dataLayer.push({ event: eventName, ...data });
     }
     window.zaraz?.track?.(eventName, data);
@@ -179,9 +191,13 @@ export function trackEvent(eventName: string, payload: TrackingEventPayload = {}
   }
 }
 
-export function initTracking(eventEndpoint: string): void {
+export function initTracking(
+  eventEndpoint: string,
+  conversions: Record<string, string> = {}
+): void {
   window.__pcsTrackEndpoint = eventEndpoint;
   window.__pcsTrackEvent = trackEvent;
+  googleAdsConversions = { ...conversions };
 
   // Capture & persist incoming campaign attribution silently
   const incoming = readUrlAttribution();
