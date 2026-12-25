@@ -149,17 +149,21 @@ export function trackEvent(eventName: string, payload: TrackingEventPayload = {}
   };
 
   // 1. First-party Cloudflare Worker beacon (zero ad-blocker loss, $0/mo)
+  // Use CORS-safelisted text/plain so sendBeacon avoids a credentialed OPTIONS preflight.
   const endpoint = window.__pcsTrackEndpoint;
   if (endpoint) {
     const json = JSON.stringify(data);
     try {
+      let sent = false;
       if (navigator.sendBeacon) {
-        const blob = new Blob([json], { type: 'application/json' });
-        navigator.sendBeacon(endpoint, blob);
-      } else {
+        const blob = new Blob([json], { type: 'text/plain;charset=UTF-8' });
+        sent = navigator.sendBeacon(endpoint, blob);
+      }
+      if (!sent) {
         fetch(endpoint, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          credentials: 'omit',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
           body: json,
           keepalive: true,
         }).catch(() => {});
