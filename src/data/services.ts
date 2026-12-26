@@ -74,10 +74,10 @@ export const serviceCategories: ServiceCategory[] = [
           'Complete front and rear brake pad and rotor replacement, rear brake cleaning & adjustment, calipers, and brake line service.',
       },
       {
-        name: 'Tires, Rotations & Free Tire Plugs',
+        name: 'Tires, Free Air & Free Tire Repair',
         description:
-          'Competitive tire pricing, tire mounting and rotations, plus fast FREE tire plugs and flat tire repairs.',
-        highlight: 'Free Tire Plugs',
+          'Competitive tire pricing, tire mounting and rotations, complimentary air checks, and FREE flat tire repair (plugging on repairable tread punctures — and if needed, we will even remount the tire on the rim). Because pulling a wheel requires an open bay and our bays stay busy, drop-off is recommended for tire repair.',
+        highlight: 'Free Air & Repair',
       },
       {
         name: 'Wheel Alignments',
@@ -204,6 +204,11 @@ export const autoBodyFaqs: FaqItem[] = [
     question: 'Do I have to use the body shop my insurance company recommends in Ohio?',
     answer:
       'No. Under Ohio law, you have the right to choose any licensed collision repair facility you trust. Even if your insurer suggests a preferred shop, you can bring your vehicle directly to PCS Auto Body at 13801 Triskett Rd and we will work directly with your insurance adjuster.',
+  },
+  {
+    question: 'Can PCS Auto Body help cover my insurance deductible?',
+    answer:
+      'Yes. PCS Auto Body covers up to $500 of your insurance deductible on qualifying collision repair claims. Bring your vehicle to 13801 Triskett Rd for a free written estimate or call (216) 251-4242 to confirm eligibility on your claim.',
   },
   {
     question: 'How do free loaner cars work while my car is in the body shop?',

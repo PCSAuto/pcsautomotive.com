@@ -56,19 +56,19 @@
   "highlights": [
     {
       "label": "Free Diagnostics & Estimates",
-      "detail": "Honest mechanical inspections & collision estimates at no charge"
+      "detail": "Honest mechanical check-engine scans & collision estimates at $0"
     },
     {
-      "label": "Free Loaner Cars*",
-      "detail": "Available while your vehicle is in our shop (full coverage required)"
+      "label": "Free Air & Free Tire Repair",
+      "detail": "Free air checks & flat tire repair on tread punctures (drop-off recommended)"
     },
     {
-      "label": "Undercoating & Detailing",
-      "detail": "Ohio road-salt rust protection plus inside & outside detailing"
+      "label": "Free Loaner Vehicles*",
+      "detail": "Available while your vehicle is in our mechanic or body bays (full coverage req.)"
     },
     {
-      "label": "Two Triskett Rd Shops",
-      "detail": "Dedicated mechanical, fleet, collision & frame bays under one name"
+      "label": "Up to $500 Deductible Help",
+      "detail": "Body shop covers up to $500 of your deductible on qualifying collision claims"
     }
   ],
   "services": {
@@ -77,9 +77,9 @@
       "intro": "With fast turnaround times and honest pricing, our Mechanic Shop handles everyday maintenance, major repairs, and commercial fleets. Walk-ins are limited — drop-off is recommended.",
       "items": [
         "FREE diagnostics & inspections",
-        "Oil changes (standard & full synthetic) & preventative maintenance",
+        "Standard ($50) & full synthetic ($75) oil changes & preventative maintenance",
         "Brakes, rotors, shocks, struts, CV axles & hub bearings",
-        "Tires, tire rotations, alignments & FREE tire plugs",
+        "Tires, rotations, alignments, FREE air & FREE flat tire repair (drop-off recommended)",
         "Transmission repair, complete tune-ups, exhaust, A/C & heating",
         "Wheelchair-lift vehicles, box trucks & commercial fleet service",
         "Free loaner cars available* & towing available upon request"
@@ -91,7 +91,7 @@
       "items": [
         "Complete collision repair for all makes & models",
         "Full structural frame shop & precision paint refinishing",
-        "Insurance claim support & deductible options on qualifying repairs",
+        "Up to $500 deductible coverage on qualifying insurance collision claims",
         "Undercoating — Ohio road-salt & undercarriage rust protection",
         "Inside & outside detailing for cars & trucks",
         "FREE estimates & inspections",
