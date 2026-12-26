@@ -25,10 +25,16 @@ export const serviceCategories: ServiceCategory[] = [
       'Skip quick-lube upsells and get thorough preventative maintenance from experienced Cleveland mechanics. Because our bays stay busy, walk-ins are limited and drop-off is recommended.',
     items: [
       {
-        name: 'Standard & Full Synthetic Oil Changes',
+        name: 'Standard Oil Change — $50',
         description:
-          'Oil, lube, and filter service with all fluid levels checked and topped off so your engine stays protected year-round.',
-        highlight: 'Drop-Off Recommended',
+          'Conventional oil, lube, and filter service with fluid levels checked and topped off. Up to 5 quarts; specialty filters or oil extra if applicable. Walk-ins limited — drop-off recommended.',
+        highlight: '$50 • Drop-Off',
+      },
+      {
+        name: 'Full Synthetic Oil Change — $75',
+        description:
+          'Full synthetic oil and filter service engineered for high-mileage and Cleveland winter protection, with fluid top-off included. Up to 5 quarts; specialty filters or oil extra if applicable.',
+        highlight: '$75 • Drop-Off',
       },
       {
         name: 'Batteries & Charging System',
@@ -43,8 +49,13 @@ export const serviceCategories: ServiceCategory[] = [
       {
         name: 'Preventative Inspections & Wiper Blades',
         description:
-          'Multi-point safety inspections, belts, hoses, filters, bulbs, and wiper blade installation.',
+          'Multi-point safety inspections, bulbs, and wiper blade installation to keep your daily driver safe in Northeast Ohio weather.',
         highlight: 'Free Inspections',
+      },
+      {
+        name: 'Belts, Hoses & Filter Maintenance',
+        description:
+          'Serpentine belts, radiator hoses, engine air filters, and cabin air filters replaced before wear turns into a roadside breakdown.',
       },
     ],
   },
