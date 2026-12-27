@@ -10,7 +10,7 @@
   "mapEmbedUrl": "https://www.google.com/maps/d/embed?mid=1e1clh1ai4mJ1Phwax7u_p7PvtxDP0K98",
   "tracking": {
     "eventEndpoint": "https://go.pcsautomotive.com/e",
-    "ga4MeasurementId": "",
+    "ga4MeasurementId": "G-SS3ENFL3CF",
     "gtmContainerId": "GTM-M6DWNCPP",
     "googleAdsId": "AW-18653030783",
     "googleAdsConversions": {
