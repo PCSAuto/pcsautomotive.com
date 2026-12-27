@@ -200,8 +200,11 @@ for (const [page, html] of Object.entries(pageContents)) {
   if (!html.includes('https://go.pcsautomotive.com/e')) {
     errors.push(`Missing first-party tracking endpoint meta in dist/${page}`);
   }
-  if (!html.includes('https://www.googletagmanager.com/gtm.js?id=GTM-M6DWNCPP')) {
-    errors.push(`Missing GTM-M6DWNCPP script tag in dist/${page}`);
+  if (!html.includes('/metrics/gtm.js?id=GTM-M6DWNCPP')) {
+    errors.push(`Missing first-party GTM-M6DWNCPP (/metrics/gtm.js) script tag in dist/${page}`);
+  }
+  if (html.includes('https://www.googletagmanager.com/gtm.js?id=GTM-M6DWNCPP')) {
+    errors.push(`Unexpected legacy googletagmanager.com/gtm.js script tag in dist/${page}`);
   }
   if (
     !html.includes('AW-18653030783/pdCmCKvo6dQdEP_Sur5F') ||
@@ -472,7 +475,7 @@ for (const [page, html] of Object.entries(pageContents)) {
 
   for (const ref of refs) {
     totalRefs.add(ref);
-    if (ref === '/') continue;
+    if (ref === '/' || ref === '/metrics/gtm.js') continue;
     const directTarget = path.join(distDir, ref);
     const indexTarget = path.join(distDir, ref, 'index.html');
     if (!fs.existsSync(directTarget) && !fs.existsSync(indexTarget)) {

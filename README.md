@@ -41,6 +41,6 @@ See **[docs/DNS-SETUP.md](./docs/DNS-SETUP.md)** for exact Squarespace DNS (`A`,
 ```bash
 npm install      # Install dependencies (requires Node 22+)
 npm run dev      # Start local dev server at http://localhost:4321
-npm run verify   # Type-check, production build, and verify links/SEO/assets
+npm run verify   # Type-check, production build, and verify links/SEO/assets/first-party /metrics/gtm.js
 npm run preview  # Preview the built site from ./dist
 ```
