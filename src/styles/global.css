@@ -12,9 +12,42 @@
   --color-pcs-silver: #9CA3AF;
   --color-pcs-light: #F3F4F6;
 
-  /* Typography */
-  --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* Typography (metric-matched fallbacks prevent CLS during web font load) */
+  --font-display: "Barlow Condensed", "Barlow Condensed Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter Fallback", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@font-face {
+  font-family: "Barlow Condensed Fallback";
+  src: local("Arial Bold"), local("Liberation Sans Bold"), local("Roboto Bold"), local("DejaVu Sans Bold"), local("Arial"), local("Liberation Sans"), local("Roboto"), local("DejaVu Sans");
+  font-style: normal;
+  font-weight: 100 900;
+  size-adjust: 69.5%;
+  ascent-override: 143.88%;
+  descent-override: 28.78%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Roboto"), local("DejaVu Sans");
+  font-style: normal;
+  font-weight: 100 500;
+  size-adjust: 106.8%;
+  ascent-override: 90.2%;
+  descent-override: 22.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial Bold"), local("Liberation Sans Bold"), local("Roboto Bold"), local("DejaVu Sans Bold"), local("Arial"), local("Liberation Sans");
+  font-style: normal;
+  font-weight: 600 900;
+  size-adjust: 106.8%;
+  ascent-override: 90.2%;
+  descent-override: 22.4%;
+  line-gap-override: 0%;
 }
 
 @layer base {

@@ -71,8 +71,8 @@ const { photos } = Astro.props;
       </button>
 
       <div
-        class="absolute top-3 right-3 z-20 flex items-center gap-1.5 rounded-full border border-white/15 bg-black/65 px-2.5 py-1.5 backdrop-blur-sm"
-        role="tablist"
+        class="absolute top-3 right-3 z-20 flex items-center gap-0.5 rounded-full border border-white/15 bg-black/65 px-1.5 py-1 backdrop-blur-sm"
+        role="group"
         aria-label="Select slide"
       >
         {photos.map((photo, index) => (
@@ -80,12 +80,17 @@ const { photos } = Astro.props;
             type="button"
             data-slide-dot={index}
             aria-label={`Show photo ${index + 1}: ${photo.title}`}
-            aria-selected={index === 0 ? 'true' : 'false'}
-            class:list={[
-              'hero-dot h-2.5 rounded-full transition-all',
-              index === 0 ? 'w-7 bg-pcs-red' : 'w-2.5 bg-white/50 hover:bg-white',
-            ]}
-          />
+            aria-pressed={index === 0 ? 'true' : 'false'}
+            class="hero-dot group inline-flex h-7 min-w-7 items-center justify-center rounded-full px-1 transition"
+          >
+            <span
+              class:list={[
+                'hero-dot-pill block h-2.5 rounded-full transition-all',
+                index === 0 ? 'w-6 bg-pcs-red' : 'w-2.5 bg-white/55 group-hover:bg-white',
+              ]}
+              aria-hidden="true"
+            />
+          </button>
         ))}
       </div>
     </>
@@ -117,11 +122,15 @@ const { photos } = Astro.props;
       });
       dots.forEach((dot, i) => {
         const active = i === current;
-        dot.classList.toggle('w-7', active);
-        dot.classList.toggle('bg-pcs-red', active);
-        dot.classList.toggle('w-2.5', !active);
-        dot.classList.toggle('bg-white/50', !active);
-        dot.setAttribute('aria-selected', String(active));
+        dot.setAttribute('aria-pressed', String(active));
+        const pill = dot.querySelector<HTMLElement>('.hero-dot-pill');
+        if (pill) {
+          pill.classList.toggle('w-6', active);
+          pill.classList.toggle('bg-pcs-red', active);
+          pill.classList.toggle('w-2.5', !active);
+          pill.classList.toggle('bg-white/55', !active);
+          pill.classList.toggle('group-hover:bg-white', !active);
+        }
       });
     }
 

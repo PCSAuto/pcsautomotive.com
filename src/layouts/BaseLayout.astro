@@ -1,8 +1,10 @@
 ---
 import '@fontsource-variable/inter';
-import '@fontsource/barlow-condensed/600.css';
-import '@fontsource/barlow-condensed/700.css';
-import '@fontsource/barlow-condensed/800.css';
+import '@fontsource/barlow-condensed/latin-700.css';
+import '@fontsource/barlow-condensed/latin-800.css';
+import interLatinWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import barlow700Woff2 from '@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2?url';
+import barlow800Woff2 from '@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2?url';
 import '@/styles/global.css';
 
 import business from '@/data/business.json';
@@ -39,6 +41,9 @@ const gtmId = (business as { tracking?: { gtmContainerId?: string } }).tracking?
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preload" as="font" type="font/woff2" href={barlow800Woff2} crossorigin="anonymous" />
+    <link rel="preload" as="font" type="font/woff2" href={barlow700Woff2} crossorigin="anonymous" />
+    <link rel="preload" as="font" type="font/woff2" href={interLatinWoff2} crossorigin="anonymous" />
     <TrackingScripts />
     <title>{title}</title>
     <meta name="description" content={description} />
