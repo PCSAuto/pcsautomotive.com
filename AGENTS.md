@@ -6,7 +6,7 @@
 
 - **Framework**: Astro 7 + Tailwind CSS 4 + TypeScript (static output → GitHub Pages via `.github/workflows/deploy.yml`).
 - **Git Object Format**: `sha256` — keep `actions/checkout@v7` (`v6.0.3+`) in `.github/workflows/{deploy,verify}.yml`.
-- **Routes**: `/` (`src/pages/index.astro`), `/services/`, `/auto-body/`, `/404.html`.
+- **Routes**: `/` (`src/pages/index.astro`), `/services/` (`src/pages/services.astro`), `/auto-body/` (`src/pages/auto-body.astro`), `/404.html` (`src/pages/404.astro`).
 - **Data, Schema & Tracking**:
   - `src/data/business.json` — business metadata, hours, rooftop coordinates, canonical social URLs (`facebook.com/PCSAutoCleveland`, `instagram.com/pcsautocleveland/`), tracking endpoint (`https://go.pcsautomotive.com/e`), and GTM container (`GTM-M6DWNCPP` v2: Conversion Linker + GA4 `G-SS3ENFL3CF` + Google Ads `AW-18653030783`).
   - `src/components/SeoSchema.astro` — parent corporate `Organization` (`#organization`) + `WebSite` (`#website`) + **sibling top-level** `AutoRepair` (`13920`, `#auto-repair`) & `AutoBodyShop` (`13801`, `#auto-body`) with `hasMap` & typed `City`/`Place` `areaServed`, dynamic `WebPage.mainEntity`, and verified-only `OfferCatalog` (**NEVER** nest `AutoBodyShop` under `AutoRepair.department` and omit `LocalBusiness` on `/404.html`).
@@ -31,5 +31,5 @@
 ## Core Web Vitals (`CLS = 0`, Mobile LCP `<= 1.5s`) & Accessibility (`100/100`) Guardrails
 
 - **Zero Font-Swap CLS**: Preserve the Chromium-measured metric-matched `@font-face` fallbacks (`"Barlow Condensed Fallback"`, `"Inter Fallback"`) in `src/styles/global.css` and the 3 critical Latin `.woff2` preloads in `src/layouts/BaseLayout.astro`. If `@fontsource` packages are upgraded, update the preload `.woff2` filenames to match Vite's emitted hashes. Do not add competing `fetchpriority="high"` to non-LCP header logos.
-- **Hero Slideshow LCP & Accessibility**: Keep Slide 1 eager (`fetchpriority="high"`) and Slides 2–5 deferred via `data-src`/`data-srcset` (so initial paint achieves `~1.4s` mobile LCP); keep slide controls on semantic `role="group"` + `aria-pressed` (never invalid `role="tablist"` without `tabpanel`s) with touch targets `>= 24px`.
+- **Hero Slideshow LCP, Deferred Map & Accessibility**: Keep Slide 1 eager (`fetchpriority="high"`) with `<link rel="preload" as="image">` WebP preload in `BaseLayout.astro`/`index.astro`, Slides 2–5 deferred via `data-src`/`data-srcset`, and below-the-fold Leaflet CSS/JS dynamically imported via `IntersectionObserver` in `InteractiveMap.astro` (so initial paint achieves consistent `<= 1.5s` mobile LCP with `CLS = 0`); keep slide controls on semantic `role="group"` + `aria-pressed` (never invalid `role="tablist"` without `tabpanel`s) with touch targets `>= 24px`.
 - **Post-Deploy Verification**: After layout, hero, or font changes, run `pcs gws pagespeed` (PageSpeed + live CrUX field CWV) and `pcs browser site-qa` to confirm live `CLS = 0`, `Accessibility = 100`, and `LCP <= 1.5s` across `/`, `/services/`, and `/auto-body/`.

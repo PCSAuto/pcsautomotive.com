@@ -21,6 +21,12 @@ interface Props {
   noindex?: boolean;
   breadcrumbs?: Array<{ name: string; url: string }>;
   faqs?: FaqItem[];
+  preloadImage?: {
+    href: string;
+    imagesrcset: string;
+    imagesizes: string;
+    type?: string;
+  };
 }
 
 const {
@@ -29,6 +35,7 @@ const {
   noindex = false,
   breadcrumbs = [],
   faqs = [],
+  preloadImage,
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, business.siteUrl).toString();
@@ -44,6 +51,17 @@ const gtmId = (business as { tracking?: { gtmContainerId?: string } }).tracking?
     <link rel="preload" as="font" type="font/woff2" href={barlow800Woff2} crossorigin="anonymous" />
     <link rel="preload" as="font" type="font/woff2" href={barlow700Woff2} crossorigin="anonymous" />
     <link rel="preload" as="font" type="font/woff2" href={interLatinWoff2} crossorigin="anonymous" />
+    {preloadImage && (
+      <link
+        rel="preload"
+        as="image"
+        type={preloadImage.type || 'image/webp'}
+        href={preloadImage.href}
+        imagesrcset={preloadImage.imagesrcset}
+        imagesizes={preloadImage.imagesizes}
+        fetchpriority="high"
+      />
+    )}
     <TrackingScripts />
     <title>{title}</title>
     <meta name="description" content={description} />

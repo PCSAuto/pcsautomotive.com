@@ -7,6 +7,8 @@ export interface AttributionData {
   utm_content: string;
   utm_term: string;
   gclid: string;
+  gbraid: string;
+  wbraid: string;
   fbclid: string;
   landing_path: string;
   captured_at: string;
@@ -95,8 +97,10 @@ function safeSet(storage: Storage, key: string, value: AttributionData): void {
 
 function readUrlAttribution(): AttributionData | null {
   const params = new URLSearchParams(window.location.search);
-  const gclid =
-    params.get('gclid') || params.get('gbraid') || params.get('wbraid') || '';
+  const gclid = params.get('gclid') || '';
+  const gbraid = params.get('gbraid') || '';
+  const wbraid = params.get('wbraid') || '';
+  const hasGoogleClickId = Boolean(gclid || gbraid || wbraid);
   const fbclid = params.get('fbclid') || '';
   const utm_source = params.get('utm_source') || '';
   const utm_medium = params.get('utm_medium') || '';
@@ -107,19 +111,21 @@ function readUrlAttribution(): AttributionData | null {
   const click_id = params.get('cid') || '';
 
   const hasSignal = Boolean(
-    click_id || code || utm_source || utm_campaign || gclid || fbclid
+    click_id || code || utm_source || utm_campaign || hasGoogleClickId || fbclid
   );
   if (!hasSignal) return null;
 
   return {
     click_id,
     code,
-    utm_source: utm_source || (gclid ? 'google' : fbclid ? 'facebook' : ''),
-    utm_medium: utm_medium || (gclid ? 'cpc' : fbclid ? 'paid_social' : ''),
+    utm_source: utm_source || (hasGoogleClickId ? 'google' : fbclid ? 'facebook' : ''),
+    utm_medium: utm_medium || (hasGoogleClickId ? 'cpc' : fbclid ? 'paid_social' : ''),
     utm_campaign,
     utm_content,
     utm_term,
     gclid,
+    gbraid,
+    wbraid,
     fbclid,
     landing_path: window.location.pathname,
     captured_at: new Date().toISOString(),
@@ -128,9 +134,21 @@ function readUrlAttribution(): AttributionData | null {
 
 export function getAttribution(): AttributionData {
   const sessionAttr = safeGet(sessionStorage, SESSION_KEY);
-  if (sessionAttr) return sessionAttr;
+  if (sessionAttr) {
+    return {
+      ...sessionAttr,
+      gbraid: sessionAttr.gbraid || '',
+      wbraid: sessionAttr.wbraid || '',
+    };
+  }
   const firstAttr = safeGet(localStorage, FIRST_TOUCH_KEY);
-  if (firstAttr) return firstAttr;
+  if (firstAttr) {
+    return {
+      ...firstAttr,
+      gbraid: firstAttr.gbraid || '',
+      wbraid: firstAttr.wbraid || '',
+    };
+  }
   return {
     click_id: '',
     code: '',
@@ -140,6 +158,8 @@ export function getAttribution(): AttributionData {
     utm_content: '',
     utm_term: '',
     gclid: '',
+    gbraid: '',
+    wbraid: '',
     fbclid: '',
     landing_path: window.location.pathname,
     captured_at: '',
@@ -184,6 +204,8 @@ export function trackEvent(eventName: string, payload: TrackingEventPayload = {}
     utm_campaign: attr.utm_campaign,
     utm_content: attr.utm_content,
     gclid: attr.gclid,
+    gbraid: attr.gbraid,
+    wbraid: attr.wbraid,
     fbclid: attr.fbclid,
   };
 

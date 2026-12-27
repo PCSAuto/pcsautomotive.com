@@ -292,8 +292,33 @@ for (const [page, html] of Object.entries(pageContents)) {
     }
   }
 
-  // HeroSlideshow LCP guard on index.html
+  // HeroSlideshow LCP & deferred Leaflet CSS guards on index.html
   if (page === 'index.html') {
+    const headMatch = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i);
+    if (headMatch) {
+      const headHtml = headMatch[1];
+      const heroPreloadMatch = headHtml.match(
+        /<link\b[^>]*rel="preload"[^>]*as="image"[^>]*>/i
+      );
+      if (!heroPreloadMatch || !heroPreloadMatch[0].includes('fetchpriority="high"')) {
+        errors.push('dist/index.html <head> must preload Hero Slide 0 WebP with fetchpriority="high"');
+      } else {
+        const isrcset = heroPreloadMatch[0].match(/imagesrcset="([^"]+)"/i);
+        if (!isrcset || !isrcset[1].includes('.webp')) {
+          errors.push('dist/index.html Hero Slide 0 preload missing WebP imagesrcset');
+        } else {
+          for (const part of isrcset[1].split(',')) {
+            const url = part.trim().split(/\s+/)[0];
+            if (url && url.startsWith('/') && !fs.existsSync(path.join(distDir, url))) {
+              errors.push(`dist/index.html Hero Slide 0 preload imagesrcset target missing: ${url}`);
+            }
+          }
+        }
+      }
+      if (/<link\b[^>]*rel="stylesheet"[^>]*leaflet[^>]*>/i.test(headHtml)) {
+        errors.push('dist/index.html <head> must not render-block on Leaflet CSS (keep dynamic import)');
+      }
+    }
     const slide0Match = html.match(/<figure\b[^>]*data-slide="0"[^>]*>([\s\S]*?)<\/figure>/i);
     if (!slide0Match || !slide0Match[1].includes('fetchpriority="high"')) {
       errors.push('dist/index.html HeroSlideshow Slide 1 must include fetchpriority="high"');

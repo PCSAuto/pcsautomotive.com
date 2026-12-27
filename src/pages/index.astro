@@ -1,5 +1,5 @@
 ---
-import { Picture } from 'astro:assets';
+import { getImage, Picture } from 'astro:assets';
 import {
   Phone,
   MapPin,
@@ -23,9 +23,26 @@ import bodyShopExterior from '@/assets/gallery/facility/02-pcs-auto-body-13801-t
 
 const photos = getGalleryPhotos();
 const highlightIcons = [BadgeCheck, Car, Sparkles, ShieldCheck];
+const heroSizes = '(max-width: 1024px) 100vw, 50vw';
+const heroSlide0Webp = photos[0]
+  ? await getImage({
+      src: photos[0].image,
+      format: 'webp',
+      width: 960,
+      widths: [640, 960, 1280],
+    })
+  : null;
+const heroPreloadImage = heroSlide0Webp
+  ? {
+      href: heroSlide0Webp.src,
+      imagesrcset: heroSlide0Webp.srcSet.attribute,
+      imagesizes: heroSizes,
+      type: 'image/webp',
+    }
+  : undefined;
 ---
 
-<BaseLayout>
+<BaseLayout preloadImage={heroPreloadImage}>
   <!-- HERO SECTION -->
   <section id="top" class="pcs-mesh-bg relative overflow-hidden text-white">
     <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">

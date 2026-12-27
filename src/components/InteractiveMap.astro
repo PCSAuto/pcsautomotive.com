@@ -118,8 +118,7 @@ const mapConfig = {
 </div>
 
 <script>
-  import L from 'leaflet';
-  import 'leaflet/dist/leaflet.css';
+  import leafletCssUrl from 'leaflet/dist/leaflet.css?url';
 
   interface ShopPin {
     name: string;
@@ -140,40 +139,85 @@ const mapConfig = {
   }
 
   const mapEl = document.getElementById('pcs-interactive-map');
-  if (mapEl && mapEl.dataset.config) {
-    const cfg: MapConfig = JSON.parse(mapEl.dataset.config);
+  const configJson = mapEl?.dataset.config;
+  if (mapEl && configJson) {
+    const mapRoot = mapEl;
+    const cfg: MapConfig = JSON.parse(configJson);
+    const focusButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.pcs-map-btn'));
 
-    const map = L.map(mapEl, {
-      scrollWheelZoom: false,
-      zoomControl: true,
-    });
+    function setActiveBtn(target: string) {
+      focusButtons.forEach((btn) => {
+        const active = btn.dataset.mapFocus === target;
+        btn.classList.toggle('bg-pcs-red', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border', !active);
+        btn.classList.toggle('border-white/20', !active);
+        btn.classList.toggle('bg-pcs-charcoal', !active);
+        btn.classList.toggle('text-gray-200', !active);
+      });
+    }
 
-    // OpenStreetMap street tiles (zero API key, building footprints & street names)
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
-    }).addTo(map);
+    let applyFocus: ((target: string) => void) | null = null;
+    let pendingFocus: string | null = null;
+    let mapPromise: Promise<void> | null = null;
 
-    function createPinIcon(options: {
-      isPrimary: boolean;
-      label: string;
-      labelPosition: 'top' | 'bottom';
-      iconPath: string;
-    }) {
-      const fill = options.isPrimary ? '#C8191E' : '#0B0C0F';
-      const innerRing = options.isPrimary ? '#FFFFFF' : '#C8191E';
-      const labelStyle = options.isPrimary ? 'pcs-pin-label--red' : 'pcs-pin-label--dark';
-      const pulseClass = options.isPrimary ? 'pcs-pin-pulse' : 'pcs-pin-pulse pcs-pin-pulse--secondary';
-      const posClass =
-        options.labelPosition === 'top' ? 'pcs-pin-label--top' : 'pcs-pin-label--bottom';
+    function ensureLeafletCss(): Promise<void> {
+      return new Promise((resolve) => {
+        if (document.querySelector('link[data-pcs-leaflet-css]')) {
+          resolve();
+          return;
+        }
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = leafletCssUrl;
+        link.dataset.pcsLeafletCss = '1';
+        link.onload = () => resolve();
+        link.onerror = () => resolve();
+        document.head.appendChild(link);
+      });
+    }
 
-      return L.divIcon({
-        className: 'pcs-map-pin-wrapper',
-        iconSize: [48, 58],
-        iconAnchor: [24, 56],
-        popupAnchor: [0, -56],
-        html: `
+    function loadLeafletMap(): Promise<void> {
+      if (mapPromise) return mapPromise;
+      mapPromise = (async () => {
+        const [{ default: L }] = await Promise.all([
+          import('leaflet'),
+          ensureLeafletCss(),
+        ]);
+
+        const map = L.map(mapRoot, {
+          scrollWheelZoom: false,
+          zoomControl: true,
+        });
+
+        // OpenStreetMap street tiles (zero API key, building footprints & street names)
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+        }).addTo(map);
+
+        function createPinIcon(options: {
+          isPrimary: boolean;
+          label: string;
+          labelPosition: 'top' | 'bottom';
+          iconPath: string;
+        }) {
+          const fill = options.isPrimary ? '#C8191E' : '#0B0C0F';
+          const innerRing = options.isPrimary ? '#FFFFFF' : '#C8191E';
+          const labelStyle = options.isPrimary ? 'pcs-pin-label--red' : 'pcs-pin-label--dark';
+          const pulseClass = options.isPrimary
+            ? 'pcs-pin-pulse'
+            : 'pcs-pin-pulse pcs-pin-pulse--secondary';
+          const posClass =
+            options.labelPosition === 'top' ? 'pcs-pin-label--top' : 'pcs-pin-label--bottom';
+
+          return L.divIcon({
+            className: 'pcs-map-pin-wrapper',
+            iconSize: [48, 58],
+            iconAnchor: [24, 56],
+            popupAnchor: [0, -56],
+            html: `
           <div class="pcs-pin-root">
             <span class="${pulseClass}"></span>
             <span class="pcs-pin-label ${labelStyle} ${posClass}">${options.label}</span>
@@ -186,11 +230,11 @@ const mapConfig = {
             </svg>
           </div>
         `,
-      });
-    }
+          });
+        }
 
-    function popupHtml(shop: ShopPin, shopKey: 'auto_repair' | 'auto_body') {
-      return `
+        function popupHtml(shop: ShopPin, shopKey: 'auto_repair' | 'auto_body') {
+          return `
         <div style="min-width: 210px; font-family: inherit;">
           <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #E63940;">
             ${shop.badge}
@@ -211,109 +255,136 @@ const mapConfig = {
           </div>
         </div>
       `;
-    }
+        }
 
-    // Wrench icon (Auto Repair) & Shield icon (Auto Body)
-    const wrenchSvg =
-      '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>';
-    const shieldSvg =
-      '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>';
+        // Wrench icon (Auto Repair) & Shield icon (Auto Body)
+        const wrenchSvg =
+          '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>';
+        const shieldSvg =
+          '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>';
 
-    const autoRepairMarker = L.marker([cfg.autoRepair.lat, cfg.autoRepair.lng], {
-      icon: createPinIcon({
-        isPrimary: cfg.highlightShop !== 'autoBody',
-        label: cfg.autoRepair.badge,
-        labelPosition: 'top',
-        iconPath: wrenchSvg,
-      }),
-      zIndexOffset: cfg.highlightShop !== 'autoBody' ? 500 : 200,
-    })
-      .addTo(map)
-      .bindPopup(popupHtml(cfg.autoRepair, 'auto_repair'));
+        const autoRepairMarker = L.marker([cfg.autoRepair.lat, cfg.autoRepair.lng], {
+          icon: createPinIcon({
+            isPrimary: cfg.highlightShop !== 'autoBody',
+            label: cfg.autoRepair.badge,
+            labelPosition: 'top',
+            iconPath: wrenchSvg,
+          }),
+          zIndexOffset: cfg.highlightShop !== 'autoBody' ? 500 : 200,
+        })
+          .addTo(map)
+          .bindPopup(popupHtml(cfg.autoRepair, 'auto_repair'));
 
-    autoRepairMarker.on('click', () => {
-      window.__pcsTrackEvent?.('map_interaction', {
-        shop: 'auto_repair',
-        placement: 'map_pin',
-        target_value: 'pin_13920',
-      });
-    });
+        autoRepairMarker.on('click', () => {
+          window.__pcsTrackEvent?.('map_interaction', {
+            shop: 'auto_repair',
+            placement: 'map_pin',
+            target_value: 'pin_13920',
+          });
+        });
 
-    const autoBodyMarker = L.marker([cfg.autoBody.lat, cfg.autoBody.lng], {
-      icon: createPinIcon({
-        isPrimary: cfg.highlightShop === 'autoBody',
-        label: cfg.autoBody.badge,
-        labelPosition: 'bottom',
-        iconPath: shieldSvg,
-      }),
-      zIndexOffset: cfg.highlightShop === 'autoBody' ? 500 : 200,
-    })
-      .addTo(map)
-      .bindPopup(popupHtml(cfg.autoBody, 'auto_body'));
+        const autoBodyMarker = L.marker([cfg.autoBody.lat, cfg.autoBody.lng], {
+          icon: createPinIcon({
+            isPrimary: cfg.highlightShop === 'autoBody',
+            label: cfg.autoBody.badge,
+            labelPosition: 'bottom',
+            iconPath: shieldSvg,
+          }),
+          zIndexOffset: cfg.highlightShop === 'autoBody' ? 500 : 200,
+        })
+          .addTo(map)
+          .bindPopup(popupHtml(cfg.autoBody, 'auto_body'));
 
-    autoBodyMarker.on('click', () => {
-      window.__pcsTrackEvent?.('map_interaction', {
-        shop: 'auto_body',
-        placement: 'map_pin',
-        target_value: 'pin_13801',
-      });
-    });
+        autoBodyMarker.on('click', () => {
+          window.__pcsTrackEvent?.('map_interaction', {
+            shop: 'auto_body',
+            placement: 'map_pin',
+            target_value: 'pin_13801',
+          });
+        });
 
-    const bothBounds = L.latLngBounds(
-      [cfg.autoRepair.lat, cfg.autoRepair.lng],
-      [cfg.autoBody.lat, cfg.autoBody.lng]
-    );
+        const bothBounds = L.latLngBounds(
+          [cfg.autoRepair.lat, cfg.autoRepair.lng],
+          [cfg.autoBody.lat, cfg.autoBody.lng]
+        );
 
-    function fitBoth() {
-      map.fitBounds(bothBounds, { padding: [90, 95], maxZoom: 17 });
-    }
+        function fitBoth() {
+          map.fitBounds(bothBounds, { padding: [90, 95], maxZoom: 17 });
+        }
 
-    fitBoth();
+        fitBoth();
 
-    // Quick-focus button handling
-    const focusButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.pcs-map-btn'));
-    function setActiveBtn(target: string) {
-      focusButtons.forEach((btn) => {
-        const active = btn.dataset.mapFocus === target;
-        btn.classList.toggle('bg-pcs-red', active);
-        btn.classList.toggle('text-white', active);
-        btn.classList.toggle('border', !active);
-        btn.classList.toggle('border-white/20', !active);
-        btn.classList.toggle('bg-pcs-charcoal', !active);
-        btn.classList.toggle('text-gray-200', !active);
-      });
+        applyFocus = (target: string) => {
+          setActiveBtn(target);
+          if (target === 'autoRepair') {
+            map.flyTo([cfg.autoRepair.lat, cfg.autoRepair.lng], 18, { duration: 0.6 });
+            autoRepairMarker.openPopup();
+            window.__pcsTrackEvent?.('map_interaction', {
+              shop: 'auto_repair',
+              placement: 'map_focus_button',
+              target_value: 'focus_13920',
+            });
+          } else if (target === 'autoBody') {
+            map.flyTo([cfg.autoBody.lat, cfg.autoBody.lng], 18, { duration: 0.6 });
+            autoBodyMarker.openPopup();
+            window.__pcsTrackEvent?.('map_interaction', {
+              shop: 'auto_body',
+              placement: 'map_focus_button',
+              target_value: 'focus_13801',
+            });
+          } else {
+            map.closePopup();
+            fitBoth();
+            window.__pcsTrackEvent?.('map_interaction', {
+              shop: 'both',
+              placement: 'map_focus_button',
+              target_value: 'focus_both',
+            });
+          }
+        };
+
+        if (pendingFocus) {
+          const queued = pendingFocus;
+          pendingFocus = null;
+          applyFocus(queued);
+        }
+      })();
+      return mapPromise;
     }
 
     focusButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const target = btn.dataset.mapFocus ?? 'both';
         setActiveBtn(target);
-        if (target === 'autoRepair') {
-          map.flyTo([cfg.autoRepair.lat, cfg.autoRepair.lng], 18, { duration: 0.6 });
-          autoRepairMarker.openPopup();
-          window.__pcsTrackEvent?.('map_interaction', {
-            shop: 'auto_repair',
-            placement: 'map_focus_button',
-            target_value: 'focus_13920',
-          });
-        } else if (target === 'autoBody') {
-          map.flyTo([cfg.autoBody.lat, cfg.autoBody.lng], 18, { duration: 0.6 });
-          autoBodyMarker.openPopup();
-          window.__pcsTrackEvent?.('map_interaction', {
-            shop: 'auto_body',
-            placement: 'map_focus_button',
-            target_value: 'focus_13801',
-          });
+        if (applyFocus) {
+          applyFocus(target);
         } else {
-          map.closePopup();
-          fitBoth();
-          window.__pcsTrackEvent?.('map_interaction', {
-            shop: 'both',
-            placement: 'map_focus_button',
-            target_value: 'focus_both',
-          });
+          pendingFocus = target;
+          void loadLeafletMap();
         }
       });
     });
+
+    if (window.location.hash === '#locations' || typeof IntersectionObserver === 'undefined') {
+      void loadLeafletMap();
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            void loadLeafletMap();
+          }
+        },
+        { rootMargin: '400px 0px' }
+      );
+      observer.observe(mapEl);
+
+      window.addEventListener('hashchange', () => {
+        if (window.location.hash === '#locations') {
+          observer.disconnect();
+          void loadLeafletMap();
+        }
+      });
+    }
   }
 </script>
