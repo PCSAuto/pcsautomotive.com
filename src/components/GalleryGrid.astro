@@ -110,7 +110,6 @@ const categories = [
       </button>
       <img
         id="lightbox-img"
-        src=""
         alt=""
         class="max-h-[78vh] w-full bg-black object-contain"
       />
@@ -176,5 +175,10 @@ const categories = [
   closeBtn?.addEventListener('click', () => dialog?.close());
   dialog?.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
+  });
+  dialog?.addEventListener('close', () => {
+    if (!dialogImg) return;
+    dialogImg.removeAttribute('src');
+    dialogImg.setAttribute('alt', '');
   });
 </script>

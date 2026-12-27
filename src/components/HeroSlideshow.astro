@@ -1,5 +1,5 @@
 ---
-import { Picture } from 'astro:assets';
+import { getImage, Picture } from 'astro:assets';
 import { ChevronLeft, ChevronRight } from '@lucide/astro';
 import type { GalleryPhoto } from '@/lib/gallery';
 
@@ -8,6 +8,33 @@ interface Props {
 }
 
 const { photos } = Astro.props;
+const heroSizes = '(max-width: 1024px) 100vw, 50vw';
+const firstPhoto = photos[0];
+
+const deferredSlides = await Promise.all(
+  photos.slice(1).map(async (photo) => {
+    const webp = await getImage({
+      src: photo.image,
+      format: 'webp',
+      width: 960,
+      widths: [640, 960, 1280],
+    });
+    const jpg = await getImage({
+      src: photo.image,
+      format: 'jpg',
+      width: 960,
+      widths: [640, 960, 1280],
+    });
+    return {
+      photo,
+      webpSrcSet: webp.srcSet.attribute,
+      jpgSrcSet: jpg.srcSet.attribute,
+      jpgSrc: jpg.src,
+      width: jpg.attributes.width,
+      height: jpg.attributes.height,
+    };
+  })
+);
 ---
 
 <div
@@ -18,37 +45,72 @@ const { photos } = Astro.props;
   aria-label="PCS Automotive and Auto Body facility photos"
 >
   <div class="relative aspect-[4/3] w-full">
-    {photos.map((photo, index) => (
+    {firstPhoto && (
       <figure
-        data-slide={index}
-        class:list={[
-          'hero-slide absolute inset-0 m-0 transition-opacity duration-700',
-          index === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none',
-        ]}
-        aria-hidden={index === 0 ? 'false' : 'true'}
+        data-slide={0}
+        class="hero-slide absolute inset-0 z-10 m-0 opacity-100 transition-opacity duration-700"
+        aria-hidden="false"
       >
         <Picture
-          src={photo.image}
+          src={firstPhoto.image}
           formats={['webp']}
           fallbackFormat="jpg"
           width={960}
           widths={[640, 960, 1280]}
-          sizes="(max-width: 1024px) 100vw, 50vw"
-          alt={photo.alt}
+          sizes={heroSizes}
+          alt={firstPhoto.alt}
           class="h-full w-full object-cover"
-          loading={index === 0 ? 'eager' : 'lazy'}
-          fetchpriority={index === 0 ? 'high' : 'auto'}
+          loading="eager"
+          decoding="sync"
+          fetchpriority="high"
         />
         <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-5 pt-14 pb-4">
           <span class="inline-block rounded bg-pcs-red px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">
-            {photo.categoryLabel}
+            {firstPhoto.categoryLabel}
           </span>
           <p class="mt-1.5 font-display text-xl font-bold tracking-wide text-white sm:text-2xl">
-            {photo.title}
+            {firstPhoto.title}
           </p>
         </figcaption>
       </figure>
-    ))}
+    )}
+
+    {deferredSlides.map((slide, idx) => {
+      const index = idx + 1;
+      return (
+        <figure
+          data-slide={index}
+          class="hero-slide pointer-events-none absolute inset-0 z-0 m-0 opacity-0 transition-opacity duration-700"
+          aria-hidden="true"
+        >
+          <picture>
+            <source
+              type="image/webp"
+              data-srcset={slide.webpSrcSet}
+              sizes={heroSizes}
+            />
+            <img
+              data-src={slide.jpgSrc}
+              data-srcset={slide.jpgSrcSet}
+              sizes={heroSizes}
+              width={slide.width}
+              height={slide.height}
+              alt={slide.photo.alt}
+              class="h-full w-full object-cover"
+              decoding="async"
+            />
+          </picture>
+          <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-5 pt-14 pb-4">
+            <span class="inline-block rounded bg-pcs-red px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">
+              {slide.photo.categoryLabel}
+            </span>
+            <p class="mt-1.5 font-display text-xl font-bold tracking-wide text-white sm:text-2xl">
+              {slide.photo.title}
+            </p>
+          </figcaption>
+        </figure>
+      );
+    })}
   </div>
 
   {photos.length > 1 && (
@@ -104,6 +166,33 @@ const { photos } = Astro.props;
   const prevBtn = document.getElementById('slide-prev');
   const nextBtn = document.getElementById('slide-next');
 
+  function hydrateSlide(slideEl: HTMLElement | undefined) {
+    if (!slideEl) return;
+    slideEl.querySelectorAll<HTMLSourceElement>('source[data-srcset]').forEach((source) => {
+      const val = source.getAttribute('data-srcset');
+      if (val) {
+        source.setAttribute('srcset', val);
+        source.removeAttribute('data-srcset');
+      }
+    });
+    slideEl.querySelectorAll<HTMLImageElement>('img[data-src], img[data-srcset]').forEach((img) => {
+      const srcsetVal = img.getAttribute('data-srcset');
+      if (srcsetVal) {
+        img.setAttribute('srcset', srcsetVal);
+        img.removeAttribute('data-srcset');
+      }
+      const srcVal = img.getAttribute('data-src');
+      if (srcVal) {
+        img.setAttribute('src', srcVal);
+        img.removeAttribute('data-src');
+      }
+    });
+  }
+
+  function hydrateAllDeferred() {
+    slides.forEach((s) => hydrateSlide(s));
+  }
+
   if (slides.length > 1) {
     let current = 0;
     let timer: number | undefined;
@@ -111,6 +200,8 @@ const { photos } = Astro.props;
 
     function goTo(index: number) {
       current = (index + slides.length) % slides.length;
+      hydrateSlide(slides[current]);
+      hydrateSlide(slides[(current + 1) % slides.length]);
       slides.forEach((slide, i) => {
         const active = i === current;
         slide.classList.toggle('opacity-100', active);
@@ -167,6 +258,24 @@ const { photos } = Astro.props;
 
     container?.addEventListener('mouseenter', stopAuto);
     container?.addEventListener('mouseleave', startAuto);
+
+    // Defer off-screen slide downloads until after initial LCP paint / idle
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+    };
+    const scheduleHydration = () => {
+      if (typeof win.requestIdleCallback === 'function') {
+        win.requestIdleCallback(hydrateAllDeferred, { timeout: 2500 });
+      } else {
+        window.setTimeout(hydrateAllDeferred, 2000);
+      }
+    };
+    if (document.readyState === 'complete') {
+      scheduleHydration();
+    } else {
+      window.addEventListener('load', scheduleHydration, { once: true });
+    }
+
     startAuto();
   }
 </script>

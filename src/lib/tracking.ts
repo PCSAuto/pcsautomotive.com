@@ -30,9 +30,42 @@ declare global {
 
 const SESSION_KEY = 'pcs_attr_session_v1';
 const FIRST_TOUCH_KEY = 'pcs_attr_first_v1';
+const DEBOUNCE_KEY = 'pcs_event_debounce_v1';
 const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+const DEBOUNCE_WINDOW_MS = 60 * 1000;
 
 let googleAdsConversions: Record<string, string> = {};
+
+function shouldSkipDuplicateEvent(
+  eventName: string,
+  shop: string,
+  targetValue: string
+): boolean {
+  const dedupeKey = `${eventName}|${shop}|${targetValue}`;
+  const now = Date.now();
+  try {
+    const raw = sessionStorage.getItem(DEBOUNCE_KEY);
+    const map: Record<string, number> = raw ? (JSON.parse(raw) as Record<string, number>) : {};
+
+    // Prune expired entries to keep sessionStorage tidy
+    for (const [k, ts] of Object.entries(map)) {
+      if (!Number.isFinite(ts) || now - ts >= DEBOUNCE_WINDOW_MS) {
+        delete map[k];
+      }
+    }
+
+    const lastTs = map[dedupeKey];
+    if (typeof lastTs === 'number' && now - lastTs < DEBOUNCE_WINDOW_MS) {
+      return true;
+    }
+
+    map[dedupeKey] = now;
+    sessionStorage.setItem(DEBOUNCE_KEY, JSON.stringify(map));
+    return false;
+  } catch {
+    return false;
+  }
+}
 
 function safeGet(storage: Storage, key: string): AttributionData | null {
   try {
@@ -131,12 +164,18 @@ function inferPlacement(el: Element): string {
 }
 
 export function trackEvent(eventName: string, payload: TrackingEventPayload = {}): void {
+  const shop = payload.shop ?? '';
+  const targetValue = payload.target_value ?? '';
+  if (shouldSkipDuplicateEvent(eventName, shop, targetValue)) {
+    return;
+  }
+
   const attr = getAttribution();
   const data = {
     event_name: eventName,
-    shop: payload.shop ?? '',
+    shop,
     placement: payload.placement ?? '',
-    target_value: payload.target_value ?? '',
+    target_value: targetValue,
     page_path: window.location.pathname,
     click_id: attr.click_id,
     code: attr.code,

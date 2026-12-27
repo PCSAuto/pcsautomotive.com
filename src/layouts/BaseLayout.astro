@@ -48,7 +48,7 @@ const gtmId = (business as { tracking?: { gtmContainerId?: string } }).tracking?
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <link rel="canonical" href={canonicalUrl} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
 
     <!-- Favicons & App Manifest -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -73,7 +73,7 @@ const gtmId = (business as { tracking?: { gtmContainerId?: string } }).tracking?
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <SeoSchema breadcrumbs={breadcrumbs} faqs={faqs} />
+    <SeoSchema breadcrumbs={breadcrumbs} faqs={faqs} noindex={noindex} />
   </head>
   <body class="bg-pcs-black text-gray-900 antialiased pb-16 md:pb-0">
     {gtmId && (

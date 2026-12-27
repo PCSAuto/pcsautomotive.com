@@ -10,92 +10,239 @@ interface BreadcrumbItem {
 interface Props {
   breadcrumbs?: BreadcrumbItem[];
   faqs?: FaqItem[];
+  noindex?: boolean;
 }
 
-const { breadcrumbs = [], faqs = [] } = Astro.props;
+const { breadcrumbs = [], faqs = [], noindex = false } = Astro.props;
 
-const graph: Record<string, unknown>[] = [
+const pathname = Astro.url.pathname;
+const isAutoBody = pathname.startsWith('/auto-body');
+const pageUrl = new URL(pathname, business.siteUrl).toString();
+
+const orgId = `${business.siteUrl}/#organization`;
+const autoRepairId = `${business.siteUrl}/#auto-repair`;
+const autoBodyId = `${business.siteUrl}/auto-body/#auto-body`;
+const sameAs = [business.facebookUrl, business.instagramUrl];
+const areaServed = [
+  'Cleveland, OH',
+  "Kamm's Corners, Cleveland, OH",
+  'West Park, Cleveland, OH',
+  'Cudell, Cleveland, OH',
+  'Old Brooklyn, Cleveland, OH',
+  'Brooklyn, OH',
+  'Lakewood, OH',
+  'Rocky River, OH',
+  'Fairview Park, OH',
+  'Westlake, OH',
+  'Brook Park, OH',
+  'Parma, OH',
+];
+
+const openingHoursSpecification = [
   {
-    '@type': 'AutoRepair',
-    '@id': `${business.siteUrl}/#auto-repair`,
-    name: business.locations.autoRepair.name,
-    alternateName: 'PCS Automotive of Cleveland',
-    slogan: business.tagline,
-    url: `${business.siteUrl}/`,
-    image: `${business.siteUrl}/og-image.jpg`,
-    logo: `${business.siteUrl}/icon-512.png`,
-    telephone: business.locations.autoRepair.phoneSchema,
-    email: business.email,
-    priceRange: '$$',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: business.locations.autoRepair.street,
-      addressLocality: 'Cleveland',
-      addressRegion: 'OH',
-      postalCode: '44111',
-      addressCountry: 'US',
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: business.hours.schemaDays,
+    opens: business.hours.opens,
+    closes: business.hours.closes,
+  },
+];
+
+const graph: Record<string, unknown>[] = [];
+
+if (!noindex) {
+  graph.push(
+    {
+      '@type': 'Organization',
+      '@id': orgId,
+      name: 'PCS Automotive Inc.',
+      alternateName: business.name,
+      slogan: business.tagline,
+      url: `${business.siteUrl}/`,
+      logo: `${business.siteUrl}/icon-512.png`,
+      email: business.email,
+      sameAs,
+      subOrganization: [
+        { '@id': autoRepairId },
+        { '@id': autoBodyId },
+      ],
     },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: business.locations.autoRepair.lat,
-      longitude: business.locations.autoRepair.lng,
-    },
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: business.hours.schemaDays,
-        opens: business.hours.opens,
-        closes: business.hours.closes,
+    {
+      '@type': 'AutoRepair',
+      '@id': autoRepairId,
+      name: 'PCS Automotive Inc',
+      alternateName: 'PCS Automotive of Cleveland',
+      slogan: business.tagline,
+      url: `${business.siteUrl}/`,
+      image: `${business.siteUrl}/og-image.jpg`,
+      logo: `${business.siteUrl}/icon-512.png`,
+      telephone: business.locations.autoRepair.phoneSchema,
+      email: business.email,
+      priceRange: '$$',
+      parentOrganization: { '@id': orgId },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: business.locations.autoRepair.street,
+        addressLocality: 'Cleveland',
+        addressRegion: 'OH',
+        postalCode: '44111',
+        addressCountry: 'US',
       },
-    ],
-    areaServed: [
-      'Cleveland, OH',
-      "Kamm's Corners, Cleveland, OH",
-      'West Park, Cleveland, OH',
-      'Cudell, Cleveland, OH',
-      'Old Brooklyn, Cleveland, OH',
-      'Brooklyn, OH',
-      'Lakewood, OH',
-      'Rocky River, OH',
-      'Fairview Park, OH',
-      'Westlake, OH',
-      'Brook Park, OH',
-      'Parma, OH',
-    ],
-    sameAs: [business.facebookUrl],
-    department: [
-      {
-        '@type': 'AutoBodyShop',
-        '@id': `${business.siteUrl}/auto-body/#auto-body`,
-        name: business.locations.autoBody.name,
-        url: `${business.siteUrl}/auto-body/`,
-        telephone: business.locations.autoBody.phoneSchema,
-        email: business.email,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: business.locations.autoBody.street,
-          addressLocality: 'Cleveland',
-          addressRegion: 'OH',
-          postalCode: '44111',
-          addressCountry: 'US',
-        },
-        geo: {
-          '@type': 'GeoCoordinates',
-          latitude: business.locations.autoBody.lat,
-          longitude: business.locations.autoBody.lng,
-        },
-        openingHoursSpecification: [
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: business.locations.autoRepair.lat,
+        longitude: business.locations.autoRepair.lng,
+      },
+      openingHoursSpecification,
+      areaServed,
+      sameAs,
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Automotive Repair Services',
+        itemListElement: [
           {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: business.hours.schemaDays,
-            opens: business.hours.opens,
-            closes: business.hours.closes,
+            '@type': 'Offer',
+            price: '50.00',
+            priceCurrency: 'USD',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Standard Oil Change',
+              description: 'Conventional oil, lube, and filter service (up to 5 quarts). Drop-off recommended.',
+            },
+          },
+          {
+            '@type': 'Offer',
+            price: '75.00',
+            priceCurrency: 'USD',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Full Synthetic Oil Change',
+              description: 'Full synthetic oil and filter service (up to 5 quarts). Drop-off recommended.',
+            },
+          },
+          {
+            '@type': 'Offer',
+            price: '0.00',
+            priceCurrency: 'USD',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Free Diagnostics & Check Engine Light Scans',
+              description: 'Complimentary diagnostic scanning and inspection.',
+            },
+          },
+          {
+            '@type': 'Offer',
+            price: '0.00',
+            priceCurrency: 'USD',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Free Air & Free Tire Repair',
+              description: 'Free air checks and flat tire repair for repairable tread punctures (drop-off recommended).',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Brakes, Rotors, Shocks, Struts & Suspension',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Wheel Alignments & New Tires',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Transmission Repair, Heating & A/C, Commercial Fleet & Wheelchair-Lift Vehicles',
+            },
           },
         ],
       },
-    ],
-  },
-];
+    },
+    {
+      '@type': 'AutoBodyShop',
+      '@id': autoBodyId,
+      name: 'PCS Auto Body Shop',
+      url: `${business.siteUrl}/auto-body/`,
+      image: `${business.siteUrl}/og-image.jpg`,
+      logo: `${business.siteUrl}/icon-512.png`,
+      telephone: business.locations.autoBody.phoneSchema,
+      email: business.email,
+      priceRange: '$$',
+      parentOrganization: { '@id': orgId },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: business.locations.autoBody.street,
+        addressLocality: 'Cleveland',
+        addressRegion: 'OH',
+        postalCode: '44111',
+        addressCountry: 'US',
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: business.locations.autoBody.lat,
+        longitude: business.locations.autoBody.lng,
+      },
+      openingHoursSpecification,
+      areaServed,
+      sameAs,
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Auto Body, Undercoating & Detailing Services',
+        itemListElement: [
+          {
+            '@type': 'Offer',
+            price: '0.00',
+            priceCurrency: 'USD',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Free Collision Estimates & Inspections',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Collision Repair & Structural Frame Shop',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Auto Body Paint & Refinishing',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Undercoating (Ohio Road-Salt Protection)',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Inside & Outside Detailing (Cars & Trucks)',
+            },
+          },
+        ],
+      },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      isPartOf: { '@id': orgId },
+      mainEntity: { '@id': isAutoBody ? autoBodyId : autoRepairId },
+    }
+  );
+}
 
 if (breadcrumbs.length > 0) {
   graph.push({
@@ -123,10 +270,13 @@ if (faqs.length > 0) {
   });
 }
 
-const schema = {
-  '@context': 'https://schema.org',
-  '@graph': graph,
-};
+const schema =
+  graph.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@graph': graph,
+      }
+    : null;
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+{schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}

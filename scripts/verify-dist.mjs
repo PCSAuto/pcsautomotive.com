@@ -3,6 +3,7 @@ import path from 'node:path';
 
 const distDir = path.resolve('dist');
 const errors = [];
+const warnings = [];
 
 function assertFile(relPath, validator) {
   const fullPath = path.join(distDir, relPath);
@@ -15,6 +16,32 @@ function assertFile(relPath, validator) {
   return content;
 }
 
+function stripTagsAndScripts(html) {
+  return html
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&rsquo;/g, "'")
+    .replace(/&ldquo;|&rdquo;/g, '"')
+    .replace(/&bull;/g, '•')
+    .replace(/\s+/g, ' ');
+}
+
+function collectCopySurface(html) {
+  const visible = stripTagsAndScripts(html);
+  const attrs = [];
+  for (const m of html.matchAll(/\b(?:alt|aria-label|title)="([^"]*)"/gi)) {
+    attrs.push(m[1]);
+  }
+  for (const m of html.matchAll(/<meta\b[^>]*name="description"[^>]*content="([^"]*)"/gi)) {
+    attrs.push(m[1]);
+  }
+  return `${visible}\n${attrs.join('\n')}`;
+}
+
 // 1. Required routes & static files
 const htmlPages = [
   'index.html',
@@ -23,9 +50,25 @@ const htmlPages = [
   '404.html',
 ];
 
+const pageRouteMap = {
+  'index.html': '/',
+  'services/index.html': '/services/',
+  'auto-body/index.html': '/auto-body/',
+  '404.html': '/404.html',
+};
+
 const pageContents = {};
+const pageIds = {};
 for (const page of htmlPages) {
-  pageContents[page] = assertFile(page);
+  const content = assertFile(page);
+  pageContents[page] = content;
+  if (content) {
+    const ids = new Set();
+    for (const m of content.matchAll(/\bid="([^"]+)"/g)) {
+      ids.add(m[1]);
+    }
+    pageIds[pageRouteMap[page]] = ids;
+  }
 }
 
 assertFile('CNAME', (c) => {
@@ -43,6 +86,12 @@ assertFile('llms.txt', (c) => {
   if (!c.includes('13920 Triskett Rd') || !c.includes('13801 Triskett Rd') || !c.includes('/auto-body/')) {
     errors.push('dist/llms.txt missing Triskett Rd addresses or /auto-body/ link');
   }
+  if (!c.includes('https://www.facebook.com/PCSAutoCleveland')) {
+    errors.push('dist/llms.txt missing canonical Facebook URL');
+  }
+  if (!c.includes('https://www.instagram.com/pcsautocleveland/')) {
+    errors.push('dist/llms.txt missing canonical Instagram URL');
+  }
 });
 assertFile('sitemap-index.xml');
 assertFile('sitemap.xml', (c) => {
@@ -58,17 +107,62 @@ assertFile('sitemap-0.xml', (c) => {
 assertFile('favicon.ico');
 assertFile('favicon-32x32.png');
 assertFile('apple-touch-icon.png');
-assertFile('site.webmanifest');
+assertFile('site.webmanifest', (c) => {
+  try {
+    const manifest = JSON.parse(c);
+    if (manifest.short_name !== 'PCS Automotive') {
+      errors.push(`dist/site.webmanifest short_name must be "PCS Automotive", got "${manifest.short_name}"`);
+    }
+  } catch (err) {
+    errors.push(`Invalid dist/site.webmanifest JSON: ${err.message}`);
+  }
+});
 assertFile('og-image.jpg');
 
-// 2. Inspect every HTML page for typos, JSON-LD validity, and local asset/link integrity
-const forbiddenLegacyTypos = /\b(deductables|collison|comeplete\s+tune|qualityn|serivce|uncoating)\b/i;
+// Gather emitted CSS contents for .woff2 preload hash verification
+const astroDir = path.join(distDir, '_astro');
+const cssBundleText = fs.existsSync(astroDir)
+  ? fs
+      .readdirSync(astroDir)
+      .filter((f) => f.endsWith('.css'))
+      .map((f) => fs.readFileSync(path.join(astroDir, f), 'utf8'))
+      .join('\n')
+  : '';
+
+// 2. Banned copy rules (blocking) + owner-gated rules (non-blocking warn until #3 closes)
+const BANNED_COPY_RULES = [
+  { id: 'legacy-typo', pattern: /\b(deductables|collison|comeplete\s+tune|qualityn|serivce)\b/i },
+  { id: 'retired-uncoating', pattern: /\buncoating\b/i },
+  { id: 'retired-reset', pattern: /\breset\b/i },
+  { id: 'retired-car-details', pattern: /\bcar\s+details\b/i },
+  { id: 'legacy-pcs-auto', pattern: /\bPCS\s+Auto\b(?!\s+(?:Body|Repair))/i },
+  { id: 'wrong-hours', pattern: /\b(?:6:00\s*PM|7:00\s*AM|5:30\s*PM)\b/i },
+  { id: 'blanket-deductible', pattern: /\bwe\s+(?:pay|cover)\s+your\s+deductible\b/i },
+  { id: 'wrong-oil-price', pattern: /(?:\$29\.95|\$30\b[^.]{0,30}\boil\b|\boil\b[^.]{0,30}\$30\b)/i },
+  {
+    id: 'unverified-promo',
+    pattern: /\b(?:smart\s*tv|raffle|free\s+all\s+bulbs|lowest\s+price|first\s+responder|tractor[- ]trailer)\b/i,
+  },
+  { id: 'unverified-rv', pattern: /\bRV\b/ },
+  { id: 'unverified-loaner-count', pattern: /\b(?:15|50)\s+(?:free\s+)?loaners?\b/i },
+  { id: 'retired-phone', pattern: /952[-\s]?3625/ },
+];
+
+const WARN_COPY_RULES = [
+  { id: 'unverified-towing', pattern: /towing\s*(?:&|and)\s*pick-?up\s*\/\s*drop-?off/i },
+  { id: 'unverified-deductible', pattern: /up\s+to\s+\$500\s+deductible/i },
+];
+
 const totalRefs = new Set();
 let webpCount = 0;
 
 for (const [page, html] of Object.entries(pageContents)) {
   if (!html) continue;
+  const route = pageRouteMap[page];
+  const is404 = page === '404.html';
+  const isAutoBody = page === 'auto-body/index.html';
 
+  // Tracking & secret hygiene
   if (!html.includes('https://go.pcsautomotive.com/e')) {
     errors.push(`Missing first-party tracking endpoint meta in dist/${page}`);
   }
@@ -85,22 +179,176 @@ for (const [page, html] of Object.entries(pageContents)) {
     errors.push(`Potential secret leak detected in dist/${page}`);
   }
 
-  const typoMatch = html.match(forbiddenLegacyTypos);
-  if (typoMatch) {
-    errors.push(`Found forbidden legacy typo "${typoMatch[0]}" in dist/${page}`);
+  // Copy surface checks
+  const copyText = collectCopySurface(html);
+  for (const rule of BANNED_COPY_RULES) {
+    const match = copyText.match(rule.pattern);
+    if (match) {
+      errors.push(`Banned copy [${rule.id}] "${match[0]}" found in dist/${page}`);
+    }
+  }
+  for (const rule of WARN_COPY_RULES) {
+    const matches = copyText.match(new RegExp(rule.pattern.source, `${rule.pattern.flags}g`));
+    if (matches && matches.length > 0) {
+      warnings.push(`[warn:${rule.id}] ${matches.length} occurrence(s) in dist/${page} (owner verification pending #3)`);
+    }
   }
 
-  // Verify JSON-LD structured data parses cleanly
+  // Canonical link check (must exist on indexable pages, omitted on 404.html)
+  const canonicalMatches = [...html.matchAll(/<link\b[^>]*rel="canonical"[^>]*>/gi)];
+  if (is404) {
+    if (canonicalMatches.length > 0) {
+      errors.push(`dist/${page} must NOT emit <link rel="canonical"> when noindex=true`);
+    }
+  } else {
+    if (canonicalMatches.length !== 1) {
+      errors.push(`dist/${page} expected exactly 1 <link rel="canonical">, found ${canonicalMatches.length}`);
+    }
+  }
+
+  // Empty src="" image check
+  const emptySrcMatches = [...html.matchAll(/<img\b[^>]*\bsrc=""[^>]*>/gi)];
+  if (emptySrcMatches.length > 0) {
+    errors.push(`dist/${page} contains ${emptySrcMatches.length} <img> tag(s) with empty src=""`);
+  }
+
+  // Header & nav tel: isolation checks
+  const headerMatch = html.match(/<header\b[\s\S]*?<\/header>/i);
+  if (!headerMatch) {
+    errors.push(`dist/${page} missing <header> element`);
+  } else {
+    const primaryNavMatch = headerMatch[0].match(/<nav\b[^>]*aria-label="Primary"[^>]*>([\s\S]*?)<\/nav>/i);
+    if (!primaryNavMatch) {
+      errors.push(`dist/${page} missing <nav aria-label="Primary">`);
+    } else {
+      const telLinks = [...primaryNavMatch[1].matchAll(/<a\b[^>]*href="(tel:[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)];
+      const expectedHeaderTel = isAutoBody ? 'tel:+12162514242' : 'tel:+12162513130';
+      if (telLinks.length !== 1 || telLinks[0][1] !== expectedHeaderTel) {
+        errors.push(
+          `dist/${page} header primary tel: expected "${expectedHeaderTel}", got ${JSON.stringify(telLinks.map((t) => t[1]))}`
+        );
+      }
+      for (const [, href, inner] of telLinks) {
+        const label = stripTagsAndScripts(inner).trim();
+        if (/^(Home|Services|Auto Body|Shop Photos|Locations|Directions)$/i.test(label)) {
+          errors.push(`dist/${page} nav->tel: bug on link "${label}" -> ${href}`);
+        }
+      }
+    }
+  }
+
+  // Also check no nav link outside CTA has tel: for standard nav labels
+  for (const navMatch of html.matchAll(/<nav\b[\s\S]*?<\/nav>/gi)) {
+    for (const aMatch of navMatch[0].matchAll(/<a\b[^>]*href="(tel:[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+      const label = stripTagsAndScripts(aMatch[2]).trim();
+      if (/^(Home|Services|Auto Body|Shop Photos|Locations|Directions)$/i.test(label)) {
+        errors.push(`dist/${page} nav->tel: bug on link "${label}" -> ${aMatch[1]}`);
+      }
+    }
+  }
+
+  // Dead #hash target checks (same-page and cross-page local links)
+  for (const m of html.matchAll(/<a\b[^>]*href="((?:\/(?:services\/|auto-body\/)?)?#([^"]+))"/gi)) {
+    const fullHref = m[1];
+    const hash = m[2];
+    if (!hash) continue;
+    let targetRoute = route;
+    if (fullHref.startsWith('/services/#')) targetRoute = '/services/';
+    else if (fullHref.startsWith('/auto-body/#')) targetRoute = '/auto-body/';
+    else if (fullHref.startsWith('/#')) targetRoute = '/';
+    const targetIds = pageIds[targetRoute];
+    if (!targetIds || !targetIds.has(hash)) {
+      errors.push(`Dead hash link in dist/${page}: href="${fullHref}" (missing id="${hash}" on ${targetRoute})`);
+    }
+  }
+
+  // .woff2 preload hash checks
+  const preloadMatches = [...html.matchAll(/<link\b[^>]*rel="preload"[^>]*as="font"[^>]*href="([^"]+\.woff2)"[^>]*>/gi)];
+  if (preloadMatches.length < 3) {
+    errors.push(`dist/${page} expected at least 3 .woff2 font preloads, found ${preloadMatches.length}`);
+  }
+  for (const m of preloadMatches) {
+    const href = m[1];
+    const fullFontPath = path.join(distDir, href);
+    if (!fs.existsSync(fullFontPath)) {
+      errors.push(`dist/${page} preloaded font does not exist: ${href}`);
+    }
+    const baseName = path.basename(href);
+    if (cssBundleText && !cssBundleText.includes(baseName)) {
+      errors.push(`dist/${page} preloaded font hash not referenced in emitted CSS: ${baseName}`);
+    }
+  }
+
+  // HeroSlideshow LCP guard on index.html
+  if (page === 'index.html') {
+    const slide0Match = html.match(/<figure\b[^>]*data-slide="0"[^>]*>([\s\S]*?)<\/figure>/i);
+    if (!slide0Match || !slide0Match[1].includes('fetchpriority="high"')) {
+      errors.push('dist/index.html HeroSlideshow Slide 1 must include fetchpriority="high"');
+    }
+    for (const sMatch of html.matchAll(/<figure\b[^>]*data-slide="([1-9]\d*)"[^>]*>([\s\S]*?)<\/figure>/gi)) {
+      const idx = sMatch[1];
+      const markup = sMatch[2];
+      if (/\s(?:src|srcset)=/i.test(markup)) {
+        errors.push(`dist/index.html HeroSlideshow deferred slide ${idx} must not have eager src/srcset attributes`);
+      }
+      if (!markup.includes('data-src=') || !markup.includes('data-srcset=')) {
+        errors.push(`dist/index.html HeroSlideshow deferred slide ${idx} missing data-src/data-srcset`);
+      }
+    }
+  }
+
+  // JSON-LD structured data validation
   const jsonLdMatches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
-  if (jsonLdMatches.length === 0) {
+  if (is404) {
+    for (const match of jsonLdMatches) {
+      try {
+        const parsed = JSON.parse(match[1]);
+        const graph = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
+        for (const node of graph) {
+          if (node['@type'] === 'AutoRepair' || node['@type'] === 'AutoBodyShop' || node['@type'] === 'LocalBusiness') {
+            errors.push(`dist/${page} must NOT emit LocalBusiness/${node['@type']} JSON-LD`);
+          }
+        }
+      } catch (err) {
+        errors.push(`Invalid JSON-LD block in dist/${page}: ${err.message}`);
+      }
+    }
+  } else if (jsonLdMatches.length === 0) {
     errors.push(`No JSON-LD structured data found in dist/${page}`);
   } else {
     for (const match of jsonLdMatches) {
       try {
         const parsed = JSON.parse(match[1]);
         const serialized = JSON.stringify(parsed);
+        const graph = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [];
+        const org = graph.find((n) => n['@type'] === 'Organization');
+        const autoRepair = graph.find((n) => n['@type'] === 'AutoRepair');
+        const autoBody = graph.find((n) => n['@type'] === 'AutoBodyShop');
+        const webPage = graph.find((n) => n['@type'] === 'WebPage');
+
+        if (!org || org['@id'] !== 'https://pcsautomotive.com/#organization') {
+          errors.push(`JSON-LD missing corporate Organization entity in dist/${page}`);
+        }
+        if (!autoRepair || !autoBody) {
+          errors.push(`JSON-LD must contain sibling top-level AutoRepair & AutoBodyShop entities in dist/${page}`);
+        }
+        if (autoRepair?.department) {
+          errors.push(`JSON-LD AutoRepair.department nesting must be removed in dist/${page}`);
+        }
         if (!serialized.includes('+1-216-251-3130') || !serialized.includes('+1-216-251-4242')) {
           errors.push(`JSON-LD missing shop phone numbers in dist/${page}`);
+        }
+        if (!serialized.includes('pcsauto1@gmail.com')) {
+          errors.push(`JSON-LD missing un-obfuscated email in dist/${page}`);
+        }
+        if (!serialized.includes('https://www.facebook.com/PCSAutoCleveland') || !serialized.includes('https://www.instagram.com/pcsautocleveland/')) {
+          errors.push(`JSON-LD missing canonical Facebook/Instagram sameAs URLs in dist/${page}`);
+        }
+        const expectedMainEntity = isAutoBody
+          ? 'https://pcsautomotive.com/auto-body/#auto-body'
+          : 'https://pcsautomotive.com/#auto-repair';
+        if (!webPage || webPage.mainEntity?.['@id'] !== expectedMainEntity) {
+          errors.push(`JSON-LD WebPage.mainEntity mismatch in dist/${page}: expected ${expectedMainEntity}`);
         }
       } catch (err) {
         errors.push(`Invalid JSON-LD block in dist/${page}: ${err.message}`);
@@ -108,12 +356,12 @@ for (const [page, html] of Object.entries(pageContents)) {
     }
   }
 
-  // Verify all local href/src/srcset references exist in dist/
+  // Verify all local href/src/data-src/srcset/data-srcset references exist in dist/
   const refs = new Set();
-  for (const m of html.matchAll(/(?:src|href)="(\/[^"#?]*)"/g)) {
+  for (const m of html.matchAll(/(?:src|data-src|href)="(\/[^"#?]*)"/g)) {
     refs.add(m[1]);
   }
-  for (const m of html.matchAll(/srcset="([^"]+)"/g)) {
+  for (const m of html.matchAll(/(?:srcset|data-srcset)="([^"]+)"/g)) {
     for (const part of m[1].split(',')) {
       const url = part.trim().split(/\s+/)[0];
       if (url && url.startsWith('/')) refs.add(url);
@@ -136,6 +384,10 @@ if (webpCount === 0) {
   errors.push('Expected optimized WebP assets in dist HTML, found none');
 }
 
+for (const w of warnings) {
+  console.warn(`WARN: ${w}`);
+}
+
 if (errors.length > 0) {
   console.error('\nVerification FAILED:');
   for (const e of errors) console.error(`  - ${e}`);
@@ -143,5 +395,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Verification PASSED: Checked ${htmlPages.length} pages and ${totalRefs.size} unique local references (${webpCount} WebP references).`
+  `Verification PASSED: Checked ${htmlPages.length} pages, ${totalRefs.size} unique local references (${webpCount} WebP references), and ${warnings.length} non-blocking warning(s).`
 );
