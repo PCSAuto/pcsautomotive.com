@@ -119,6 +119,19 @@ assertFile('site.webmanifest', (c) => {
 });
 assertFile('og-image.jpg');
 
+// IndexNow verification key file (32-hex lowercase filename matching its contents)
+const indexNowFiles = fs.readdirSync(distDir).filter((f) => /^[a-f0-9]{32}\.txt$/.test(f));
+if (indexNowFiles.length !== 1) {
+  errors.push(`Expected exactly 1 IndexNow 32-hex .txt file in dist/, found ${indexNowFiles.length}`);
+} else {
+  const keyFile = indexNowFiles[0];
+  const expectedKey = keyFile.replace(/\.txt$/, '');
+  const actualKey = fs.readFileSync(path.join(distDir, keyFile), 'utf8').trim();
+  if (actualKey !== expectedKey) {
+    errors.push(`dist/${keyFile} contents do not match filename`);
+  }
+}
+
 // Gather emitted CSS contents for .woff2 preload hash verification
 const astroDir = path.join(distDir, '_astro');
 const cssBundleText = fs.existsSync(astroDir)
@@ -322,6 +335,7 @@ for (const [page, html] of Object.entries(pageContents)) {
         const serialized = JSON.stringify(parsed);
         const graph = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [];
         const org = graph.find((n) => n['@type'] === 'Organization');
+        const webSite = graph.find((n) => n['@type'] === 'WebSite');
         const autoRepair = graph.find((n) => n['@type'] === 'AutoRepair');
         const autoBody = graph.find((n) => n['@type'] === 'AutoBodyShop');
         const webPage = graph.find((n) => n['@type'] === 'WebPage');
@@ -329,8 +343,17 @@ for (const [page, html] of Object.entries(pageContents)) {
         if (!org || org['@id'] !== 'https://pcsautomotive.com/#organization') {
           errors.push(`JSON-LD missing corporate Organization entity in dist/${page}`);
         }
+        if (!webSite || webSite['@id'] !== 'https://pcsautomotive.com/#website') {
+          errors.push(`JSON-LD missing WebSite entity in dist/${page}`);
+        }
         if (!autoRepair || !autoBody) {
           errors.push(`JSON-LD must contain sibling top-level AutoRepair & AutoBodyShop entities in dist/${page}`);
+        }
+        if (!autoRepair?.hasMap || !autoBody?.hasMap) {
+          errors.push(`JSON-LD AutoRepair/AutoBodyShop missing hasMap URL in dist/${page}`);
+        }
+        if (!html.includes('property="og:locale" content="en_US"')) {
+          errors.push(`dist/${page} missing og:locale="en_US" meta tag`);
         }
         if (autoRepair?.department) {
           errors.push(`JSON-LD AutoRepair.department nesting must be removed in dist/${page}`);

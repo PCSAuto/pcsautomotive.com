@@ -20,23 +20,26 @@ const isAutoBody = pathname.startsWith('/auto-body');
 const pageUrl = new URL(pathname, business.siteUrl).toString();
 
 const orgId = `${business.siteUrl}/#organization`;
+const websiteId = `${business.siteUrl}/#website`;
 const autoRepairId = `${business.siteUrl}/#auto-repair`;
 const autoBodyId = `${business.siteUrl}/auto-body/#auto-body`;
 const sameAs = [business.facebookUrl, business.instagramUrl];
 const areaServed = [
-  'Cleveland, OH',
-  "Kamm's Corners, Cleveland, OH",
-  'West Park, Cleveland, OH',
-  'Cudell, Cleveland, OH',
-  'Old Brooklyn, Cleveland, OH',
-  'Brooklyn, OH',
-  'Lakewood, OH',
-  'Rocky River, OH',
-  'Fairview Park, OH',
-  'Westlake, OH',
-  'Brook Park, OH',
-  'Parma, OH',
+  { '@type': 'City', name: 'Cleveland, OH' },
+  { '@type': 'Place', name: "Kamm's Corners, Cleveland, OH" },
+  { '@type': 'Place', name: 'West Park, Cleveland, OH' },
+  { '@type': 'Place', name: 'Cudell, Cleveland, OH' },
+  { '@type': 'Place', name: 'Old Brooklyn, Cleveland, OH' },
+  { '@type': 'City', name: 'Brooklyn, OH' },
+  { '@type': 'City', name: 'Lakewood, OH' },
+  { '@type': 'City', name: 'Rocky River, OH' },
+  { '@type': 'City', name: 'Fairview Park, OH' },
+  { '@type': 'City', name: 'Westlake, OH' },
+  { '@type': 'City', name: 'Brook Park, OH' },
+  { '@type': 'City', name: 'Parma, OH' },
 ];
+const autoRepairMapUrl = `https://www.google.com/maps/search/?api=1&query=${business.locations.autoRepair.lat},${business.locations.autoRepair.lng}`;
+const autoBodyMapUrl = `https://www.google.com/maps/search/?api=1&query=${business.locations.autoBody.lat},${business.locations.autoBody.lng}`;
 
 const openingHoursSpecification = [
   {
@@ -67,6 +70,14 @@ if (!noindex) {
       ],
     },
     {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: `${business.siteUrl}/`,
+      name: business.name,
+      publisher: { '@id': orgId },
+      inLanguage: 'en-US',
+    },
+    {
       '@type': 'AutoRepair',
       '@id': autoRepairId,
       name: 'PCS Automotive Inc',
@@ -78,6 +89,8 @@ if (!noindex) {
       telephone: business.locations.autoRepair.phoneSchema,
       email: business.email,
       priceRange: '$$',
+      currenciesAccepted: 'USD',
+      hasMap: autoRepairMapUrl,
       parentOrganization: { '@id': orgId },
       address: {
         '@type': 'PostalAddress',
@@ -173,6 +186,8 @@ if (!noindex) {
       telephone: business.locations.autoBody.phoneSchema,
       email: business.email,
       priceRange: '$$',
+      currenciesAccepted: 'USD',
+      hasMap: autoBodyMapUrl,
       parentOrganization: { '@id': orgId },
       address: {
         '@type': 'PostalAddress',
@@ -238,7 +253,7 @@ if (!noindex) {
       '@type': 'WebPage',
       '@id': `${pageUrl}#webpage`,
       url: pageUrl,
-      isPartOf: { '@id': orgId },
+      isPartOf: { '@id': websiteId },
       mainEntity: { '@id': isAutoBody ? autoBodyId : autoRepairId },
     }
   );

@@ -1,18 +1,21 @@
 # `pcsautomotive.com` — Project Agent Instructions
 
-> **PUBLIC GitHub Pages repository (`PCSAuto/pcsautomotive.com`)**. Never commit secrets, `.env` files, internal ops notes, or private tokens here.
+> **PUBLIC GitHub Pages repository (`PCSAuto/pcsautomotive.com`)**. Never commit secrets, `.env` files, internal ops notes, or private tokens here. Protected by GitHub Secret Scanning, Push Protection, Dependabot, and `.github/workflows/verify.yml` (`npm run verify` + SHA-256-verified open-source `gitleaks v8.30.1`).
 
 ## Stack & Key Paths
 
-- **Framework**: Astro 7 + Tailwind CSS 4 + TypeScript (static output → GitHub Pages).
-- **Git Object Format**: `sha256` — keep `actions/checkout@v7` (`v6.0.3+`) in `.github/workflows/deploy.yml`.
+- **Framework**: Astro 7 + Tailwind CSS 4 + TypeScript (static output → GitHub Pages via `.github/workflows/deploy.yml`).
+- **Git Object Format**: `sha256` — keep `actions/checkout@v7` (`v6.0.3+`) in `.github/workflows/{deploy,verify}.yml`.
 - **Routes**: `/` (`src/pages/index.astro`), `/services/`, `/auto-body/`, `/404.html`.
-- **Data & Tracking**:
-  - `src/data/business.json` — business metadata, hours, rooftop coordinates, tracking endpoint (`https://go.pcsautomotive.com/e`), and GTM container (`GTM-M6DWNCPP` v2: Conversion Linker + GA4 `G-SS3ENFL3CF` + Google Ads `AW-18653030783`).
+- **Data, Schema & Tracking**:
+  - `src/data/business.json` — business metadata, hours, rooftop coordinates, canonical social URLs (`facebook.com/PCSAutoCleveland`, `instagram.com/pcsautocleveland/`), tracking endpoint (`https://go.pcsautomotive.com/e`), and GTM container (`GTM-M6DWNCPP` v2: Conversion Linker + GA4 `G-SS3ENFL3CF` + Google Ads `AW-18653030783`).
+  - `src/components/SeoSchema.astro` — parent corporate `Organization` (`#organization`) + `WebSite` (`#website`) + **sibling top-level** `AutoRepair` (`13920`, `#auto-repair`) & `AutoBodyShop` (`13801`, `#auto-body`) with `hasMap` & typed `City`/`Place` `areaServed`, dynamic `WebPage.mainEntity`, and verified-only `OfferCatalog` (**NEVER** nest `AutoBodyShop` under `AutoRepair.department` and omit `LocalBusiness` on `/404.html`).
   - `src/data/services.ts` — service categories, section `#id` anchors, and Auto Body FAQs.
-  - `src/lib/tracking.ts` — silent 30-day attribution (`utm_*`, `gclid`/`gbraid`/`wbraid`, `fbclid`, `code`, `cid`) + `call_click`, `directions_click`, `map_interaction`, and `attributed_landing` beacons + `dataLayer`/`gtag` fan-out.
+  - `src/lib/tracking.ts` — silent 30-day attribution (`utm_*`, `gclid`/`gbraid`/`wbraid`, `fbclid`, `code`, `cid`), 60-second `sessionStorage` client double-tap debounce, and `call_click`, `directions_click`, `map_interaction`, and `attributed_landing` beacons + `dataLayer`/`gtag` fan-out.
   - `src/lib/gallery.ts` — auto-discovers shop photos in `src/assets/gallery/` via `import.meta.glob` (keep `<Picture formats={['webp']} />` for fast builds).
   - `src/components/InteractiveMap.astro` — Leaflet + OpenStreetMap tiles (zero API key) with exact Triskett Rd rooftop coordinates (`13920`: `41.4641932, -81.7892903`; `13801`: `41.4638532, -81.7874294`).
+  - `public/<32-hex>.txt` + `scripts/submit-indexnow.mjs` — **IndexNow** verification file and post-deploy notification hook in `deploy.yml` (instant Bing, Yandex, DuckDuckGo & Copilot indexing on every `main` deploy).
+- **Cloudflare Edge Consolidation (`pcsautomotive.com` & `pcsautobody.com`)**: Live edge `301` redirect rules route `/body-shop*`, `/collision*`, `/undercoating*`, `/detailing*`, `/oil-change*`, `/brakes*`, `/tires*`, `/contact*`, `/locations*`, and `pcsautobody.com/services*` → canonical destinations with query strings preserved (zero DNS mail changes).
 
 ## Mandatory Checks Before Pushing
 
@@ -23,10 +26,10 @@
    (`astro check && astro build && cp dist/sitemap-index.xml dist/sitemap.xml && node scripts/verify-dist.mjs`)
 2. If you add any external script, iframe, font, image host, or API endpoint, also update the Cloudflare edge `Content-Security-Policy` rule for `pcsautomotive.com` and verify **0 CSP violations** and **0 console errors** in Chromium (`pcs browser site-qa`).
 3. Visually inspect desktop and mobile screenshots for UI/layout changes before pushing.
-4. Keep both `/sitemap-index.xml` and `/sitemap.xml` emitted on every build.
+4. Keep `/sitemap-index.xml`, `/sitemap.xml`, and the IndexNow 32-hex `.txt` key emitted on every build.
 
-## Core Web Vitals (`CLS = 0`) & Accessibility (`100/100`) Guardrails
+## Core Web Vitals (`CLS = 0`, Mobile LCP `<= 1.5s`) & Accessibility (`100/100`) Guardrails
 
 - **Zero Font-Swap CLS**: Preserve the Chromium-measured metric-matched `@font-face` fallbacks (`"Barlow Condensed Fallback"`, `"Inter Fallback"`) in `src/styles/global.css` and the 3 critical Latin `.woff2` preloads in `src/layouts/BaseLayout.astro`. If `@fontsource` packages are upgraded, update the preload `.woff2` filenames to match Vite's emitted hashes. Do not add competing `fetchpriority="high"` to non-LCP header logos.
-- **Hero Slideshow Accessibility**: Keep `HeroSlideshow.astro` slide controls on semantic `role="group"` + `aria-pressed` (never invalid `role="tablist"` without `tabpanel`s) and keep touch targets `>= 24px` (`28px × 28px` / `32px × 28px` active) for WCAG 2.2 compliance.
-- **Post-Deploy Verification**: After layout, hero, or font changes, run `pcs gws pagespeed` to confirm live `CLS = 0` and `Accessibility = 100` across `/`, `/services/`, and `/auto-body/`.
+- **Hero Slideshow LCP & Accessibility**: Keep Slide 1 eager (`fetchpriority="high"`) and Slides 2–5 deferred via `data-src`/`data-srcset` (so initial paint achieves `~1.4s` mobile LCP); keep slide controls on semantic `role="group"` + `aria-pressed` (never invalid `role="tablist"` without `tabpanel`s) with touch targets `>= 24px`.
+- **Post-Deploy Verification**: After layout, hero, or font changes, run `pcs gws pagespeed` (PageSpeed + live CrUX field CWV) and `pcs browser site-qa` to confirm live `CLS = 0`, `Accessibility = 100`, and `LCP <= 1.5s` across `/`, `/services/`, and `/auto-body/`.
