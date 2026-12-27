@@ -16,6 +16,17 @@ function assertFile(relPath, validator) {
   return content;
 }
 
+function decodeHtmlEntities(str) {
+  return str
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&mdash;/g, '—')
+    .replace(/&ndash;/g, '–');
+}
+
 function stripTagsAndScripts(html) {
   return html
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
@@ -102,6 +113,16 @@ assertFile('sitemap.xml', (c) => {
 assertFile('sitemap-0.xml', (c) => {
   if (!c.includes('https://pcsautomotive.com/services/') || !c.includes('https://pcsautomotive.com/auto-body/')) {
     errors.push('dist/sitemap-0.xml missing /services/ or /auto-body/ URLs');
+  }
+  const urlBlocks = [...c.matchAll(/<url>[\s\S]*?<\/url>/gi)];
+  if (urlBlocks.length < 3) {
+    errors.push(`dist/sitemap-0.xml expected at least 3 <url> entries, found ${urlBlocks.length}`);
+  }
+  for (const [block] of urlBlocks) {
+    const lastmodMatch = block.match(/<lastmod>([^<]+)<\/lastmod>/i);
+    if (!lastmodMatch || Number.isNaN(Date.parse(lastmodMatch[1].trim()))) {
+      errors.push(`dist/sitemap-0.xml <url> entry missing valid ISO <lastmod>: ${block.slice(0, 120)}`);
+    }
   }
 });
 assertFile('favicon.ico');
@@ -216,6 +237,36 @@ for (const [page, html] of Object.entries(pageContents)) {
   } else {
     if (canonicalMatches.length !== 1) {
       errors.push(`dist/${page} expected exactly 1 <link rel="canonical">, found ${canonicalMatches.length}`);
+    }
+
+    // Indexable SERP metadata & social alt-text guardrails
+    const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
+    if (!titleMatch) {
+      errors.push(`dist/${page} missing <title> tag`);
+    } else {
+      const titleText = decodeHtmlEntities(titleMatch[1]).trim();
+      if (titleText.length === 0 || titleText.length > 65) {
+        errors.push(`dist/${page} <title> length ${titleText.length} must be <= 65 ("${titleText}")`);
+      }
+    }
+
+    const descMatch =
+      html.match(/<meta\b[^>]*name="description"[^>]*content="([^"]*)"[^>]*>/i) ||
+      html.match(/<meta\b[^>]*content="([^"]*)"[^>]*name="description"[^>]*>/i);
+    if (!descMatch) {
+      errors.push(`dist/${page} missing <meta name="description"> tag`);
+    } else {
+      const descText = decodeHtmlEntities(descMatch[1]).trim();
+      if (descText.length < 120 || descText.length > 165) {
+        errors.push(`dist/${page} <meta name="description"> length ${descText.length} must be 120–165 ("${descText}")`);
+      }
+    }
+
+    const twitterAltMatch =
+      html.match(/<meta\b[^>]*name="twitter:image:alt"[^>]*content="([^"]+)"[^>]*>/i) ||
+      html.match(/<meta\b[^>]*content="([^"]+)"[^>]*name="twitter:image:alt"[^>]*>/i);
+    if (!twitterAltMatch || !decodeHtmlEntities(twitterAltMatch[1]).trim()) {
+      errors.push(`dist/${page} missing non-empty <meta name="twitter:image:alt"> tag`);
     }
   }
 
@@ -374,8 +425,11 @@ for (const [page, html] of Object.entries(pageContents)) {
         if (!autoRepair || !autoBody) {
           errors.push(`JSON-LD must contain sibling top-level AutoRepair & AutoBodyShop entities in dist/${page}`);
         }
-        if (!autoRepair?.hasMap || !autoBody?.hasMap) {
-          errors.push(`JSON-LD AutoRepair/AutoBodyShop missing hasMap URL in dist/${page}`);
+        if (!autoRepair?.hasMap || !String(autoRepair.hasMap).includes('query_place_id=ChIJm2iX2_ntMIgRIXcLTfwC0jI')) {
+          errors.push(`JSON-LD AutoRepair.hasMap missing canonical query_place_id=ChIJm2iX2_ntMIgRIXcLTfwC0jI in dist/${page}`);
+        }
+        if (!autoBody?.hasMap || !String(autoBody.hasMap).includes('query_place_id=ChIJr9MGo_ntMIgRinD2Lolcm2A')) {
+          errors.push(`JSON-LD AutoBodyShop.hasMap missing canonical query_place_id=ChIJr9MGo_ntMIgRinD2Lolcm2A in dist/${page}`);
         }
         if (!html.includes('property="og:locale" content="en_US"')) {
           errors.push(`dist/${page} missing og:locale="en_US" meta tag`);

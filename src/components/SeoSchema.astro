@@ -38,8 +38,8 @@ const areaServed = [
   { '@type': 'City', name: 'Brook Park, OH' },
   { '@type': 'City', name: 'Parma, OH' },
 ];
-const autoRepairMapUrl = `https://www.google.com/maps/search/?api=1&query=${business.locations.autoRepair.lat},${business.locations.autoRepair.lng}`;
-const autoBodyMapUrl = `https://www.google.com/maps/search/?api=1&query=${business.locations.autoBody.lat},${business.locations.autoBody.lng}`;
+const autoRepairMapUrl = `https://www.google.com/maps/search/?api=1&query=${business.locations.autoRepair.lat},${business.locations.autoRepair.lng}&query_place_id=${business.locations.autoRepair.placeId}`;
+const autoBodyMapUrl = `https://www.google.com/maps/search/?api=1&query=${business.locations.autoBody.lat},${business.locations.autoBody.lng}&query_place_id=${business.locations.autoBody.placeId}`;
 
 const openingHoursSpecification = [
   {

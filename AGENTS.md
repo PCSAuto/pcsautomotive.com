@@ -8,8 +8,8 @@
 - **Git Object Format**: `sha256` — keep `actions/checkout@v7` (`v6.0.3+`) in `.github/workflows/{deploy,verify}.yml`.
 - **Routes**: `/` (`src/pages/index.astro`), `/services/` (`src/pages/services.astro`), `/auto-body/` (`src/pages/auto-body.astro`), `/404.html` (`src/pages/404.astro`).
 - **Data, Schema & Tracking**:
-  - `src/data/business.json` — business metadata, hours, rooftop coordinates, canonical social URLs (`facebook.com/PCSAutoCleveland`, `instagram.com/pcsautocleveland/`), tracking endpoint (`https://go.pcsautomotive.com/e`), and GTM container (`GTM-M6DWNCPP` v2: Conversion Linker + GA4 `G-SS3ENFL3CF` + Google Ads `AW-18653030783`).
-  - `src/components/SeoSchema.astro` — parent corporate `Organization` (`#organization`) + `WebSite` (`#website`) + **sibling top-level** `AutoRepair` (`13920`, `#auto-repair`) & `AutoBodyShop` (`13801`, `#auto-body`) with `hasMap` & typed `City`/`Place` `areaServed`, dynamic `WebPage.mainEntity`, and verified-only `OfferCatalog` (**NEVER** nest `AutoBodyShop` under `AutoRepair.department` and omit `LocalBusiness` on `/404.html`).
+  - `src/data/business.json` — business metadata, hours, rooftop coordinates & canonical Google Place IDs, canonical social URLs (`facebook.com/PCSAutoCleveland`, `instagram.com/pcsautocleveland/`), tracking endpoint (`https://go.pcsautomotive.com/e`), and GTM container (`GTM-M6DWNCPP` v2: Conversion Linker + GA4 `G-SS3ENFL3CF` + Google Ads `AW-18653030783`).
+  - `src/components/SeoSchema.astro` — parent corporate `Organization` (`#organization`) + `WebSite` (`#website`) + **sibling top-level** `AutoRepair` (`13920`, `#auto-repair`) & `AutoBodyShop` (`13801`, `#auto-body`) with canonical `query_place_id` `hasMap` & typed `City`/`Place` `areaServed`, dynamic `WebPage.mainEntity`, and verified-only `OfferCatalog` (**NEVER** nest `AutoBodyShop` under `AutoRepair.department` and omit `LocalBusiness` on `/404.html`).
   - `src/data/services.ts` — service categories, section `#id` anchors, and Auto Body FAQs.
   - `src/lib/tracking.ts` — silent 30-day attribution (`utm_*`, `gclid`/`gbraid`/`wbraid`, `fbclid`, `code`, `cid`), 60-second `sessionStorage` client double-tap debounce, and `call_click`, `directions_click`, `map_interaction`, and `attributed_landing` beacons + `dataLayer`/`gtag` fan-out.
   - `src/lib/gallery.ts` — auto-discovers shop photos in `src/assets/gallery/` via `import.meta.glob` (keep `<Picture formats={['webp']} />` for fast builds).
@@ -26,7 +26,7 @@
    (`astro check && astro build && cp dist/sitemap-index.xml dist/sitemap.xml && node scripts/verify-dist.mjs`)
 2. If you add any external script, iframe, font, image host, or API endpoint, also update the Cloudflare edge `Content-Security-Policy` rule for `pcsautomotive.com` and verify **0 CSP violations** and **0 console errors** in Chromium (`pcs browser site-qa`).
 3. Visually inspect desktop and mobile screenshots for UI/layout changes before pushing.
-4. Keep `/sitemap-index.xml`, `/sitemap.xml`, and the IndexNow 32-hex `.txt` key emitted on every build.
+4. Keep `/sitemap-index.xml`, `/sitemap.xml` (with deterministic Git `<lastmod>` entries via `astro.config.mjs`), and the IndexNow 32-hex `.txt` key emitted on every build.
 
 ## Core Web Vitals (`CLS = 0`, Mobile LCP `<= 1.5s`) & Accessibility (`100/100`) Guardrails
 
