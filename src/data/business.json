@@ -19,7 +19,9 @@
     }
   },
   "dropOffNote": "Walk-ins limited — drop-off recommended",
-  "loanerFootnote": "Full coverage insurance required for loaner vehicles; subject to availability. Final pricing confirmed upon inspection.",
+  "paymentNote": "3% credit card surcharge; no fee on debit cards, prepaid cards, or cash",
+  "warrantyNote": "12-month / 12,000-mile parts & labor warranty (no warranty on customer-supplied parts)",
+  "loanerFootnote": "Full-coverage insurance covering loaner use required (PCS Automotive is not responsible for insurance); first-come, first-served; strictly no smoking or vaping; prompt return when vehicle is ready. Posted prices exclude Ohio sales tax, specialty oil/filters, and a 3% credit card surcharge (no fee on debit cards or cash). Extended electrical/teardown diagnostics quoted in advance. 12-month / 12,000-mile parts & labor warranty (no warranty on customer-supplied parts).",
   "hours": {
     "summary": "Mon – Fri: 7:30 AM – 5:00 PM",
     "weekend": "Sat – Sun: Closed",
@@ -57,8 +59,8 @@
   },
   "highlights": [
     {
-      "label": "Free Diagnostics & Estimates",
-      "detail": "Honest mechanical check-engine scans & collision estimates at $0"
+      "label": "Free Check-Engine Diagnostics",
+      "detail": "Free check-engine scans & collision estimates (extended teardown quoted in advance)"
     },
     {
       "label": "Free Air & Free Tire Repair",
@@ -66,7 +68,7 @@
     },
     {
       "label": "Free Loaner Vehicles*",
-      "detail": "Available while your vehicle is in our mechanic or body bays (full coverage req.)"
+      "detail": "First-come, first-served while in our shop (full coverage req.; no smoking/vaping)"
     },
     {
       "label": "All Insurance Claims Welcome",
@@ -78,13 +80,13 @@
       "heading": "Complete Automotive Repair",
       "intro": "With fast turnaround times and honest pricing, our Mechanic Shop handles everyday maintenance, major repairs, and commercial fleets. Walk-ins are limited — drop-off is recommended.",
       "items": [
-        "FREE diagnostics & inspections",
-        "Standard ($50) & full synthetic ($75) oil changes & preventative maintenance",
+        "FREE check-engine diagnostics & inspections*",
+        "Standard ($50) & full synthetic ($75) oil changes (up to 5 qts; +$10/qt over 5 qts)*",
         "Brakes, rotors, shocks, struts, CV axles & hub bearings",
         "Tires, rotations, alignments, FREE air & FREE flat tire repair (drop-off recommended)",
         "Transmission repair, complete tune-ups, exhaust, A/C & heating",
         "Wheelchair-lift vehicles, box trucks & commercial fleet service",
-        "Free loaner cars available* & towing available upon request"
+        "Free loaner cars available* & 12-month / 12,000-mile parts & labor warranty"
       ]
     },
     "autoBody": {
@@ -95,7 +97,7 @@
         "Full structural frame shop & precision paint refinishing",
         "Direct insurance claim coordination — Ohio Right to Choose your own shop",
         "Undercoating — Ohio road-salt & undercarriage rust protection",
-        "Inside & outside detailing for cars & trucks",
+        "Inside & outside detailing — Cars starting at $250, Trucks & SUVs $350–$500*",
         "FREE estimates & inspections",
         "Free loaner cars available*"
       ]

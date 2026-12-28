@@ -27,14 +27,14 @@ export const serviceCategories: ServiceCategory[] = [
       {
         name: 'Standard Oil Change — $50',
         description:
-          'Conventional oil, lube, and filter service with fluid levels checked and topped off. Up to 5 quarts; specialty filters or oil extra if applicable. Walk-ins limited — drop-off recommended.',
-        highlight: '$50 • Drop-Off',
+          'Conventional oil, lube, and filter service with fluid levels checked and topped off. Up to 5 quarts; anything over 5 quarts is +$10 per additional quart. Specialty oil/filters, Ohio sales tax, and 3% credit card fee extra where applicable (no fee on debit or cash). Walk-ins limited — drop-off recommended.',
+        highlight: '$50 • Up to 5 Qt',
       },
       {
         name: 'Full Synthetic Oil Change — $75',
         description:
-          'Full synthetic oil and filter service engineered for high-mileage and Cleveland winter protection, with fluid top-off included. Up to 5 quarts; specialty filters or oil extra if applicable.',
-        highlight: '$75 • Drop-Off',
+          'Full synthetic oil and filter service engineered for high-mileage and Cleveland winter protection, with fluid top-off included. Up to 5 quarts; anything over 5 quarts is +$10 per additional quart. Specialty oil/filters, Ohio sales tax, and 3% credit card fee extra where applicable (no fee on debit or cash). Walk-ins limited — drop-off recommended.',
+        highlight: '$75 • Up to 5 Qt',
       },
       {
         name: 'Batteries & Charging System',
@@ -101,10 +101,10 @@ export const serviceCategories: ServiceCategory[] = [
       'Accurate root-cause troubleshooting before you spend a dime. We service domestic and import vehicles with fast turnaround times.',
     items: [
       {
-        name: 'Free Diagnostics & Check Engine Light Scans',
+        name: 'Free Check-Engine Diagnostics',
         description:
-          'Full diagnostic scanning and inspection at zero cost so you know exactly what your vehicle needs before authorizing work.',
-        highlight: 'Always Free',
+          'Free check-engine code scanning and initial inspections so you know what your vehicle needs before authorizing work. Extended electrical or teardown diagnostics, if needed, are quoted in advance.',
+        highlight: 'Free Scans',
       },
       {
         name: 'Transmission Service & Repair',
@@ -153,9 +153,9 @@ export const serviceCategories: ServiceCategory[] = [
           'Keep your entire fleet running and looking sharp with mechanical repair, collision work, and detailing under one roof.',
       },
       {
-        name: 'Towing & Pick-Up / Drop-Off Support',
+        name: 'Priority Fleet Drop-Off & Commercial Estimates',
         description:
-          'Towing and pick-up/drop-off options available upon request to keep your drivers and business moving.',
+          'Dedicated weekday drop-off coordination and upfront written estimates to keep your drivers and business fleet moving.',
       },
     ],
   },
@@ -188,7 +188,8 @@ export const serviceCategories: ServiceCategory[] = [
       {
         name: 'Inside & Outside Detailing (Cars & Trucks)',
         description:
-          'Full interior and exterior deep clean, post-winter salt and grime cleanup, and showroom-quality polish for cars, SUVs, and trucks.',
+          'Full interior and exterior deep clean, post-winter salt and grime cleanup, and showroom-quality polish. Cars starting at $250 (most cars $250; major cleanup quoted prior to service); Trucks & SUVs $350–$500 based on size & condition. Drop-off recommended.',
+        highlight: 'From $250',
       },
     ],
   },
@@ -208,7 +209,7 @@ export const autoBodyFaqs: FaqItem[] = [
   {
     question: 'How do free loaner cars work while my car is in the body shop?',
     answer:
-      'We keep a fleet of free loaner cars available for customers whose vehicles are in our shop — even if your insurance policy does not include rental car coverage. Full coverage insurance is required, and loaners are subject to availability. Call (216) 251-4242 to reserve one when scheduling your drop-off.',
+      'We keep a fleet of free loaner cars available on a first-come, first-served basis for customers whose vehicles are in our shop — even if your insurance policy does not include rental coverage. You must carry active full-coverage insurance that covers driving a loaner vehicle (PCS Automotive is not responsible for insurance coverage), smoking and vaping are strictly prohibited, and the loaner must be returned promptly when repairs are complete and your vehicle is ready for pickup. Call (216) 251-4242 to check availability when scheduling your drop-off.',
   },
   {
     question: 'Are collision estimates and inspections really free?',
@@ -223,11 +224,11 @@ export const autoBodyFaqs: FaqItem[] = [
   {
     question: 'What is included in Inside & Outside Detailing?',
     answer:
-      'We offer complete interior and exterior detailing for cars, SUVs, and trucks — including deep interior cleaning, exterior wash/polish, and post-winter salt and grime cleanup. Because our detailing bays stay busy, drop-off is recommended. Call (216) 251-4242 for a quote based on vehicle size and condition.',
+      'We offer complete interior and exterior detailing — including deep interior cleaning, exterior wash/polish, and post-winter salt and grime cleanup. Cars start at $250 (most cars are $250; heavy soil or major cleanup jobs are quoted in advance) and Trucks & SUVs are $350–$500 based on size and condition. Ohio sales tax and a 3% credit card surcharge (no fee on debit or cash) apply where applicable. Drop-off is recommended — call (216) 251-4242 to schedule.',
   },
   {
     question: 'Can you help if my vehicle is not drivable after an accident?',
     answer:
-      'Yes. Towing is available upon request — call our Body Shop at (216) 251-4242 and we will help coordinate getting your vehicle safely to 13801 Triskett Rd.',
+      'If your vehicle is not drivable after an accident, have your roadside assistance or preferred tow company deliver it directly to 13801 Triskett Rd during business hours (Mon–Fri 7:30 AM – 5:00 PM) and call us at (216) 251-4242 ahead of time so our team is ready for your vehicle.',
   },
 ];

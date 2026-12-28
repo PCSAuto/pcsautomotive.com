@@ -58,6 +58,7 @@ const htmlPages = [
   'index.html',
   'services/index.html',
   'auto-body/index.html',
+  'policies/index.html',
   '404.html',
 ];
 
@@ -65,6 +66,7 @@ const pageRouteMap = {
   'index.html': '/',
   'services/index.html': '/services/',
   'auto-body/index.html': '/auto-body/',
+  'policies/index.html': '/policies/',
   '404.html': '/404.html',
 };
 
@@ -94,8 +96,8 @@ assertFile('robots.txt', (c) => {
   }
 });
 assertFile('llms.txt', (c) => {
-  if (!c.includes('13920 Triskett Rd') || !c.includes('13801 Triskett Rd') || !c.includes('/auto-body/')) {
-    errors.push('dist/llms.txt missing Triskett Rd addresses or /auto-body/ link');
+  if (!c.includes('13920 Triskett Rd') || !c.includes('13801 Triskett Rd') || !c.includes('/auto-body/') || !c.includes('/policies/')) {
+    errors.push('dist/llms.txt missing Triskett Rd addresses, /auto-body/, or /policies/ link');
   }
   if (!c.includes('https://www.facebook.com/PCSAutoCleveland')) {
     errors.push('dist/llms.txt missing canonical Facebook URL');
@@ -111,12 +113,16 @@ assertFile('sitemap.xml', (c) => {
   }
 });
 assertFile('sitemap-0.xml', (c) => {
-  if (!c.includes('https://pcsautomotive.com/services/') || !c.includes('https://pcsautomotive.com/auto-body/')) {
-    errors.push('dist/sitemap-0.xml missing /services/ or /auto-body/ URLs');
+  if (
+    !c.includes('https://pcsautomotive.com/services/') ||
+    !c.includes('https://pcsautomotive.com/auto-body/') ||
+    !c.includes('https://pcsautomotive.com/policies/')
+  ) {
+    errors.push('dist/sitemap-0.xml missing /services/, /auto-body/, or /policies/ URLs');
   }
   const urlBlocks = [...c.matchAll(/<url>[\s\S]*?<\/url>/gi)];
-  if (urlBlocks.length < 3) {
-    errors.push(`dist/sitemap-0.xml expected at least 3 <url> entries, found ${urlBlocks.length}`);
+  if (urlBlocks.length < 4) {
+    errors.push(`dist/sitemap-0.xml expected at least 4 <url> entries, found ${urlBlocks.length}`);
   }
   for (const [block] of urlBlocks) {
     const lastmodMatch = block.match(/<lastmod>([^<]+)<\/lastmod>/i);
@@ -184,11 +190,25 @@ const BANNED_COPY_RULES = [
   { id: 'unverified-rv', pattern: /\bRV\b/ },
   { id: 'unverified-loaner-count', pattern: /\b(?:15|50)\s+(?:free\s+)?loaners?\b/i },
   { id: 'retired-phone', pattern: /952[-\s]?3625/ },
+  {
+    id: 'unverified-towing',
+    pattern: /\b(?:towing\s*(?:&|and)\s*pick-?up\s*\/\s*drop-?off|towing\s+(?:is\s+)?available\s+(?:upon|on)\s+request)\b/i,
+  },
 ];
 
-const WARN_COPY_RULES = [
-  { id: 'unverified-towing', pattern: /towing\s*(?:&|and)\s*pick-?up\s*\/\s*drop-?off/i },
-];
+const WARN_COPY_RULES = [];
+
+// Enforce BANNED_COPY_RULES on dist/llms.txt as well as HTML pages
+const llmsDistPath = path.join(distDir, 'llms.txt');
+if (fs.existsSync(llmsDistPath)) {
+  const llmsContent = fs.readFileSync(llmsDistPath, 'utf8');
+  for (const rule of BANNED_COPY_RULES) {
+    const match = llmsContent.match(rule.pattern);
+    if (match) {
+      errors.push(`Banned copy [${rule.id}] "${match[0]}" found in dist/llms.txt`);
+    }
+  }
+}
 
 const totalRefs = new Set();
 let webpCount = 0;
@@ -198,6 +218,7 @@ for (const [page, html] of Object.entries(pageContents)) {
   const route = pageRouteMap[page];
   const is404 = page === '404.html';
   const isAutoBody = page === 'auto-body/index.html';
+  const isPolicies = page === 'policies/index.html';
 
   // Tracking & secret hygiene
   if (!html.includes('https://go.pcsautomotive.com/e')) {
@@ -318,13 +339,14 @@ for (const [page, html] of Object.entries(pageContents)) {
   }
 
   // Dead #hash target checks (same-page and cross-page local links)
-  for (const m of html.matchAll(/<a\b[^>]*href="((?:\/(?:services\/|auto-body\/)?)?#([^"]+))"/gi)) {
+  for (const m of html.matchAll(/<a\b[^>]*href="((?:\/(?:services\/|auto-body\/|policies\/)?)?#([^"]+))"/gi)) {
     const fullHref = m[1];
     const hash = m[2];
     if (!hash) continue;
     let targetRoute = route;
     if (fullHref.startsWith('/services/#')) targetRoute = '/services/';
     else if (fullHref.startsWith('/auto-body/#')) targetRoute = '/auto-body/';
+    else if (fullHref.startsWith('/policies/#')) targetRoute = '/policies/';
     else if (fullHref.startsWith('/#')) targetRoute = '/';
     const targetIds = pageIds[targetRoute];
     if (!targetIds || !targetIds.has(hash)) {
@@ -392,6 +414,14 @@ for (const [page, html] of Object.entries(pageContents)) {
     }
   }
 
+  if (isPolicies) {
+    for (const req of ['3%', 'debit', '12,000', 'customer-supplied', 'https://policies.google.com/technologies/partner-sites']) {
+      if (!html.toLowerCase().includes(req.toLowerCase())) {
+        errors.push(`dist/${page} missing required policy disclosure: "${req}"`);
+      }
+    }
+  }
+
   // JSON-LD structured data validation
   const jsonLdMatches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   if (is404) {
@@ -454,7 +484,9 @@ for (const [page, html] of Object.entries(pageContents)) {
         }
         const expectedMainEntity = isAutoBody
           ? 'https://pcsautomotive.com/auto-body/#auto-body'
-          : 'https://pcsautomotive.com/#auto-repair';
+          : isPolicies
+            ? 'https://pcsautomotive.com/#organization'
+            : 'https://pcsautomotive.com/#auto-repair';
         if (!webPage || webPage.mainEntity?.['@id'] !== expectedMainEntity) {
           errors.push(`JSON-LD WebPage.mainEntity mismatch in dist/${page}: expected ${expectedMainEntity}`);
         }

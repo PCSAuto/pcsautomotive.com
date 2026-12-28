@@ -17,6 +17,7 @@ const { breadcrumbs = [], faqs = [], noindex = false } = Astro.props;
 
 const pathname = Astro.url.pathname;
 const isAutoBody = pathname.startsWith('/auto-body');
+const isPolicies = pathname.startsWith('/policies');
 const pageUrl = new URL(pathname, business.siteUrl).toString();
 
 const orgId = `${business.siteUrl}/#organization`;
@@ -119,7 +120,7 @@ if (!noindex) {
             itemOffered: {
               '@type': 'Service',
               name: 'Standard Oil Change',
-              description: 'Conventional oil, lube, and filter service (up to 5 quarts). Drop-off recommended.',
+              description: 'Conventional oil, lube, and filter service (up to 5 quarts; +$10 per additional quart over 5 quarts; specialty filters/oil & tax extra). Drop-off recommended.',
             },
           },
           {
@@ -129,7 +130,7 @@ if (!noindex) {
             itemOffered: {
               '@type': 'Service',
               name: 'Full Synthetic Oil Change',
-              description: 'Full synthetic oil and filter service (up to 5 quarts). Drop-off recommended.',
+              description: 'Full synthetic oil and filter service (up to 5 quarts; +$10 per additional quart over 5 quarts; specialty filters/oil & tax extra). Drop-off recommended.',
             },
           },
           {
@@ -138,8 +139,8 @@ if (!noindex) {
             priceCurrency: 'USD',
             itemOffered: {
               '@type': 'Service',
-              name: 'Free Diagnostics & Check Engine Light Scans',
-              description: 'Complimentary diagnostic scanning and inspection.',
+              name: 'Free Check-Engine Diagnostics',
+              description: 'Check-engine code scans and initial inspections; extended electrical or teardown diagnostics quoted in advance.',
             },
           },
           {
@@ -241,9 +242,29 @@ if (!noindex) {
           },
           {
             '@type': 'Offer',
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              minPrice: '250.00',
+              priceCurrency: 'USD',
+            },
             itemOffered: {
               '@type': 'Service',
-              name: 'Inside & Outside Detailing (Cars & Trucks)',
+              name: 'Inside & Outside Car Detailing',
+              description: 'Starting at $250 for most cars; heavily soiled vehicles or major cleanup quoted in advance.',
+            },
+          },
+          {
+            '@type': 'Offer',
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              minPrice: '350.00',
+              maxPrice: '500.00',
+              priceCurrency: 'USD',
+            },
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Inside & Outside Truck & SUV Detailing',
+              description: '$350–$500 based on size and condition.',
             },
           },
         ],
@@ -254,7 +275,7 @@ if (!noindex) {
       '@id': `${pageUrl}#webpage`,
       url: pageUrl,
       isPartOf: { '@id': websiteId },
-      mainEntity: { '@id': isAutoBody ? autoBodyId : autoRepairId },
+      mainEntity: { '@id': isAutoBody ? autoBodyId : isPolicies ? orgId : autoRepairId },
     }
   );
 }

@@ -50,6 +50,7 @@ const year = new Date().getFullYear();
           <li><a href="/services/#brakes-tires" class="transition hover:text-white">Brakes, Tires &amp; Alignments</a></li>
           <li><a href="/auto-body/" class="font-semibold text-white transition hover:text-pcs-red-light">PCS Auto Body &amp; Collision</a></li>
           <li><a href="/auto-body/#undercoating-detailing" class="transition hover:text-white">Undercoating &amp; Detailing</a></li>
+          <li><a href="/policies/" class="transition hover:text-white">Service Policies &amp; Privacy</a></li>
         </ul>
       </div>
 
@@ -146,7 +147,11 @@ const year = new Date().getFullYear();
       <p>* {business.loanerFootnote}</p>
       <div class="mt-3 flex flex-col items-center justify-between gap-2 sm:flex-row">
         <p>&copy; {year} {business.name}. All rights reserved.</p>
-        <p>13801 &amp; 13920 Triskett Rd &bull; Cleveland, OH 44111</p>
+        <p class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+          <a href="/policies/" class="underline hover:text-white">Service Policies &amp; Privacy</a>
+          <span aria-hidden="true">&bull;</span>
+          <span>13801 &amp; 13920 Triskett Rd &bull; Cleveland, OH 44111</span>
+        </p>
       </div>
     </div>
   </div>
