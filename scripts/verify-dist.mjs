@@ -171,7 +171,11 @@ const BANNED_COPY_RULES = [
   { id: 'retired-car-details', pattern: /\bcar\s+details\b/i },
   { id: 'legacy-pcs-auto', pattern: /\bPCS\s+Auto\b(?!\s+(?:Body|Repair))/i },
   { id: 'wrong-hours', pattern: /\b(?:6:00\s*PM|7:00\s*AM|5:30\s*PM)\b/i },
-  { id: 'blanket-deductible', pattern: /\bwe\s+(?:pay|cover)\s+your\s+deductible\b/i },
+  {
+    id: 'banned-deductible',
+    pattern:
+      /\b(?:we\s+(?:pay|cover|waive)\s+(?:up\s+to\s+\$\d+\s+(?:of\s+your\s+)?)?deductible|up\s+to\s+\$\d+\s+(?:of\s+your\s+(?:insurance\s+)?)?deductible|deductible\s+(?:coverage|help|waiver))\b/i,
+  },
   { id: 'wrong-oil-price', pattern: /(?:\$29\.95|\$30\b[^.]{0,30}\boil\b|\boil\b[^.]{0,30}\$30\b)/i },
   {
     id: 'unverified-promo',
@@ -184,7 +188,6 @@ const BANNED_COPY_RULES = [
 
 const WARN_COPY_RULES = [
   { id: 'unverified-towing', pattern: /towing\s*(?:&|and)\s*pick-?up\s*\/\s*drop-?off/i },
-  { id: 'unverified-deductible', pattern: /up\s+to\s+\$500\s+deductible/i },
 ];
 
 const totalRefs = new Set();

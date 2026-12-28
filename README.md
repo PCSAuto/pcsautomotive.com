@@ -20,7 +20,7 @@ You can add or replace shop photos directly on **github.com** without installing
 
 ## How to Update Hours, Phones, Email, or Services
 
-Edit **`src/data/business.json`** directly on GitHub (click the pencil icon → edit → **Commit changes**). Changes automatically update the header, services, map cards, footer, and Google Schema.org structured data across the entire site.
+Edit **`src/data/business.json`** directly on GitHub (click the pencil icon → edit → **Commit changes**). Changes automatically update the header, services, map cards, footer, and Google Schema.org structured data across the entire site. *(Note: Automated checks in `npm run verify` block insurance deductible coverage/waiver wording and legacy promo claims.)*
 
 ## How to Swap Logos
 

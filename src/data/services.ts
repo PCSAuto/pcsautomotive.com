@@ -206,11 +206,6 @@ export const autoBodyFaqs: FaqItem[] = [
       'No. Under Ohio law, you have the right to choose any licensed collision repair facility you trust. Even if your insurer suggests a preferred shop, you can bring your vehicle directly to PCS Auto Body at 13801 Triskett Rd and we will work directly with your insurance adjuster.',
   },
   {
-    question: 'Can PCS Auto Body help cover my insurance deductible?',
-    answer:
-      'Yes. PCS Auto Body covers up to $500 of your insurance deductible on qualifying collision repair claims. Bring your vehicle to 13801 Triskett Rd for a free written estimate or call (216) 251-4242 to confirm eligibility on your claim.',
-  },
-  {
     question: 'How do free loaner cars work while my car is in the body shop?',
     answer:
       'We keep a fleet of free loaner cars available for customers whose vehicles are in our shop — even if your insurance policy does not include rental car coverage. Full coverage insurance is required, and loaners are subject to availability. Call (216) 251-4242 to reserve one when scheduling your drop-off.',
