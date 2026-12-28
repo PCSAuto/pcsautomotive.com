@@ -81,9 +81,10 @@ export const serviceCategories: ServiceCategory[] = [
         highlight: 'Free Air & Repair',
       },
       {
-        name: 'Wheel Alignments',
+        name: 'Wheel Alignments — $150',
         description:
-          'Precision alignment service to extend tire life, improve fuel economy, and keep your steering tracking straight.',
+          'Precision wheel alignment for most passenger cars, SUVs, and light-duty trucks — $150 (drop-off required; walk-in waits not available). Requires sound steering and suspension components; worn tie rods, ball joints, control arms, wheel bearings, severely seized adjusters/camber bolts, 3/4-ton+/heavy-duty or lifted/modified suspensions, specialty shim kits, or ADAS steering-angle recalibration are inspected and quoted separately before work begins. Excludes Ohio sales tax & 3% credit card fee (0% debit/cash).',
+        highlight: '$150 • Drop-Off',
       },
       {
         name: 'Shocks, Struts, CV Axles & Hub Bearings',

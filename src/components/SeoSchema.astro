@@ -188,9 +188,22 @@ if (!noindex) {
           },
           {
             '@type': 'Offer',
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              minPrice: '150.00',
+              priceCurrency: 'USD',
+            },
             itemOffered: {
               '@type': 'Service',
-              name: 'Wheel Alignments & New Tires',
+              name: 'Wheel Alignments',
+              description: 'Standard wheel alignment ($150 for most passenger cars, SUVs & light-duty trucks; drop-off required; excludes heavy-duty/lifted/specialty vehicles, ADAS calibration, and steering/suspension repairs needed prior to alignment; tax extra).',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'New Tires, Mounting & Rotations',
             },
           },
           {
