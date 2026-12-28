@@ -155,9 +155,35 @@ if (!noindex) {
           },
           {
             '@type': 'Offer',
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              minPrice: '375.00',
+              priceCurrency: 'USD',
+            },
             itemOffered: {
               '@type': 'Service',
-              name: 'Brakes, Rotors, Shocks, Struts & Suspension',
+              name: 'Brake Pads & Rotors — Most Cars',
+              description: 'Standard front or rear disc brake pads and rotors ($375 per axle for most cars; excludes rear drums, heavy-duty/commercial, European/luxury/performance, captive rotors, EPB service if applicable, and extra hardware; tax extra).',
+            },
+          },
+          {
+            '@type': 'Offer',
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              minPrice: '475.00',
+              priceCurrency: 'USD',
+            },
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Brake Pads & Rotors — Most SUVs & Trucks',
+              description: 'Standard front or rear disc brake pads and rotors ($475 per axle for most SUVs and trucks; excludes rear drums, 3/4-ton+/heavy-duty/commercial, European/luxury/performance, captive rotors, EPB service if applicable, and extra hardware; tax extra).',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Shocks, Struts, CV Axles, Hub Bearings & Suspension',
             },
           },
           {

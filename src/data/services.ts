@@ -71,7 +71,8 @@ export const serviceCategories: ServiceCategory[] = [
       {
         name: 'Brakes, Pads & Rotors (Cars & Trucks)',
         description:
-          'Complete front and rear brake pad and rotor replacement, rear brake cleaning & adjustment, calipers, and brake line service.',
+          'Standard disc brake pads & rotors replacement: $375 per axle for most cars and $475 per axle for most SUVs & trucks (front or rear). Excludes rear drum brakes, 3/4-ton+/heavy-duty/commercial vehicles, European/luxury/performance brake systems, captive hub-style rotors, rear Electronic Parking Brake (EPB) service if applicable, and additional parts (calipers, brackets, slide pins, lines/hoses, bearings, or brake fluid flush — quoted before work begins). Excludes Ohio sales tax & 3% credit card fee (0% debit/cash). Drop-off recommended; see Service Policies.',
+        highlight: '$375 / $475 Axle',
       },
       {
         name: 'Tires, Free Air & Free Tire Repair',

@@ -415,9 +415,16 @@ for (const [page, html] of Object.entries(pageContents)) {
   }
 
   if (isPolicies) {
-    for (const req of ['3%', 'debit', '12,000', 'customer-supplied', 'https://policies.google.com/technologies/partner-sites']) {
+    for (const req of ['3%', 'debit', '12,000', 'customer-supplied', 'https://policies.google.com/technologies/partner-sites', '$375', '$475', 'per axle']) {
       if (!html.toLowerCase().includes(req.toLowerCase())) {
         errors.push(`dist/${page} missing required policy disclosure: "${req}"`);
+      }
+    }
+  }
+  if (page === 'services/index.html') {
+    for (const req of ['$375', '$475', 'per axle']) {
+      if (!html.toLowerCase().includes(req.toLowerCase())) {
+        errors.push(`dist/${page} missing required brake pricing disclosure: "${req}"`);
       }
     }
   }
