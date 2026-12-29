@@ -5,8 +5,9 @@ import business from '@/data/business.json';
 const pathname = Astro.url.pathname;
 const isAutoBody = pathname.startsWith('/auto-body');
 const isServices = pathname.startsWith('/services');
+const isFinancing = pathname.startsWith('/financing');
 const isHome = pathname === '/' || pathname === '/index.html';
-const locationsHref = isHome || isServices || isAutoBody ? '#locations' : '/#locations';
+const locationsHref = isHome || isServices || isAutoBody || isFinancing ? '#locations' : '/#locations';
 ---
 
 <div

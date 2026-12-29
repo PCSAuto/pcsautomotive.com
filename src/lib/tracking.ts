@@ -308,6 +308,12 @@ export function initTracking(
           placement: inferPlacement(anchor),
           target_value: href,
         });
+      } else if (href.includes('go.pcsautomotive.com/snap') || href.includes('snapf.in/f4Okkkd')) {
+        trackEvent('financing_click', {
+          shop: explicitShop || 'auto_repair',
+          placement: inferPlacement(anchor),
+          target_value: href,
+        });
       }
     },
     { capture: true }

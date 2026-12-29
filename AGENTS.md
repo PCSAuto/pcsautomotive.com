@@ -6,7 +6,7 @@
 
 - **Framework**: Astro 7 + Tailwind CSS 4 + TypeScript (static output → GitHub Pages via `.github/workflows/deploy.yml`).
 - **Git Object Format**: `sha256` — keep `actions/checkout@v7` (`v6.0.3+`) in `.github/workflows/{deploy,verify}.yml`.
-- **Routes**: `/` (`src/pages/index.astro`), `/services/` (`src/pages/services.astro`), `/auto-body/` (`src/pages/auto-body.astro`), `/policies/` (`src/pages/policies.astro`), `/404.html` (`src/pages/404.astro`).
+- **Routes**: `/` (`src/pages/index.astro`), `/services/` (`src/pages/services.astro`), `/auto-body/` (`src/pages/auto-body.astro`), `/financing/` (`src/pages/financing.astro` — compliant verbatim Snap Loan `SLN` copy, hosted banners `merchant-banners-s3.snapfinance.com` & `ui-cms-s3.snapfinance.com` allowed in Cloudflare CSP `img-src`), `/policies/` (`src/pages/policies.astro`), `/404.html` (`src/pages/404.astro`).
 - **Data, Schema & Tracking**:
   - `src/data/business.json` — business metadata, hours, rooftop coordinates & canonical Google Place IDs, canonical social URLs (`facebook.com/PCSAutoCleveland`, `instagram.com/pcsautocleveland/`), tracking endpoint (`https://go.pcsautomotive.com/e`), and GTM container (`GTM-M6DWNCPP` v2: Conversion Linker + GA4 `G-SS3ENFL3CF` + Google Ads `AW-18653030783`).
   - `src/components/TrackingScripts.astro` — loads GTM via Cloudflare Google Tag Gateway for Advertisers (`/metrics/gtm.js?id=GTM-M6DWNCPP` first-party endpoint rather than `googletagmanager.com/gtm.js`) alongside the `dataLayer` + `gtag` consent/conversion snippets; `scripts/verify-dist.mjs` enforces `/metrics/gtm.js?id=GTM-M6DWNCPP` and rejects legacy `googletagmanager.com/gtm.js` tags across all built routes.

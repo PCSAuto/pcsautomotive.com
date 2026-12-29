@@ -13,6 +13,8 @@ const URL_LIST = [
   'https://pcsautomotive.com/',
   'https://pcsautomotive.com/services/',
   'https://pcsautomotive.com/auto-body/',
+  'https://pcsautomotive.com/financing/',
+  'https://pcsautomotive.com/policies/',
 ];
 
 function findIndexNowKey() {

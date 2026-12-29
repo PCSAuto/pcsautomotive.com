@@ -1,0 +1,392 @@
+---
+import {
+  BadgeCheck,
+  CalendarClock,
+  CheckCircle2,
+  CreditCard,
+  ExternalLink,
+  HelpCircle,
+  Phone,
+  ShieldCheck,
+  Sparkles,
+} from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import LocationsSection from '@/components/LocationsSection.astro';
+import business from '@/data/business.json';
+import type { FaqItem } from '@/data/services';
+
+const SNAP_APPLY_URL = 'https://go.pcsautomotive.com/snap';
+const SNAP_LOGO_URL = 'https://ui-cms-s3.snapfinance.com/CMS/Snap_2023_Logo.svg';
+const SNAP_HORIZONTAL_BANNER_URL =
+  'https://merchant-banners-s3.snapfinance.com/Loans/EN/A1280x158.jpeg';
+const SNAP_SQUARE_BANNER_URL =
+  'https://merchant-banners-s3.snapfinance.com/Loans/EN/A250x250.jpeg';
+const SNAP_LEGAL_URL = 'https://snapfinance.com/legal/products';
+
+const breadcrumbs = [
+  { name: 'Home', url: `${business.siteUrl}/` },
+  { name: 'Auto Repair Financing', url: `${business.siteUrl}/financing/` },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'What type of financing is Snap Loan?',
+    answer:
+      'Snap Loan is an unsecured installment loan or retail installment contract offered by Snap Finance lending partners and serviced by Snap Finance LLC, designed for goods and services such as automotive repairs. Installment loan payments are scheduled weekly, biweekly, semimonthly, or monthly based on your paydays over an applicable 12–18 month term.',
+  },
+  {
+    question: 'What do I need to apply for Snap Loan?',
+    answer:
+      'To apply, you must be of legal age to enter into a contract, have a monthly income of at least $1,000, have an active checking account, and provide a valid email address and smartphone number. You will also need valid identification (SSN or ITIN plus a state-issued driver’s license or state-issued ID card) when completing verification.',
+  },
+  {
+    question: 'How much can I be approved for and what are the fees?',
+    answer:
+      'Approval amounts range from $300 minimum invoice to up to $5,000 and depend on underwriting qualification criteria. A processing fee of up to $15 may apply to a Snap Loan; there are no application fees, late fees, insufficient funds fees, or prepayment penalties. Exact APR, finance charge, and payment schedule are disclosed in the Truth In Lending Act (TILA) disclosures before you sign.',
+  },
+  {
+    question: 'What is the 100-Day Option?',
+    answer:
+      'If you make all minimum payments on time and pay the full principal amount and any processing fee within the 100-day payoff period, Snap’s bank partner will rebate all accrued interest. Cost and availability of the 100-Day Option may vary by merchant location and product offering; to exercise it, schedule additional payments in the Snap Customer Portal or call Snap Customer Care at 877-557-3769.',
+  },
+  {
+    question: 'Which PCS Automotive location accepts Snap Loan?',
+    answer:
+      'Snap Loan financing is currently available for qualifying automotive repair services at our Mechanic Shop at 13920 Triskett Rd, Cleveland, OH 44111 ((216) 251-3130). If you have questions about options for collision repair, undercoating, or detailing at our Auto Body Shop (13801 Triskett Rd), please call (216) 251-4242.',
+  },
+];
+
+const eligibilityItems = [
+  'Be of legal age to enter into a contract',
+  'Have a monthly income of at least $1,000',
+  'Have an active checking account',
+  'Provide a valid email address and smartphone number',
+];
+---
+
+<BaseLayout
+  title="Auto Repair Financing | PCS Automotive — Cleveland, OH"
+  description="Flexible auto repair financing at PCS Automotive (13920 Triskett Rd, Cleveland) via Snap Loan. Apply online in minutes; all credit types welcome to apply."
+  breadcrumbs={breadcrumbs}
+  faqs={faqs}
+>
+  <!-- HERO -->
+  <section id="top" class="pcs-mesh-bg relative overflow-hidden text-white">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
+      <div class="max-w-4xl">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-pcs-red/40 bg-pcs-red/15 px-3 py-1 text-xs font-bold uppercase tracking-widest text-pcs-red-light">
+            <CreditCard class="h-3.5 w-3.5" aria-hidden="true" />
+            <span>13920 Triskett Rd &bull; Mechanic Shop</span>
+          </span>
+          <span class="inline-flex items-center rounded-lg bg-white px-3 py-1.5 shadow-sm">
+            <img
+              src={SNAP_LOGO_URL}
+              alt="Snap Finance"
+              width="140"
+              height="44"
+              loading="eager"
+              decoding="async"
+              class="h-7 w-auto"
+            />
+          </span>
+        </div>
+
+        <h1 class="mt-5 font-display text-5xl font-extrabold uppercase leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-7xl">
+          Auto Repair <span class="text-pcs-red-light">Financing</span>
+        </h1>
+
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-gray-300 sm:text-lg">
+          All credit types welcome to apply.<sup class="text-pcs-red-light">1</sup> Flexible Snap Loan financing is available for qualifying repairs, brakes, tires, alignments, and maintenance at PCS Automotive (13920 Triskett Rd).
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a
+            href={SNAP_APPLY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-shop="auto_repair"
+            data-track-placement="financing_hero_cta"
+            class="inline-flex items-center gap-2 rounded-lg bg-pcs-red px-6 py-3.5 text-sm font-bold uppercase tracking-wider text-white shadow-lg shadow-pcs-red/30 transition hover:bg-pcs-red-dark"
+          >
+            <span>Apply Online with Snap</span>
+            <ExternalLink class="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a
+            href={business.locations.autoRepair.phoneHref}
+            data-track-shop="auto_repair"
+            data-track-placement="financing_hero_call"
+            class="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-pcs-charcoal px-5 py-3.5 text-sm font-bold uppercase tracking-wider text-white transition hover:border-pcs-red hover:text-pcs-red-light"
+          >
+            <Phone class="h-4 w-4 text-pcs-red-light" aria-hidden="true" />
+            <span>Call Auto Shop: {business.locations.autoRepair.phoneDisplay}</span>
+          </a>
+        </div>
+
+        <p class="mt-4 text-xs leading-relaxed text-gray-400">
+          <sup>1</sup>Not all applicants are approved. While no credit history is required, Snap obtains information from consumer reporting agencies in connection with applications, and your score with those agencies may be affected.
+        </p>
+      </div>
+    </div>
+    <div class="pcs-pinstripe" aria-hidden="true"></div>
+  </section>
+
+  <!-- OFFICIAL SNAP HOSTED HORIZONTAL BANNER -->
+  <section class="border-b border-gray-200 bg-white py-6">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <a
+        href={SNAP_APPLY_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-track-shop="auto_repair"
+        data-track-placement="financing_banner_horizontal"
+        class="block overflow-hidden rounded-xl border border-gray-200 shadow-md transition hover:shadow-lg focus-visible:outline-2 focus-visible:outline-pcs-red"
+        aria-label="Snap Finance — Apply online for Snap Loan financing (opens in new tab)"
+      >
+        <img
+          src={SNAP_HORIZONTAL_BANNER_URL}
+          alt="Snap Finance — Apply Online for Snap Loan Financing"
+          width="1280"
+          height="158"
+          loading="eager"
+          decoding="async"
+          class="h-auto w-full"
+        />
+      </a>
+    </div>
+  </section>
+
+  <!-- MAIN VERBATIM SNAP PLUG-AND-PLAY COPY + SQUARE BANNER -->
+  <section class="bg-pcs-light py-14 sm:py-16">
+    <div class="mx-auto max-w-6xl space-y-10 px-4 sm:px-6">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
+        <!-- Left Column: Verbatim Plug-and-Play Loan — Detailed -->
+        <article class="rounded-2xl border border-gray-200 bg-white p-6 shadow-md sm:p-8 lg:col-span-2">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-pcs-red">
+            <Sparkles class="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Snap Loan Financing &bull; Official Overview</span>
+          </span>
+          <h2 class="mt-1 font-display text-3xl font-extrabold uppercase tracking-tight text-pcs-black sm:text-4xl">
+            Big Purchase or Unplanned Expense? Snap Can Help!
+          </h2>
+
+          <div class="mt-5 space-y-4 text-base leading-relaxed text-gray-700">
+            <p>
+              Big purchase or unplanned expense? Snap can help! Snap Loan helps consumers of all credit types<sup>1</sup>, but it especially helps those who&rsquo;ve had credit challenges in the past and may not qualify for traditional financing. Snap&rsquo;s application is easy, and you&rsquo;ll find out in seconds if you&rsquo;ve been approved.
+            </p>
+
+            <p class="font-semibold text-pcs-black">To apply, you&rsquo;ll need to:</p>
+            <ul class="space-y-2.5">
+              {eligibilityItems.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <CheckCircle2 class="mt-0.5 h-5 w-5 shrink-0 text-pcs-red" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <p>
+              That&rsquo;s it! You can apply online or we can help you in-store. Snap offers flexible payment options that fit your pay schedule, so it&rsquo;s convenient too! With approvals up to $5,000<sup>2</sup>, don&rsquo;t wait &ndash; get what you need today with Snap!
+            </p>
+          </div>
+
+          <div class="mt-7 flex flex-wrap items-center gap-4">
+            <a
+              href={SNAP_APPLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-shop="auto_repair"
+              data-track-placement="financing_body_cta"
+              class="inline-flex items-center gap-2 rounded-lg bg-pcs-red px-6 py-3 text-sm font-bold uppercase tracking-wider text-white shadow transition hover:bg-pcs-red-dark"
+            >
+              <span>Apply Online Now</span>
+              <ExternalLink class="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href="/services/"
+              class="text-sm font-semibold text-pcs-black underline decoration-pcs-red underline-offset-4 hover:text-pcs-red"
+            >
+              Explore Mechanic Shop Services
+            </a>
+          </div>
+        </article>
+
+        <!-- Right Column: Square Banner + 3-Step Flow -->
+        <aside class="flex flex-col gap-6">
+          <div class="flex flex-col items-center rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-md">
+            <a
+              href={SNAP_APPLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-shop="auto_repair"
+              data-track-placement="financing_banner_square"
+              class="inline-block overflow-hidden rounded-lg shadow transition hover:shadow-md focus-visible:outline-2 focus-visible:outline-pcs-red"
+              aria-label="Snap Finance — Apply Online (opens in new tab)"
+            >
+              <img
+                src={SNAP_SQUARE_BANNER_URL}
+                alt="Snap Loan — Apply Online Today"
+                width="250"
+                height="250"
+                loading="lazy"
+                decoding="async"
+                class="h-[250px] w-[250px]"
+              />
+            </a>
+            <p class="mt-3 text-xs text-gray-600">
+              Minimum invoice $300 &bull; Approvals up to $5,000<sup>2</sup>
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-md">
+            <h3 class="font-display text-2xl font-bold uppercase text-pcs-black">
+              How It Works at 13920 Triskett Rd
+            </h3>
+            <ol class="mt-4 space-y-3 text-sm leading-relaxed text-gray-700">
+              <li class="flex gap-3">
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-pcs-red text-xs font-bold text-white">1</span>
+                <span><strong>Apply online on your own device</strong> using our secure Snap Loan link above.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-pcs-red text-xs font-bold text-white">2</span>
+                <span><strong>Bring valid ID &amp; your vehicle</strong> to our Mechanic Shop at 13920 Triskett Rd.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-pcs-red text-xs font-bold text-white">3</span>
+                <span><strong>Review your TILA disclosures</strong> and approve your repair before work begins.</span>
+              </li>
+            </ol>
+            <p class="mt-4 border-t border-gray-200 pt-4 text-xs leading-relaxed text-gray-600">
+              Currently available for Mechanic Shop repairs, brakes, tires, alignments &amp; maintenance at <strong>13920 Triskett Rd</strong>. Questions about financing for Auto Body, Undercoating, or Detailing at <strong>13801 Triskett Rd</strong>? Call{' '}
+              <a
+                href={business.locations.autoBody.phoneHref}
+                class="font-semibold text-pcs-red underline hover:text-pcs-black"
+              >
+                {business.locations.autoBody.phoneDisplay}
+              </a>{' '}
+              and our team will confirm current options.
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- PAYMENT OPTIONS & KEY DETAILS -->
+      <section aria-labelledby="payment-options-heading" class="rounded-2xl border border-gray-200 bg-white p-6 shadow-md sm:p-8">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-pcs-red">
+          <CalendarClock class="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Snap Loan Key Details</span>
+        </span>
+        <h2
+          id="payment-options-heading"
+          class="mt-1 font-display text-3xl font-extrabold uppercase tracking-tight text-pcs-black sm:text-4xl"
+        >
+          Payment Options &amp; Fees
+        </h2>
+        <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div class="rounded-xl border border-gray-200 bg-pcs-light p-5">
+            <BadgeCheck class="h-6 w-6 text-pcs-red" aria-hidden="true" />
+            <h3 class="mt-3 font-display text-2xl font-bold uppercase text-pcs-black">
+              12&ndash;18 Month Installment Term
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-700">
+              Payments are scheduled weekly, biweekly, semimonthly, or monthly to match your paydays. Your exact term, APR, finance charge, and payment schedule are shown in your Truth In Lending Act (TILA) disclosures before you sign.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-pcs-red/25 bg-pcs-red/5 p-5">
+            <Sparkles class="h-6 w-6 text-pcs-red" aria-hidden="true" />
+            <h3 class="mt-3 font-display text-2xl font-bold uppercase text-pcs-black">
+              100-Day Option<sup>3</sup>
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-700">
+              Make all minimum payments on time and pay the full principal amount plus any processing fee within the 100-day payoff period to receive a rebate of all accrued interest (100-day interest rebate option).
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-gray-200 bg-pcs-light p-5">
+            <ShieldCheck class="h-6 w-6 text-pcs-red" aria-hidden="true" />
+            <h3 class="mt-3 font-display text-2xl font-bold uppercase text-pcs-black">
+              No Prepayment Penalty
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-700">
+              Pay off early anytime to reduce interest over the life of the loan. A processing fee of up to $15 may apply; there are no application fees, late fees, or insufficient funds fees. Minimum loan invoice is $300.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ SECTION -->
+      <section aria-labelledby="financing-faq-heading" class="rounded-2xl border border-gray-200 bg-white p-6 shadow-md sm:p-8">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-pcs-red">
+          <HelpCircle class="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Common Questions</span>
+        </span>
+        <h2
+          id="financing-faq-heading"
+          class="mt-1 font-display text-3xl font-extrabold uppercase tracking-tight text-pcs-black sm:text-4xl"
+        >
+          Financing FAQs
+        </h2>
+        <div class="mt-6 divide-y divide-gray-200">
+          {faqs.map((faq) => (
+            <details class="group py-4">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl font-bold uppercase text-pcs-black transition hover:text-pcs-red">
+                <span>{faq.question}</span>
+                <span class="text-2xl font-normal text-pcs-red transition group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p class="mt-3 pr-8 text-sm leading-relaxed text-gray-700 sm:text-base">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <!-- MANDATORY LEGAL DISCLOSURES -->
+      <section
+        id="disclosures"
+        aria-labelledby="disclosures-heading"
+        class="rounded-2xl border border-gray-300 bg-white p-6 text-xs leading-relaxed text-gray-600 shadow-sm sm:p-8"
+      >
+        <h2 id="disclosures-heading" class="font-display text-xl font-bold uppercase tracking-wide text-pcs-black">
+          Important Financing Disclosures
+        </h2>
+        <div class="mt-3 space-y-2.5">
+          <p>
+            *The advertised financing may be originated by one of several lenders. All loans or retail installment contracts originated by our lending partners will be serviced by Snap Finance LLC. For more detailed information, please visit{' '}
+            <a
+              href={SNAP_LEGAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-semibold text-pcs-red underline hover:text-pcs-black"
+            >
+              https://snapfinance.com/legal/products
+            </a>.
+          </p>
+          <p>
+            <sup>1</sup>While no credit history is required, Snap obtains information from consumer reporting agencies in connection with the loan application. Not all applicants are approved. Your score with those agencies may be affected.
+          </p>
+          <p>
+            <sup>2</sup>Not all applicants will be approved for $5,000. Approval amounts range from $300 to $5,000 and depend on underwriting qualification criteria.
+          </p>
+          <p>
+            <sup>3</sup>Cost and availability of the 100-Day Option may vary based on merchant location and product offering. To exercise the 100-Day Option or prepay, customers must make all regular payments on time and schedule additional payments in the Snap Customer Portal or by contacting Snap Customer Care at 877-557-3769.
+          </p>
+          <p class="border-t border-gray-200 pt-2.5">
+            <strong>Ohio Residents:</strong> The Ohio laws against discrimination require that all creditors make credit equally available to all creditworthy customers, and that credit reporting agencies maintain separate credit histories on each individual upon request. The Ohio Civil Rights Commission administers compliance with this law.
+          </p>
+          <p>
+            For PCS Automotive shop payment terms, warranty details, and privacy practices, see our{' '}
+            <a href="/policies/" class="font-semibold text-pcs-red underline hover:text-pcs-black">
+              Service Policies &amp; Privacy
+            </a>{' '}
+            page.
+          </p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- LOCATIONS & DIRECTIONS -->
+  <LocationsSection highlightShop="autoRepair" />
+</BaseLayout>

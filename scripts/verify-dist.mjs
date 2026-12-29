@@ -58,6 +58,7 @@ const htmlPages = [
   'index.html',
   'services/index.html',
   'auto-body/index.html',
+  'financing/index.html',
   'policies/index.html',
   '404.html',
 ];
@@ -66,6 +67,7 @@ const pageRouteMap = {
   'index.html': '/',
   'services/index.html': '/services/',
   'auto-body/index.html': '/auto-body/',
+  'financing/index.html': '/financing/',
   'policies/index.html': '/policies/',
   '404.html': '/404.html',
 };
@@ -96,8 +98,8 @@ assertFile('robots.txt', (c) => {
   }
 });
 assertFile('llms.txt', (c) => {
-  if (!c.includes('13920 Triskett Rd') || !c.includes('13801 Triskett Rd') || !c.includes('/auto-body/') || !c.includes('/policies/')) {
-    errors.push('dist/llms.txt missing Triskett Rd addresses, /auto-body/, or /policies/ link');
+  if (!c.includes('13920 Triskett Rd') || !c.includes('13801 Triskett Rd') || !c.includes('/auto-body/') || !c.includes('/financing/') || !c.includes('/policies/')) {
+    errors.push('dist/llms.txt missing Triskett Rd addresses, /auto-body/, /financing/, or /policies/ link');
   }
   if (!c.includes('https://www.facebook.com/PCSAutoCleveland')) {
     errors.push('dist/llms.txt missing canonical Facebook URL');
@@ -116,13 +118,14 @@ assertFile('sitemap-0.xml', (c) => {
   if (
     !c.includes('https://pcsautomotive.com/services/') ||
     !c.includes('https://pcsautomotive.com/auto-body/') ||
+    !c.includes('https://pcsautomotive.com/financing/') ||
     !c.includes('https://pcsautomotive.com/policies/')
   ) {
-    errors.push('dist/sitemap-0.xml missing /services/, /auto-body/, or /policies/ URLs');
+    errors.push('dist/sitemap-0.xml missing /services/, /auto-body/, /financing/, or /policies/ URLs');
   }
   const urlBlocks = [...c.matchAll(/<url>[\s\S]*?<\/url>/gi)];
-  if (urlBlocks.length < 4) {
-    errors.push(`dist/sitemap-0.xml expected at least 4 <url> entries, found ${urlBlocks.length}`);
+  if (urlBlocks.length < 5) {
+    errors.push(`dist/sitemap-0.xml expected at least 5 <url> entries, found ${urlBlocks.length}`);
   }
   for (const [block] of urlBlocks) {
     const lastmodMatch = block.match(/<lastmod>([^<]+)<\/lastmod>/i);
@@ -218,6 +221,7 @@ for (const [page, html] of Object.entries(pageContents)) {
   const route = pageRouteMap[page];
   const is404 = page === '404.html';
   const isAutoBody = page === 'auto-body/index.html';
+  const isFinancing = page === 'financing/index.html';
   const isPolicies = page === 'policies/index.html';
 
   // Tracking & secret hygiene
@@ -339,13 +343,14 @@ for (const [page, html] of Object.entries(pageContents)) {
   }
 
   // Dead #hash target checks (same-page and cross-page local links)
-  for (const m of html.matchAll(/<a\b[^>]*href="((?:\/(?:services\/|auto-body\/|policies\/)?)?#([^"]+))"/gi)) {
+  for (const m of html.matchAll(/<a\b[^>]*href="((?:\/(?:services\/|auto-body\/|financing\/|policies\/)?)?#([^"]+))"/gi)) {
     const fullHref = m[1];
     const hash = m[2];
     if (!hash) continue;
     let targetRoute = route;
     if (fullHref.startsWith('/services/#')) targetRoute = '/services/';
     else if (fullHref.startsWith('/auto-body/#')) targetRoute = '/auto-body/';
+    else if (fullHref.startsWith('/financing/#')) targetRoute = '/financing/';
     else if (fullHref.startsWith('/policies/#')) targetRoute = '/policies/';
     else if (fullHref.startsWith('/#')) targetRoute = '/';
     const targetIds = pageIds[targetRoute];
@@ -414,6 +419,33 @@ for (const [page, html] of Object.entries(pageContents)) {
     }
   }
 
+  if (isFinancing) {
+    const snapCopy = collectCopySurface(html);
+    for (const banned of [
+      { id: 'snap-48078', pattern: /\b48078\b/ },
+      { id: 'snap-text-to-apply', pattern: /\btext\s+to\s+apply\b/i },
+      { id: 'snap-no-credit-check', pattern: /\bno\s+credit\s+check\b/i },
+      { id: 'snap-all-approved', pattern: /\ball\s+customers\s+approved\b/i },
+      { id: 'snap-interest-free', pattern: /\b(?:interest\s+free|0%\s+interest|no\s+interest)\b/i },
+      { id: 'snap-down-payment', pattern: /\bdown\s+payment\b/i },
+      { id: 'snap-application-fee', pattern: /\bapplication\s+fee\b/i },
+    ]) {
+      const m = snapCopy.match(banned.pattern);
+      if (m) {
+        errors.push(`Snap compliance violation [${banned.id}] "${m[0]}" found in dist/${page}`);
+      }
+    }
+    for (const req of [
+      'snapfinance.com/legal/products',
+      'Not all applicants are approved',
+      'go.pcsautomotive.com/snap',
+      'merchant-banners-s3.snapfinance.com/Loans/EN/A1280x158.jpeg',
+    ]) {
+      if (!html.includes(req)) {
+        errors.push(`dist/${page} missing required Snap Loan element/disclosure: "${req}"`);
+      }
+    }
+  }
   if (isPolicies) {
     for (const req of ['3%', 'debit', '12,000', 'customer-supplied', 'https://policies.google.com/technologies/partner-sites', '$375', '$475', 'per axle', '$150', 'drop-off required']) {
       if (!html.toLowerCase().includes(req.toLowerCase())) {
