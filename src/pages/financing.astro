@@ -2,10 +2,10 @@
 import {
   BadgeCheck,
   CalendarClock,
-  CheckCircle2,
+  CircleCheck,
+  CircleQuestionMark,
   CreditCard,
   ExternalLink,
-  HelpCircle,
   Phone,
   ShieldCheck,
   Sparkles,
@@ -179,7 +179,7 @@ const eligibilityItems = [
             <ul class="space-y-2.5">
               {eligibilityItems.map((item) => (
                 <li class="flex items-start gap-2.5">
-                  <CheckCircle2 class="mt-0.5 h-5 w-5 shrink-0 text-pcs-red" aria-hidden="true" />
+                  <CircleCheck class="mt-0.5 h-5 w-5 shrink-0 text-pcs-red" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -318,7 +318,7 @@ const eligibilityItems = [
       <!-- FAQ SECTION -->
       <section aria-labelledby="financing-faq-heading" class="rounded-2xl border border-gray-200 bg-white p-6 shadow-md sm:p-8">
         <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-pcs-red">
-          <HelpCircle class="h-3.5 w-3.5" aria-hidden="true" />
+          <CircleQuestionMark class="h-3.5 w-3.5" aria-hidden="true" />
           <span>Common Questions</span>
         </span>
         <h2
