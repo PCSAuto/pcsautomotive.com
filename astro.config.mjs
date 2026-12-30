@@ -7,6 +7,7 @@ const ROUTE_SOURCES = {
   '/': ['src/pages/index.astro', 'src/data/business.json'],
   '/services/': ['src/pages/services.astro', 'src/data/services.ts'],
   '/auto-body/': ['src/pages/auto-body.astro', 'src/data/services.ts'],
+  '/financing/': ['src/pages/financing.astro', 'src/data/business.json'],
   '/policies/': ['src/pages/policies.astro', 'src/data/business.json'],
 };
 
