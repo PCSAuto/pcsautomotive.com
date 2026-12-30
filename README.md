@@ -32,7 +32,7 @@ Replace files in `src/assets/brand/` keeping the same filename:
 
 ## DNS & Deployment Docs
 
-See **[docs/DNS-SETUP.md](./docs/DNS-SETUP.md)** for exact Squarespace DNS (`A`, `AAAA`, `CNAME`), Google Workspace mail preservation, GitHub Pages activation, and Cloudflare redirect instructions.
+Both `pcsautomotive.com` and `pcsautobody.com` are managed on **Cloudflare authoritative DNS** (with unproxied Google Workspace mail records, edge `301` redirects, CSP header transform rules including Snap Finance `img-src`, and first-party Google Tag Gateway `/metrics/gtm.js`). See **[docs/DNS-SETUP.md](./docs/DNS-SETUP.md)** for the historical pre-Cloudflare GitHub Pages onboarding record (`A`, `AAAA`, `CNAME`, and mail preservation invariants).
 
 ---
 

@@ -1,6 +1,8 @@
 # DNS & GitHub Pages Setup Guide (`pcsautomotive.com`)
 
-This guide covers pointing **`pcsautomotive.com`** (currently managed in **Squarespace Domains** with active **Google Workspace** email) to **GitHub Pages** (`PCSAuto/pcsautomotive.com`), plus optional migration to **Cloudflare** and redirecting `pcsautobody.com`.
+> **Historical Pre-Migration Record (Dec 23, 2026):** Both `pcsautomotive.com` and `pcsautobody.com` now run on **Cloudflare authoritative DNS** (`chan.ns.cloudflare.com`, `sterling.ns.cloudflare.com`) with GitHub Pages apex `A`/`AAAA` + `www` `CNAME`, unproxied Google Workspace mail records, Cloudflare `301` edge redirect rules, edge CSP header rules (including Snap Finance `img-src`), and first-party Tag Gateway `/metrics/gtm.js`. Keep this guide solely for reference on the initial Squarespace → GitHub Pages DNS transition.
+
+This guide covers pointing **`pcsautomotive.com`** (previously managed in **Squarespace Domains** with active **Google Workspace** email) to **GitHub Pages** (`PCSAuto/pcsautomotive.com`), plus optional migration to **Cloudflare** and redirecting `pcsautobody.com`.
 
 ---
 
