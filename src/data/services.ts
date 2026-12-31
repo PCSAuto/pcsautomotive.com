@@ -190,8 +190,8 @@ export const serviceCategories: ServiceCategory[] = [
       {
         name: 'Undercoating (Ohio Road-Salt Protection)',
         description:
-          'Thorough undercarriage rust protection designed to shield frames, rockers, and brake lines from harsh Northeast Ohio road salt.',
-        highlight: 'Cleveland Essential',
+          'Thorough undercarriage rust protection designed to shield frames, rockers, and brake lines from harsh Northeast Ohio road salt. Cars starting at $800+; trucks & SUVs quoted on inspection.',
+        highlight: 'Cars $800+',
       },
       {
         name: 'Inside & Outside Detailing (Cars & Trucks)',
@@ -207,6 +207,39 @@ export interface FaqItem {
   question: string;
   answer: string;
 }
+
+export const servicesFaqs: FaqItem[] = [
+  {
+    question: 'How much are oil changes at PCS Automotive?',
+    answer:
+      'At our 13920 Triskett Rd Mechanic Shop, Standard Oil Changes are $50 and Full Synthetic Oil Changes are $75 (up to 5 quarts; +$10 per additional quart over 5 quarts). Specialty oil/filters, Ohio sales tax, and the 3% credit card surcharge (0% surcharge on debit cards, prepaid cards, cash, or Snap Loan invoices) are extra where applicable. Walk-ins are limited — drop-off is recommended.',
+  },
+  {
+    question: 'What is included in your $375 / $475 brake pads and rotors service?',
+    answer:
+      'Standard front or rear disc brake pads and rotors replacement is $375 per axle for most cars and $475 per axle for most SUVs and trucks, including PCS-supplied pads, two rotors, and standard installation labor. Rear drum brakes, 3/4-ton+/heavy-duty/commercial vehicles, European/luxury/performance brake systems, captive hub-style rotors, rear Electronic Parking Brake (EPB) service if applicable, and extra parts (calipers, brackets, lines, bearings, or brake fluid flush) are inspected and quoted separately before work begins.',
+  },
+  {
+    question: 'Do I need to drop off my vehicle for a $150 wheel alignment?',
+    answer:
+      'Yes. Wheel alignments are $150 for most passenger cars, SUVs, and light-duty trucks and require drop-off (walk-in waits are not available). Alignment requires sound steering and suspension components; worn or seized tie rods, ball joints, control arms, bearings, adjusters, heavy-duty or lifted suspensions, specialty shim kits, or ADAS steering-angle recalibration are inspected and quoted separately before work begins.',
+  },
+  {
+    question: 'Are check-engine diagnostics, flat tire repair, and standard bulb replacement really free?',
+    answer:
+      'Yes, at our 13920 Triskett Rd Mechanic Shop: check-engine code scanning and initial inspections are free (extended electrical or teardown diagnostics are quoted in advance); air checks and flat tire repair on repairable tread punctures are free (drop-off recommended); and Free Standard Bulb Replacement covers standard incandescent/halogen bulbs only (excludes specialty LED/HID assemblies and bumper/housing removal).',
+  },
+  {
+    question: 'What warranty covers repairs at PCS Automotive?',
+    answer:
+      'Qualifying repairs performed with PCS-supplied parts are covered by our 12-month / 12,000-mile parts and labor warranty (whichever comes first). Customer-supplied parts carry no parts or labor warranty. Normal wear items are excluded; see our Service Policies page for complete details.',
+  },
+  {
+    question: 'Are free loaner vehicles or financing available for mechanical repairs?',
+    answer:
+      'Yes. Free loaner vehicles are available on a first-come, first-served basis while your vehicle is in our shop (active full-coverage insurance covering loaner use required — PCS Automotive is not responsible for insurance; strictly no smoking or vaping; prompt return when your vehicle is ready). Flexible Snap Loan financing is also available for qualifying repairs at 13920 Triskett Rd, with 0% credit card surcharge on Snap Loan invoices.',
+  },
+];
 
 export const autoBodyFaqs: FaqItem[] = [
   {

@@ -20,7 +20,7 @@ const navLinks = [
   { label: 'Home', href: '/', active: isHome },
   { label: 'Services', href: '/services/', active: isServices },
   { label: 'Auto Body', href: '/auto-body/', active: isAutoBody },
-  { label: 'Financing', href: '/financing/', active: isFinancing },
+  ...(!isAutoBody ? [{ label: 'Financing', href: '/financing/', active: isFinancing }] : []),
   { label: 'Shop Photos', href: '/#gallery', active: false },
   { label: 'Locations', href: locationsHref, active: false },
 ];

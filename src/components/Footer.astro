@@ -5,6 +5,7 @@ import circleLogo from '@/assets/brand/pcsauto-logo.png';
 import business from '@/data/business.json';
 
 const year = new Date().getFullYear();
+const isAutoBody = Astro.url.pathname.startsWith('/auto-body');
 ---
 
 <footer id="contact" class="border-t border-pcs-red/40 bg-pcs-black text-gray-300">
@@ -50,7 +51,9 @@ const year = new Date().getFullYear();
           <li><a href="/services/#brakes-tires" class="transition hover:text-white">Brakes, Tires &amp; Alignments</a></li>
           <li><a href="/auto-body/" class="font-semibold text-white transition hover:text-pcs-red-light">PCS Auto Body &amp; Collision</a></li>
           <li><a href="/auto-body/#undercoating-detailing" class="transition hover:text-white">Undercoating &amp; Detailing</a></li>
-          <li><a href="/financing/" class="transition hover:text-white">Auto Repair Financing (Snap Loan)</a></li>
+          {!isAutoBody && (
+            <li><a href="/financing/" class="transition hover:text-white">Auto Repair Financing (Snap Loan &mdash; 13920)</a></li>
+          )}
           <li><a href="/policies/" class="transition hover:text-white">Service Policies &amp; Privacy</a></li>
         </ul>
       </div>

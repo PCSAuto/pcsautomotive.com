@@ -110,9 +110,10 @@ assertFile('llms.txt', (c) => {
   for (const req of [
     'Free Standard Bulb Replacement (standard incandescent/halogen bulbs only; excludes specialty LED/HID assemblies and bumper/housing removal)',
     'New Tire Sales & Installation — all major brands ordered via distributors',
+    'Snap Loan financing invoices',
   ]) {
     if (!c.includes(req)) {
-      errors.push(`dist/llms.txt missing required service copy: "${req}"`);
+      errors.push(`dist/llms.txt missing required service/policy copy: "${req}"`);
     }
   }
 });
@@ -389,8 +390,8 @@ for (const [page, html] of Object.entries(pageContents)) {
     }
   }
 
-  // HeroSlideshow LCP & deferred Leaflet CSS guards on index.html
-  if (page === 'index.html') {
+  // HeroSlideshow LCP & deferred Leaflet CSS guards on index.html and auto-body/index.html
+  if (page === 'index.html' || page === 'auto-body/index.html') {
     const headMatch = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i);
     if (headMatch) {
       const headHtml = headMatch[1];
@@ -398,36 +399,36 @@ for (const [page, html] of Object.entries(pageContents)) {
         /<link\b[^>]*rel="preload"[^>]*as="image"[^>]*>/i
       );
       if (!heroPreloadMatch || !heroPreloadMatch[0].includes('fetchpriority="high"')) {
-        errors.push('dist/index.html <head> must preload Hero Slide 0 WebP with fetchpriority="high"');
+        errors.push(`dist/${page} <head> must preload Hero Slide 0 WebP with fetchpriority="high"`);
       } else {
         const isrcset = heroPreloadMatch[0].match(/imagesrcset="([^"]+)"/i);
         if (!isrcset || !isrcset[1].includes('.webp')) {
-          errors.push('dist/index.html Hero Slide 0 preload missing WebP imagesrcset');
+          errors.push(`dist/${page} Hero Slide 0 preload missing WebP imagesrcset`);
         } else {
           for (const part of isrcset[1].split(',')) {
             const url = part.trim().split(/\s+/)[0];
             if (url && url.startsWith('/') && !fs.existsSync(path.join(distDir, url))) {
-              errors.push(`dist/index.html Hero Slide 0 preload imagesrcset target missing: ${url}`);
+              errors.push(`dist/${page} Hero Slide 0 preload imagesrcset target missing: ${url}`);
             }
           }
         }
       }
       if (/<link\b[^>]*rel="stylesheet"[^>]*leaflet[^>]*>/i.test(headHtml)) {
-        errors.push('dist/index.html <head> must not render-block on Leaflet CSS (keep dynamic import)');
+        errors.push(`dist/${page} <head> must not render-block on Leaflet CSS (keep dynamic import)`);
       }
     }
     const slide0Match = html.match(/<figure\b[^>]*data-slide="0"[^>]*>([\s\S]*?)<\/figure>/i);
     if (!slide0Match || !slide0Match[1].includes('fetchpriority="high"')) {
-      errors.push('dist/index.html HeroSlideshow Slide 1 must include fetchpriority="high"');
+      errors.push(`dist/${page} HeroSlideshow Slide 1 must include fetchpriority="high"`);
     }
     for (const sMatch of html.matchAll(/<figure\b[^>]*data-slide="([1-9]\d*)"[^>]*>([\s\S]*?)<\/figure>/gi)) {
       const idx = sMatch[1];
       const markup = sMatch[2];
       if (/\s(?:src|srcset)=/i.test(markup)) {
-        errors.push(`dist/index.html HeroSlideshow deferred slide ${idx} must not have eager src/srcset attributes`);
+        errors.push(`dist/${page} HeroSlideshow deferred slide ${idx} must not have eager src/srcset attributes`);
       }
       if (!markup.includes('data-src=') || !markup.includes('data-srcset=')) {
-        errors.push(`dist/index.html HeroSlideshow deferred slide ${idx} missing data-src/data-srcset`);
+        errors.push(`dist/${page} HeroSlideshow deferred slide ${idx} missing data-src/data-srcset`);
       }
     }
   }
@@ -441,15 +442,19 @@ for (const [page, html] of Object.entries(pageContents)) {
       { id: 'snap-all-approved', pattern: /\ball\s+customers\s+approved\b/i },
       { id: 'snap-interest-free', pattern: /\b(?:interest\s+free|0%\s+interest|no\s+interest)\b/i },
       { id: 'snap-down-payment', pattern: /\bdown\s+payment\b/i },
-      { id: 'snap-application-fee', pattern: /\bapplication\s+fee\b/i },
+      { id: 'snap-application-fee', pattern: /(?<!\bno\s)\bapplication\s+fees?\b/i },
     ]) {
       const m = snapCopy.match(banned.pattern);
       if (m) {
         errors.push(`Snap compliance violation [${banned.id}] "${m[0]}" found in dist/${page}`);
       }
     }
+    if (/>\s*https?:\/\/snapfinance\.com\/legal\/products\s*</i.test(html)) {
+      errors.push(`dist/${page} must use descriptive anchor text instead of bare URL for snapfinance.com/legal/products`);
+    }
     for (const req of [
       'snapfinance.com/legal/products',
+      'Snap Finance product and legal disclosures',
       'Not all applicants are approved',
       'go.pcsautomotive.com/snap',
       'merchant-banners-s3.snapfinance.com/Loans/EN/A1280x158.jpeg',
@@ -463,16 +468,23 @@ for (const [page, html] of Object.entries(pageContents)) {
     for (const mechanicOnly of [
       'free standard bulb replacement',
       'new tire sales',
+      'snap loan',
+      'snap finance',
     ]) {
       if (copyText.toLowerCase().includes(mechanicOnly)) {
         errors.push(`Two-shop isolation violation: "${mechanicOnly}" found on dist/${page}`);
       }
+    }
+    if (/href="\/financing\/?"/i.test(html)) {
+      errors.push(`Two-shop isolation violation: /financing/ link found on dist/${page} prior to #67 enrollment`);
     }
   }
   if (isPolicies) {
     for (const req of [
       '3%',
       'debit',
+      'snap loan',
+      '0% credit card surcharge',
       '12,000',
       'customer-supplied',
       'https://policies.google.com/technologies/partner-sites',
@@ -536,12 +548,31 @@ for (const [page, html] of Object.entries(pageContents)) {
 
         if (!org || org['@id'] !== 'https://pcsautomotive.com/#organization') {
           errors.push(`JSON-LD missing corporate Organization entity in dist/${page}`);
+        } else if (org.foundingDate !== '1990') {
+          errors.push(`JSON-LD Organization.foundingDate must be "1990" in dist/${page}`);
         }
         if (!webSite || webSite['@id'] !== 'https://pcsautomotive.com/#website') {
           errors.push(`JSON-LD missing WebSite entity in dist/${page}`);
         }
         if (!autoRepair || !autoBody) {
           errors.push(`JSON-LD must contain sibling top-level AutoRepair & AutoBodyShop entities in dist/${page}`);
+        }
+        const undercoatingOffer = autoBody?.hasOfferCatalog?.itemListElement?.find(
+          (o) => o?.itemOffered?.name === 'Undercoating (Ohio Road-Salt Protection)'
+        );
+        if (undercoatingOffer?.priceSpecification?.minPrice !== '800.00') {
+          errors.push(`JSON-LD AutoBodyShop Undercoating offer missing minPrice "800.00" in dist/${page}`);
+        }
+        const faqNodes = graph.filter((n) => n['@type'] === 'FAQPage');
+        const expectsFaq =
+          page === 'services/index.html' ||
+          page === 'auto-body/index.html' ||
+          page === 'financing/index.html';
+        if (expectsFaq && (faqNodes.length !== 1 || !Array.isArray(faqNodes[0].mainEntity) || faqNodes[0].mainEntity.length < 5)) {
+          errors.push(`JSON-LD expected exactly 1 FAQPage with >=5 questions in dist/${page}, found ${faqNodes.length}`);
+        }
+        if (!expectsFaq && faqNodes.length > 0) {
+          errors.push(`JSON-LD unexpected FAQPage in dist/${page}`);
         }
         if (!autoRepair?.hasMap || !String(autoRepair.hasMap).includes('query_place_id=ChIJm2iX2_ntMIgRIXcLTfwC0jI')) {
           errors.push(`JSON-LD AutoRepair.hasMap missing canonical query_place_id=ChIJm2iX2_ntMIgRIXcLTfwC0jI in dist/${page}`);

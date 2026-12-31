@@ -61,6 +61,7 @@ if (!noindex) {
       name: 'PCS Automotive Inc.',
       alternateName: business.name,
       slogan: business.tagline,
+      foundingDate: '1990',
       url: `${business.siteUrl}/`,
       logo: `${business.siteUrl}/icon-512.png`,
       email: business.email,
@@ -285,9 +286,16 @@ if (!noindex) {
           },
           {
             '@type': 'Offer',
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              minPrice: '800.00',
+              priceCurrency: 'USD',
+            },
             itemOffered: {
               '@type': 'Service',
               name: 'Undercoating (Ohio Road-Salt Protection)',
+              description:
+                'Undercarriage rust protection against Northeast Ohio winter road salt. Cars starting at $800+; trucks and SUVs quoted on inspection.',
             },
           },
           {

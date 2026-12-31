@@ -20,7 +20,7 @@ You can add or replace shop photos directly on **github.com** without installing
 
 ## How to Update Hours, Phones, Email, or Services
 
-Edit **`src/data/business.json`** directly on GitHub (click the pencil icon → edit → **Commit changes**). Changes automatically update the header, services, map cards, footer, and Google Schema.org structured data across the entire site. Customer terms (3% credit card surcharge / 0% debit & cash, 12-month / 12,000-mile warranty, oil, brake pads & rotors `$375`/`$475` per axle, wheel alignments `$150` drop-off required, & detailing pricing, Free Standard Bulb Replacement for incandescent/halogen bulbs, loaner rules, Ohio repair rights, and analytics privacy) live on **`src/pages/policies.astro`** (`/policies/`), and compliant Snap Loan (`SLN`) financing details for `13920 Triskett Rd` live on **`src/pages/financing.astro`** (`/financing/`). *(Note: Automated checks in `npm run verify` block insurance deductible waivers, unverified towing claims, single-brand tire exclusivity claims, and retired/unverified promo copy across all HTML pages and `public/llms.txt`.)*
+Edit **`src/data/business.json`** directly on GitHub (click the pencil icon → edit → **Commit changes**). Changes automatically update the header, services, map cards, footer, and Google Schema.org structured data across the entire site. Customer terms (3% credit card surcharge / 0% debit, prepaid, cash & Snap Loan invoices, 12-month / 12,000-mile warranty, oil, brake pads & rotors `$375`/`$475` per axle, wheel alignments `$150` drop-off required, undercoating from `$800+` for cars, & detailing pricing, Free Standard Bulb Replacement for incandescent/halogen bulbs, loaner rules, Ohio repair rights, and analytics privacy) live on **`src/pages/policies.astro`** (`/policies/`), and compliant Snap Loan (`SLN`) financing details for `13920 Triskett Rd` live on **`src/pages/financing.astro`** (`/financing/`). *(Note: Automated checks in `npm run verify` block insurance deductible waivers, unverified towing claims, single-brand tire exclusivity claims, two-shop isolation leaks, and retired/unverified promo copy across all HTML pages and `public/llms.txt`.)*
 
 ## How to Swap Logos
 
@@ -32,7 +32,7 @@ Replace files in `src/assets/brand/` keeping the same filename:
 
 ## DNS & Deployment Docs
 
-Both `pcsautomotive.com` and `pcsautobody.com` are managed on **Cloudflare authoritative DNS** (with unproxied Google Workspace mail records, edge `301` redirects, CSP header transform rules including Snap Finance `img-src`, and first-party Google Tag Gateway `/metrics/gtm.js`). See **[docs/DNS-SETUP.md](./docs/DNS-SETUP.md)** for the historical pre-Cloudflare GitHub Pages onboarding record (`A`, `AAAA`, `CNAME`, and mail preservation invariants).
+Both `pcsautomotive.com` and `pcsautobody.com` are managed on **Cloudflare authoritative DNS** (with unproxied Google Workspace mail records, edge `301` redirects, HSTS & CSP response header transform rules including Snap Finance `img-src`, Early Hints, immutable `/_astro/*` edge caching, and first-party Google Tag Gateway `/metrics/gtm.js`). See **[docs/DNS-SETUP.md](./docs/DNS-SETUP.md)** for the historical pre-Cloudflare GitHub Pages onboarding record (`A`, `AAAA`, `CNAME`, and mail preservation invariants).
 
 ---
 

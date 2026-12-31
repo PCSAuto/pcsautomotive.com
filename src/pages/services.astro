@@ -10,11 +10,12 @@ import {
   Lightbulb,
   ArrowRight,
   CircleCheck,
+  ChevronDown,
 } from '@lucide/astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import LocationsSection from '@/components/LocationsSection.astro';
 import business from '@/data/business.json';
-import { serviceCategories } from '@/data/services';
+import { serviceCategories, servicesFaqs } from '@/data/services';
 
 const breadcrumbs = [
   { name: 'Home', url: `${business.siteUrl}/` },
@@ -26,6 +27,7 @@ const breadcrumbs = [
   title="Auto Repair Services | PCS Automotive — Cleveland, OH 44111"
   description="Full mechanical & fleet service at 13920 Triskett Rd, Cleveland: $50/$75 oil, brakes, new tires, alignments, FREE diagnostics, air & flat tire repair."
   breadcrumbs={breadcrumbs}
+  faqs={servicesFaqs}
 >
   <!-- SERVICES HERO -->
   <section id="top" class="pcs-mesh-bg relative overflow-hidden text-white">
@@ -233,7 +235,7 @@ const breadcrumbs = [
               Warranty &amp; Service Policies
             </p>
             <p class="mt-1 text-sm text-gray-300">
-              12-mo / 12,000-mi parts &amp; labor warranty (no warranty on customer-supplied parts). 3% credit card fee; 0% debit &amp; cash.
+              12-mo / 12,000-mi parts &amp; labor warranty (no warranty on customer-supplied parts). 3% credit card fee; 0% debit, prepaid, cash &amp; Snap Loan.
             </p>
           </div>
         </div>
@@ -278,6 +280,40 @@ const breadcrumbs = [
           <ShieldCheck class="h-4 w-4" aria-hidden="true" />
           <span>Go to PCS Auto Body</span>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTO REPAIR FAQ ACCORDION -->
+  <section id="services-faq" class="bg-pcs-light py-16 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <div class="text-center">
+        <span class="text-xs font-bold uppercase tracking-widest text-pcs-red">
+          Frequently Asked Questions
+        </span>
+        <h2 class="mt-2 font-display text-4xl font-extrabold uppercase tracking-tight text-pcs-black sm:text-5xl">
+          Auto Repair Pricing, Warranty &amp; Shop FAQs
+        </h2>
+      </div>
+
+      <div class="mt-10 space-y-3">
+        {servicesFaqs.map((faq, idx) => (
+          <details
+            open={idx === 0}
+            class="group rounded-xl border border-gray-200 bg-white shadow-sm open:border-pcs-red/40"
+          >
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-display text-xl font-bold text-pcs-black">
+              <span>{faq.question}</span>
+              <ChevronDown
+                class="h-5 w-5 shrink-0 text-pcs-red transition-transform group-open:rotate-180"
+                aria-hidden="true"
+              />
+            </summary>
+            <div class="border-t border-gray-100 px-6 py-4 text-sm leading-relaxed text-gray-700">
+              {faq.answer}
+            </div>
+          </details>
+        ))}
       </div>
     </div>
   </section>
