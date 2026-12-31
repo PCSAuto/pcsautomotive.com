@@ -4,6 +4,14 @@ Official static website for **PCS Automotive Inc.** (`13920 Triskett Rd`) and **
 
 ---
 
+## Site Architecture (13 Canonical Pages — Strict Two-Shop Isolation)
+
+- **Dual-Shop & Policies:** `/` (Home), `/policies/` (Service Policies, Warranty & Privacy)
+- **`13920 Triskett Rd` Mechanic Shop `(216) 251-3130`:** `/services/`, `/services/oil-change/`, `/services/brake-repair/`, `/services/muffler-exhaust/`, `/services/wheel-alignment/`, `/services/tires/`, `/financing/` (Snap Loan `SLN` — `13920` only)
+- **`13801 Triskett Rd` Auto Body Shop `(216) 251-4242`:** `/auto-body/`, `/auto-body/collision-repair/`, `/auto-body/undercoating/`, `/auto-body/detailing/`
+
+---
+
 ## How to Update Photos (Zero Coding Required)
 
 You can add or replace shop photos directly on **github.com** without installing anything on your computer:
@@ -20,7 +28,7 @@ You can add or replace shop photos directly on **github.com** without installing
 
 ## How to Update Hours, Phones, Email, or Services
 
-Edit **`src/data/business.json`** directly on GitHub (click the pencil icon → edit → **Commit changes**). Changes automatically update the header, services, map cards, footer, and Google Schema.org structured data across the entire site. Customer terms (3% credit card surcharge / 0% debit, prepaid, cash & Snap Loan invoices, 12-month / 12,000-mile warranty, oil, brake pads & rotors `$375`/`$475` per axle, wheel alignments `$150` drop-off required, undercoating from `$800+` for cars, & detailing pricing, Free Standard Bulb Replacement for incandescent/halogen bulbs, loaner rules, Ohio repair rights, and analytics privacy) live on **`src/pages/policies.astro`** (`/policies/`), and compliant Snap Loan (`SLN`) financing details for `13920 Triskett Rd` live on **`src/pages/financing.astro`** (`/financing/`). *(Note: Automated checks in `npm run verify` block insurance deductible waivers, unverified towing claims, single-brand tire exclusivity claims, two-shop isolation leaks, and retired/unverified promo copy across all HTML pages and `public/llms.txt`.)*
+Edit **`src/data/business.json`**, **`src/data/services.ts`**, or **`src/data/service-pages.ts`** directly on GitHub (click the pencil icon → edit → **Commit changes**). Changes automatically update the header, service hubs, all 8 dedicated service landing pages, map cards, footer, and Google Schema.org structured data across the entire site. Customer terms (3% credit card surcharge / 0% debit, prepaid, cash & Snap Loan invoices, 12-month / 12,000-mile warranty, oil, brake pads & rotors `$375`/`$475` per axle, wheel alignments `$150` drop-off required, undercoating from `$800+` for cars, & detailing pricing, Free Standard Bulb Replacement for incandescent/halogen bulbs, loaner rules, Ohio repair rights, and analytics privacy) live on **`src/pages/policies.astro`** (`/policies/`), and compliant Snap Loan (`SLN`) financing details for `13920 Triskett Rd` live on **`src/pages/financing.astro`** (`/financing/`). *(Note: Automated checks in `npm run verify` validate all 13 canonical pages, the flat `/sitemap.xml`, dynamic IndexNow URL extraction, first-party `/metrics/gtm.js`, strict two-shop isolation on `/auto-body/*` and `/services/`, and block banned/unverified claims across all HTML pages and `public/llms.txt`.)*
 
 ## How to Swap Logos
 
@@ -32,7 +40,7 @@ Replace files in `src/assets/brand/` keeping the same filename:
 
 ## DNS & Deployment Docs
 
-Both `pcsautomotive.com` and `pcsautobody.com` are managed on **Cloudflare authoritative DNS** (with unproxied Google Workspace mail records, edge `301` redirects, HSTS & CSP response header transform rules including Snap Finance `img-src`, Early Hints, immutable `/_astro/*` edge caching, and first-party Google Tag Gateway `/metrics/gtm.js`). See **[docs/DNS-SETUP.md](./docs/DNS-SETUP.md)** for the historical pre-Cloudflare GitHub Pages onboarding record (`A`, `AAAA`, `CNAME`, and mail preservation invariants).
+Both `pcsautomotive.com` and `pcsautobody.com` are managed on **Cloudflare authoritative DNS** (with unproxied Google Workspace mail records, edge `301` redirects to canonical service pages, `410 Gone` for retired pre-2026 paths, HSTS & CSP response header transform rules including Snap Finance `img-src`, Early Hints, immutable `/_astro/*` edge caching, and first-party Google Tag Gateway `/metrics/gtm.js`). See **[docs/DNS-SETUP.md](./docs/DNS-SETUP.md)** for the historical pre-Cloudflare GitHub Pages onboarding record (`A`, `AAAA`, `CNAME`, and mail preservation invariants).
 
 ---
 
@@ -41,6 +49,6 @@ Both `pcsautomotive.com` and `pcsautobody.com` are managed on **Cloudflare autho
 ```bash
 npm install      # Install dependencies (requires Node 22+)
 npm run dev      # Start local dev server at http://localhost:4321
-npm run verify   # Type-check, production build, and verify links/SEO/assets/first-party /metrics/gtm.js
+npm run verify   # Type-check, production build, flat sitemap, and verify all 13 routes/SEO/isolation/GTM
 npm run preview  # Preview the built site from ./dist
 ```

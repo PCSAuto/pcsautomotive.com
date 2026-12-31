@@ -9,6 +9,7 @@ import '@/styles/global.css';
 
 import business from '@/data/business.json';
 import type { FaqItem } from '@/data/services';
+import type { ServiceSchemaSpec } from '@/data/service-pages';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import MobileActionBar from '@/components/MobileActionBar.astro';
@@ -21,6 +22,7 @@ interface Props {
   noindex?: boolean;
   breadcrumbs?: Array<{ name: string; url: string }>;
   faqs?: FaqItem[];
+  service?: ServiceSchemaSpec;
   preloadImage?: {
     href: string;
     imagesrcset: string;
@@ -35,6 +37,7 @@ const {
   noindex = false,
   breadcrumbs = [],
   faqs = [],
+  service,
   preloadImage,
 } = Astro.props;
 
@@ -94,7 +97,7 @@ const gtmId = (business as { tracking?: { gtmContainerId?: string } }).tracking?
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content="PCS Automotive Inc. &amp; PCS Auto Body on Triskett Rd in Cleveland, Ohio" />
 
-    <SeoSchema breadcrumbs={breadcrumbs} faqs={faqs} noindex={noindex} />
+    <SeoSchema breadcrumbs={breadcrumbs} faqs={faqs} service={service} noindex={noindex} />
   </head>
   <body class="bg-pcs-black text-gray-900 antialiased pb-16 md:pb-0">
     {gtmId && (

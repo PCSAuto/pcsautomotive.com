@@ -46,15 +46,28 @@ const isAutoBody = Astro.url.pathname.startsWith('/auto-body');
         </h2>
         <ul class="mt-4 space-y-2.5 text-sm">
           <li><a href="/" class="transition hover:text-white">Home</a></li>
-          <li><a href="/services/" class="transition hover:text-white">All Automotive Services</a></li>
-          <li><a href="/services/#oil-maintenance" class="transition hover:text-white">Oil Changes &amp; Maintenance</a></li>
-          <li><a href="/services/#brakes-tires" class="transition hover:text-white">Brakes, Tires &amp; Alignments</a></li>
-          <li><a href="/auto-body/" class="font-semibold text-white transition hover:text-pcs-red-light">PCS Auto Body &amp; Collision</a></li>
-          <li><a href="/auto-body/#undercoating-detailing" class="transition hover:text-white">Undercoating &amp; Detailing</a></li>
-          {!isAutoBody && (
-            <li><a href="/financing/" class="transition hover:text-white">Auto Repair Financing (Snap Loan &mdash; 13920)</a></li>
+          {isAutoBody ? (
+            <>
+              <li><a href="/auto-body/" class="font-semibold text-white transition hover:text-pcs-red-light">PCS Auto Body Shop (13801)</a></li>
+              <li><a href="/auto-body/collision-repair/" class="transition hover:text-white">Collision Repair &amp; Frame Shop</a></li>
+              <li><a href="/auto-body/undercoating/" class="transition hover:text-white">Ohio Road-Salt Undercoating</a></li>
+              <li><a href="/auto-body/detailing/" class="transition hover:text-white">Inside &amp; Outside Detailing</a></li>
+              <li><a href="/services/" class="transition hover:text-white">Mechanic Shop Services (13920)</a></li>
+              <li><a href="/policies/" class="transition hover:text-white">Service Policies &amp; Privacy</a></li>
+            </>
+          ) : (
+            <>
+              <li><a href="/services/" class="font-semibold text-white transition hover:text-pcs-red-light">All Mechanic Services (13920)</a></li>
+              <li><a href="/services/oil-change/" class="transition hover:text-white">Oil Changes ($50 / $75)</a></li>
+              <li><a href="/services/brake-repair/" class="transition hover:text-white">Brake Repair ($375 / $475)</a></li>
+              <li><a href="/services/muffler-exhaust/" class="transition hover:text-white">Muffler &amp; Exhaust Repair</a></li>
+              <li><a href="/services/wheel-alignment/" class="transition hover:text-white">Wheel Alignments ($150)</a></li>
+              <li><a href="/services/tires/" class="transition hover:text-white">Tires &amp; Free Flat Repair</a></li>
+              <li><a href="/auto-body/" class="font-semibold text-white transition hover:text-pcs-red-light">PCS Auto Body &amp; Collision (13801)</a></li>
+              <li><a href="/financing/" class="transition hover:text-white">Auto Repair Financing (Snap Loan &mdash; 13920)</a></li>
+              <li><a href="/policies/" class="transition hover:text-white">Service Policies &amp; Privacy</a></li>
+            </>
           )}
-          <li><a href="/policies/" class="transition hover:text-white">Service Policies &amp; Privacy</a></li>
         </ul>
       </div>
 

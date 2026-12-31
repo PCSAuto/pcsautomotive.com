@@ -6,7 +6,7 @@
   "description": "PCS Automotive Inc & Auto Body official website (pcsautomotive.com)",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && cp dist/sitemap-index.xml dist/sitemap.xml",
+    "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
     "verify": "astro check && npm run build && node scripts/verify-dist.mjs"

@@ -4,43 +4,100 @@ import business from '@/data/business.json';
 
 const pathname = Astro.url.pathname;
 const isAutoBody = pathname.startsWith('/auto-body');
-const isServices = pathname.startsWith('/services');
-const isFinancing = pathname.startsWith('/financing');
+const isMechanicPage = pathname.startsWith('/services') || pathname.startsWith('/financing');
 const isHome = pathname === '/' || pathname === '/index.html';
-const locationsHref = isHome || isServices || isAutoBody || isFinancing ? '#locations' : '/#locations';
+const locationsHref = isHome ? '#locations' : '/#locations';
+
+const singleShop = isAutoBody
+  ? {
+      shopKey: 'auto_body' as const,
+      callLabel: 'Call Body Shop',
+      phoneDisplay: business.locations.autoBody.phoneDisplay,
+      phoneHref: business.locations.autoBody.phoneHref,
+      directionsUrl: business.locations.autoBody.directionsUrl,
+      streetShort: '13801 Triskett',
+    }
+  : isMechanicPage
+    ? {
+        shopKey: 'auto_repair' as const,
+        callLabel: 'Call Mechanic',
+        phoneDisplay: business.locations.autoRepair.phoneDisplay,
+        phoneHref: business.locations.autoRepair.phoneHref,
+        directionsUrl: business.locations.autoRepair.directionsUrl,
+        streetShort: '13920 Triskett',
+      }
+    : null;
 ---
 
-<div
-  data-track-placement="mobile_sticky_bar"
-  class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-white/15 bg-pcs-black/95 text-xs font-bold text-white shadow-2xl backdrop-blur-md md:hidden"
-  role="region"
-  aria-label="Quick actions"
->
-  <a
-    href={business.locations.autoRepair.phoneHref}
-    class:list={[
-      'flex flex-col items-center justify-center gap-1 py-2.5 text-white',
-      isAutoBody ? 'bg-pcs-charcoal active:bg-pcs-gunmetal' : 'bg-pcs-red active:bg-pcs-red-dark',
-    ]}
+{singleShop ? (
+  <div
+    data-track-placement="mobile_sticky_bar"
+    class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-12 border-t border-white/15 bg-pcs-black/95 text-xs font-bold text-white shadow-2xl backdrop-blur-md md:hidden"
+    role="region"
+    aria-label="Quick shop actions"
   >
-    <Phone class:list={['h-4 w-4', isAutoBody && 'text-pcs-red-light']} aria-hidden="true" />
-    <span>Auto Shop</span>
-  </a>
-  <a
-    href={business.locations.autoBody.phoneHref}
-    class:list={[
-      'flex flex-col items-center justify-center gap-1 border-l border-white/10 py-2.5 text-white',
-      isAutoBody ? 'bg-pcs-red active:bg-pcs-red-dark' : 'bg-pcs-charcoal active:bg-pcs-gunmetal',
-    ]}
+    <a
+      href={singleShop.phoneHref}
+      data-track-shop={singleShop.shopKey}
+      class="col-span-7 flex items-center justify-center gap-2 bg-pcs-red px-3 py-2.5 text-white active:bg-pcs-red-dark"
+    >
+      <Phone class="h-4 w-4 shrink-0" aria-hidden="true" />
+      <span class="flex flex-col leading-tight">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-white/95">
+          {singleShop.callLabel}
+        </span>
+        <span class="font-display text-base font-extrabold tracking-wide text-white">
+          {singleShop.phoneDisplay}
+        </span>
+      </span>
+    </a>
+    <a
+      href={singleShop.directionsUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-track-shop={singleShop.shopKey}
+      class="col-span-5 flex items-center justify-center gap-1.5 border-l border-white/15 bg-pcs-charcoal px-2.5 py-2.5 text-white active:bg-pcs-gunmetal"
+    >
+      <Navigation class="h-4 w-4 shrink-0 text-pcs-red-light" aria-hidden="true" />
+      <span class="flex flex-col leading-tight">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-white">
+          Directions
+        </span>
+        <span class="text-[11px] font-medium text-gray-300">
+          {singleShop.streetShort}
+        </span>
+      </span>
+    </a>
+  </div>
+) : (
+  <div
+    data-track-placement="mobile_sticky_bar"
+    class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-white/15 bg-pcs-black/95 text-xs font-bold text-white shadow-2xl backdrop-blur-md md:hidden"
+    role="region"
+    aria-label="Quick actions"
   >
-    <Phone class:list={['h-4 w-4', !isAutoBody && 'text-pcs-red-light']} aria-hidden="true" />
-    <span>Body Shop</span>
-  </a>
-  <a
-    href={locationsHref}
-    class="flex flex-col items-center justify-center gap-1 border-l border-white/10 bg-pcs-charcoal py-2.5 text-gray-200 active:bg-pcs-gunmetal"
-  >
-    <Navigation class="h-4 w-4 text-pcs-chrome" aria-hidden="true" />
-    <span>Directions</span>
-  </a>
-</div>
+    <a
+      href={business.locations.autoRepair.phoneHref}
+      data-track-shop="auto_repair"
+      class="flex flex-col items-center justify-center gap-1 bg-pcs-red py-2.5 text-white active:bg-pcs-red-dark"
+    >
+      <Phone class="h-4 w-4" aria-hidden="true" />
+      <span>Auto Shop</span>
+    </a>
+    <a
+      href={business.locations.autoBody.phoneHref}
+      data-track-shop="auto_body"
+      class="flex flex-col items-center justify-center gap-1 border-l border-white/10 bg-pcs-charcoal py-2.5 text-white active:bg-pcs-gunmetal"
+    >
+      <Phone class="h-4 w-4 text-pcs-red-light" aria-hidden="true" />
+      <span>Body Shop</span>
+    </a>
+    <a
+      href={locationsHref}
+      class="flex flex-col items-center justify-center gap-1 border-l border-white/10 bg-pcs-charcoal py-2.5 text-gray-200 active:bg-pcs-gunmetal"
+    >
+      <Navigation class="h-4 w-4 text-pcs-chrome" aria-hidden="true" />
+      <span>Directions</span>
+    </a>
+  </div>
+)}

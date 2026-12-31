@@ -2,7 +2,6 @@
 import { getImage, Picture } from 'astro:assets';
 import {
   Phone,
-  Clock,
   ShieldCheck,
   Sparkles,
   Wrench,
@@ -15,6 +14,7 @@ import {
 } from '@lucide/astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HeroSlideshow from '@/components/HeroSlideshow.astro';
+import OpenStatusBadge from '@/components/OpenStatusBadge.astro';
 import LocationsSection from '@/components/LocationsSection.astro';
 import business from '@/data/business.json';
 import { autoBodyFaqs } from '@/data/services';
@@ -137,7 +137,9 @@ const breadcrumbs = [
             </span>
           </div>
 
-          <h1 class="mt-5 font-display text-5xl font-extrabold uppercase leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-7xl">
+          <OpenStatusBadge variant="hero" />
+
+          <h1 class="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-7xl">
             Collision Repair, <span class="text-pcs-red-light">Frame Shop</span> &amp; Detailing
           </h1>
 
@@ -173,16 +175,26 @@ const breadcrumbs = [
             </a>
           </div>
 
-          <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-gray-300">
-            <span class="inline-flex items-center gap-2">
-              <Clock class="h-4 w-4 text-pcs-red-light" aria-hidden="true" />
-              <span>{business.hours.summary}</span>
-            </span>
+          <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-gray-300">
             <a
-              href="#undercoating-detailing"
+              href="/auto-body/collision-repair/"
               class="inline-flex items-center gap-1.5 font-semibold text-white underline decoration-pcs-red decoration-2 underline-offset-4 transition hover:text-pcs-red-light"
             >
-              <span>Undercoating &amp; Detailing</span>
+              <span>Collision &amp; Frame Guide</span>
+              <ArrowRight class="h-4 w-4 text-pcs-red-light" aria-hidden="true" />
+            </a>
+            <a
+              href="/auto-body/undercoating/"
+              class="inline-flex items-center gap-1.5 font-semibold text-white underline decoration-pcs-chrome/60 decoration-2 underline-offset-4 transition hover:text-pcs-red-light"
+            >
+              <span>Undercoating ($800+)</span>
+              <ArrowRight class="h-4 w-4 text-pcs-red-light" aria-hidden="true" />
+            </a>
+            <a
+              href="/auto-body/detailing/"
+              class="inline-flex items-center gap-1.5 font-semibold text-white underline decoration-pcs-chrome/60 decoration-2 underline-offset-4 transition hover:text-pcs-red-light"
+            >
+              <span>Detailing (From $250)</span>
               <ArrowRight class="h-4 w-4 text-pcs-red-light" aria-hidden="true" />
             </a>
           </div>
@@ -229,6 +241,16 @@ const breadcrumbs = [
             </article>
           );
         })}
+      </div>
+
+      <div class="mt-10 text-center">
+        <a
+          href="/auto-body/collision-repair/"
+          class="inline-flex items-center gap-2 rounded-lg bg-pcs-red px-6 py-3.5 text-sm font-bold uppercase tracking-wider text-white shadow transition hover:bg-pcs-red-dark"
+        >
+          <span>Explore Dedicated Collision &amp; Frame Repair Guide</span>
+          <ArrowRight class="h-4 w-4" aria-hidden="true" />
+        </a>
       </div>
     </div>
   </section>
@@ -288,13 +310,20 @@ const breadcrumbs = [
             </li>
           </ul>
           <div class="mt-auto pt-8">
-            <div class="border-t border-white/10 pt-6">
+            <div class="space-y-3 border-t border-white/10 pt-6">
               <a
                 href={business.locations.autoBody.phoneHref}
                 class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-pcs-red px-5 py-3.5 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-pcs-red-dark"
               >
                 <Phone class="h-4 w-4" aria-hidden="true" />
                 <span>Call for Undercoating Quote: {business.locations.autoBody.phoneDisplay}</span>
+              </a>
+              <a
+                href="/auto-body/undercoating/"
+                class="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-pcs-charcoal px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-gray-200 transition hover:border-pcs-red hover:text-white"
+              >
+                <span>Undercoating Details &amp; FAQs</span>
+                <ArrowRight class="h-3.5 w-3.5 text-pcs-red-light" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -344,13 +373,20 @@ const breadcrumbs = [
             </a>.
           </p>
           <div class="mt-auto pt-8">
-            <div class="border-t border-white/10 pt-6">
+            <div class="space-y-3 border-t border-white/10 pt-6">
               <a
                 href={business.locations.autoBody.phoneHref}
                 class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-pcs-chrome/30 bg-pcs-gunmetal px-5 py-3.5 text-sm font-bold uppercase tracking-wider text-white transition hover:border-pcs-red hover:bg-pcs-red"
               >
                 <Phone class="h-4 w-4" aria-hidden="true" />
                 <span>Schedule Detailing: {business.locations.autoBody.phoneDisplay}</span>
+              </a>
+              <a
+                href="/auto-body/detailing/"
+                class="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-pcs-charcoal px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-gray-200 transition hover:border-pcs-red hover:text-white"
+              >
+                <span>Detailing Pricing &amp; FAQs</span>
+                <ArrowRight class="h-3.5 w-3.5 text-pcs-red-light" aria-hidden="true" />
               </a>
             </div>
           </div>

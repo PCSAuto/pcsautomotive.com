@@ -1,7 +1,8 @@
 ---
 import { Picture } from 'astro:assets';
-import { Phone, MapPin, Clock, Menu, X } from '@lucide/astro';
+import { Phone, MapPin, Menu, X } from '@lucide/astro';
 import bannerLogo from '@/assets/brand/pcsauto-banner.png';
+import OpenStatusBadge from '@/components/OpenStatusBadge.astro';
 import business from '@/data/business.json';
 
 const pathname = Astro.url.pathname;
@@ -35,10 +36,7 @@ const navLinks = [
           <MapPin class="h-3.5 w-3.5 text-pcs-red-light" aria-hidden="true" />
           <span>13801 &amp; 13920 Triskett Rd, Cleveland, OH 44111</span>
         </span>
-        <span class="inline-flex items-center gap-1.5">
-          <Clock class="h-3.5 w-3.5 text-pcs-red-light" aria-hidden="true" />
-          <span>{business.hours.summary}</span>
-        </span>
+        <OpenStatusBadge variant="utility" />
       </div>
       <div class="flex items-center gap-5 font-semibold text-white">
         <a

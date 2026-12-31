@@ -14,6 +14,7 @@ import {
 } from '@lucide/astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HeroSlideshow from '@/components/HeroSlideshow.astro';
+import OpenStatusBadge from '@/components/OpenStatusBadge.astro';
 import GalleryGrid from '@/components/GalleryGrid.astro';
 import LocationsSection from '@/components/LocationsSection.astro';
 import business from '@/data/business.json';
@@ -59,7 +60,9 @@ const heroPreloadImage = heroSlide0Webp
             </span>
           </div>
 
-          <h1 class="mt-5 font-display text-5xl font-extrabold uppercase leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-7xl">
+          <OpenStatusBadge variant="hero" />
+
+          <h1 class="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-7xl">
             Complete Auto Repair <span class="text-pcs-red-light">&amp;</span> Auto Body
           </h1>
 

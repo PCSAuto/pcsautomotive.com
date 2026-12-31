@@ -1,6 +1,7 @@
 ---
 import business from '@/data/business.json';
 import type { FaqItem } from '@/data/services';
+import type { ServiceSchemaSpec } from '@/data/service-pages';
 
 interface BreadcrumbItem {
   name: string;
@@ -10,10 +11,11 @@ interface BreadcrumbItem {
 interface Props {
   breadcrumbs?: BreadcrumbItem[];
   faqs?: FaqItem[];
+  service?: ServiceSchemaSpec;
   noindex?: boolean;
 }
 
-const { breadcrumbs = [], faqs = [], noindex = false } = Astro.props;
+const { breadcrumbs = [], faqs = [], service, noindex = false } = Astro.props;
 
 const pathname = Astro.url.pathname;
 const isAutoBody = pathname.startsWith('/auto-body');
@@ -24,21 +26,46 @@ const orgId = `${business.siteUrl}/#organization`;
 const websiteId = `${business.siteUrl}/#website`;
 const autoRepairId = `${business.siteUrl}/#auto-repair`;
 const autoBodyId = `${business.siteUrl}/auto-body/#auto-body`;
+const serviceId = `${pageUrl}#service`;
 const sameAs = [business.facebookUrl, business.instagramUrl];
+
+const westSideZipAreas = [
+  { name: 'West Park / Kamm\'s Corners, Cleveland, OH 44111', locality: 'Cleveland', postalCode: '44111' },
+  { name: 'Lakewood, OH 44107', locality: 'Lakewood', postalCode: '44107' },
+  { name: 'Rocky River, OH 44116', locality: 'Rocky River', postalCode: '44116' },
+  { name: 'Fairview Park, OH 44126', locality: 'Fairview Park', postalCode: '44126' },
+  { name: 'Puritas / Bellaire, Cleveland, OH 44135', locality: 'Cleveland', postalCode: '44135' },
+  { name: 'Brooklyn, OH 44144', locality: 'Brooklyn', postalCode: '44144' },
+  { name: 'Cudell, Cleveland, OH 44102', locality: 'Cleveland', postalCode: '44102' },
+  { name: 'Old Brooklyn, Cleveland, OH 44109', locality: 'Cleveland', postalCode: '44109' },
+  { name: 'Parma, OH 44129', locality: 'Parma', postalCode: '44129' },
+  { name: 'Parma Heights / Parma, OH 44130', locality: 'Parma', postalCode: '44130' },
+  { name: 'Brook Park, OH 44142', locality: 'Brook Park', postalCode: '44142' },
+  { name: 'Westlake, OH 44145', locality: 'Westlake', postalCode: '44145' },
+];
+
 const areaServed = [
   { '@type': 'City', name: 'Cleveland, OH' },
-  { '@type': 'Place', name: "Kamm's Corners, Cleveland, OH" },
-  { '@type': 'Place', name: 'West Park, Cleveland, OH' },
-  { '@type': 'Place', name: 'Cudell, Cleveland, OH' },
-  { '@type': 'Place', name: 'Old Brooklyn, Cleveland, OH' },
-  { '@type': 'City', name: 'Brooklyn, OH' },
   { '@type': 'City', name: 'Lakewood, OH' },
   { '@type': 'City', name: 'Rocky River, OH' },
   { '@type': 'City', name: 'Fairview Park, OH' },
-  { '@type': 'City', name: 'Westlake, OH' },
-  { '@type': 'City', name: 'Brook Park, OH' },
+  { '@type': 'City', name: 'Brooklyn, OH' },
   { '@type': 'City', name: 'Parma, OH' },
+  { '@type': 'City', name: 'Brook Park, OH' },
+  { '@type': 'City', name: 'Westlake, OH' },
+  ...westSideZipAreas.map((z) => ({
+    '@type': 'Place',
+    name: z.name,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: z.locality,
+      addressRegion: 'OH',
+      postalCode: z.postalCode,
+      addressCountry: 'US',
+    },
+  })),
 ];
+
 const autoRepairMapUrl = `https://www.google.com/maps/search/?api=1&query=${business.locations.autoRepair.lat},${business.locations.autoRepair.lng}&query_place_id=${business.locations.autoRepair.placeId}`;
 const autoBodyMapUrl = `https://www.google.com/maps/search/?api=1&query=${business.locations.autoBody.lat},${business.locations.autoBody.lng}&query_place_id=${business.locations.autoBody.placeId}`;
 
@@ -54,6 +81,16 @@ const openingHoursSpecification = [
 const graph: Record<string, unknown>[] = [];
 
 if (!noindex) {
+  const providerId = service
+    ? service.shop === 'autoBody'
+      ? autoBodyId
+      : autoRepairId
+    : isAutoBody
+      ? autoBodyId
+      : isPolicies
+        ? orgId
+        : autoRepairId;
+
   graph.push(
     {
       '@type': 'Organization',
@@ -66,6 +103,20 @@ if (!noindex) {
       logo: `${business.siteUrl}/icon-512.png`,
       email: business.email,
       sameAs,
+      knowsAbout: [
+        'Automotive Repair',
+        'Oil Change',
+        'Brake Repair',
+        'Wheel Alignment',
+        'Muffler and Exhaust Repair',
+        'New Tire Sales and Installation',
+        'Collision Repair',
+        'Structural Frame Repair',
+        'Vehicle Undercoating',
+        'Auto Detailing',
+        'Commercial Fleet Maintenance',
+        'Wheelchair-Lift Vehicle Repair',
+      ],
       subOrganization: [
         { '@id': autoRepairId },
         { '@id': autoBodyId },
@@ -92,6 +143,9 @@ if (!noindex) {
       email: business.email,
       priceRange: '$$',
       currenciesAccepted: 'USD',
+      paymentAccepted: isAutoBody
+        ? 'Cash, Debit Card, Credit Card'
+        : 'Cash, Debit Card, Credit Card, Snap Loan',
       hasMap: autoRepairMapUrl,
       parentOrganization: { '@id': orgId },
       address: {
@@ -194,6 +248,14 @@ if (!noindex) {
             '@type': 'Offer',
             itemOffered: {
               '@type': 'Service',
+              name: 'Muffler & Exhaust Repair',
+              description: 'Exhaust leak repair, mufflers, pipes, flex pipes, welded exhaust repair, and catalytic converter diagnostics at 13920 Triskett Rd.',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
               name: 'Shocks, Struts, CV Axles, Hub Bearings & Suspension',
             },
           },
@@ -239,6 +301,7 @@ if (!noindex) {
       email: business.email,
       priceRange: '$$',
       currenciesAccepted: 'USD',
+      paymentAccepted: 'Cash, Debit Card, Credit Card, Insurance',
       hasMap: autoBodyMapUrl,
       parentOrganization: { '@id': orgId },
       address: {
@@ -327,15 +390,38 @@ if (!noindex) {
           },
         ],
       },
-    },
-    {
-      '@type': 'WebPage',
-      '@id': `${pageUrl}#webpage`,
-      url: pageUrl,
-      isPartOf: { '@id': websiteId },
-      mainEntity: { '@id': isAutoBody ? autoBodyId : isPolicies ? orgId : autoRepairId },
     }
   );
+
+  if (service) {
+    const serviceNode: Record<string, unknown> = {
+      '@type': 'Service',
+      '@id': serviceId,
+      name: service.name,
+      serviceType: service.serviceType,
+      description: service.description,
+      url: pageUrl,
+      provider: { '@id': providerId },
+      areaServed,
+      termsOfService:
+        service.shop === 'autoBody'
+          ? `${business.siteUrl}/policies/#collision-insurance`
+          : `${business.siteUrl}/policies/#warranty`,
+    };
+    if (service.offers && service.offers.length > 0) {
+      serviceNode.offers = service.offers;
+    }
+    graph.push(serviceNode);
+  }
+
+  graph.push({
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    isPartOf: { '@id': websiteId },
+    mainEntity: { '@id': service ? serviceId : providerId },
+    ...(service ? { about: { '@id': providerId } } : {}),
+  });
 }
 
 if (breadcrumbs.length > 0) {

@@ -53,11 +53,32 @@ function collectCopySurface(html) {
   return `${visible}\n${attrs.join('\n')}`;
 }
 
-// 1. Required routes & static files
+// 1. Required routes & static files (13 canonical routes + 404.html)
+const mechanicServicePages = [
+  'services/oil-change/index.html',
+  'services/brake-repair/index.html',
+  'services/muffler-exhaust/index.html',
+  'services/wheel-alignment/index.html',
+  'services/tires/index.html',
+];
+
+const autoBodyServicePages = [
+  'auto-body/collision-repair/index.html',
+  'auto-body/undercoating/index.html',
+  'auto-body/detailing/index.html',
+];
+
+const dedicatedServicePages = new Set([
+  ...mechanicServicePages,
+  ...autoBodyServicePages,
+]);
+
 const htmlPages = [
   'index.html',
   'services/index.html',
+  ...mechanicServicePages,
   'auto-body/index.html',
+  ...autoBodyServicePages,
   'financing/index.html',
   'policies/index.html',
   '404.html',
@@ -66,11 +87,22 @@ const htmlPages = [
 const pageRouteMap = {
   'index.html': '/',
   'services/index.html': '/services/',
+  'services/oil-change/index.html': '/services/oil-change/',
+  'services/brake-repair/index.html': '/services/brake-repair/',
+  'services/muffler-exhaust/index.html': '/services/muffler-exhaust/',
+  'services/wheel-alignment/index.html': '/services/wheel-alignment/',
+  'services/tires/index.html': '/services/tires/',
   'auto-body/index.html': '/auto-body/',
+  'auto-body/collision-repair/index.html': '/auto-body/collision-repair/',
+  'auto-body/undercoating/index.html': '/auto-body/undercoating/',
+  'auto-body/detailing/index.html': '/auto-body/detailing/',
   'financing/index.html': '/financing/',
   'policies/index.html': '/policies/',
   '404.html': '/404.html',
 };
+
+const canonicalRoutes = Object.values(pageRouteMap).filter((r) => r !== '/404.html');
+const canonicalUrls = canonicalRoutes.map((r) => `https://pcsautomotive.com${r}`);
 
 const pageContents = {};
 const pageIds = {};
@@ -93,13 +125,24 @@ assertFile('CNAME', (c) => {
 });
 assertFile('.nojekyll');
 assertFile('robots.txt', (c) => {
-  if (!c.includes('https://pcsautomotive.com/sitemap-index.xml')) {
-    errors.push('dist/robots.txt missing sitemap URL');
+  if (!c.includes('https://pcsautomotive.com/sitemap.xml')) {
+    errors.push('dist/robots.txt missing flat sitemap URL (https://pcsautomotive.com/sitemap.xml)');
   }
 });
 assertFile('llms.txt', (c) => {
-  if (!c.includes('13920 Triskett Rd') || !c.includes('13801 Triskett Rd') || !c.includes('/auto-body/') || !c.includes('/financing/') || !c.includes('/policies/')) {
+  if (
+    !c.includes('13920 Triskett Rd') ||
+    !c.includes('13801 Triskett Rd') ||
+    !c.includes('/auto-body/') ||
+    !c.includes('/financing/') ||
+    !c.includes('/policies/')
+  ) {
     errors.push('dist/llms.txt missing Triskett Rd addresses, /auto-body/, /financing/, or /policies/ link');
+  }
+  for (const url of canonicalUrls) {
+    if (!c.includes(url)) {
+      errors.push(`dist/llms.txt missing canonical route link: ${url}`);
+    }
   }
   if (!c.includes('https://www.facebook.com/PCSAutoCleveland')) {
     errors.push('dist/llms.txt missing canonical Facebook URL');
@@ -117,29 +160,36 @@ assertFile('llms.txt', (c) => {
     }
   }
 });
-assertFile('sitemap-index.xml');
+
+// Flat single-file dist/sitemap.xml (<urlset> with all 13 canonical URLs)
 assertFile('sitemap.xml', (c) => {
-  if (!c.includes('https://pcsautomotive.com/sitemap-0.xml')) {
-    errors.push('dist/sitemap.xml missing sitemap-0.xml reference');
+  if (/<sitemapindex\b/i.test(c)) {
+    errors.push('dist/sitemap.xml must be a flat <urlset>, NOT a <sitemapindex>');
   }
-});
-assertFile('sitemap-0.xml', (c) => {
-  if (
-    !c.includes('https://pcsautomotive.com/services/') ||
-    !c.includes('https://pcsautomotive.com/auto-body/') ||
-    !c.includes('https://pcsautomotive.com/financing/') ||
-    !c.includes('https://pcsautomotive.com/policies/')
-  ) {
-    errors.push('dist/sitemap-0.xml missing /services/, /auto-body/, /financing/, or /policies/ URLs');
+  if (!/<urlset\b[^>]*xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9"/i.test(c)) {
+    errors.push('dist/sitemap.xml missing standard <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"> root');
   }
   const urlBlocks = [...c.matchAll(/<url>[\s\S]*?<\/url>/gi)];
-  if (urlBlocks.length < 5) {
-    errors.push(`dist/sitemap-0.xml expected at least 5 <url> entries, found ${urlBlocks.length}`);
+  if (urlBlocks.length !== canonicalUrls.length) {
+    errors.push(`dist/sitemap.xml expected exactly ${canonicalUrls.length} <url> entries, found ${urlBlocks.length}`);
+  }
+  for (const expectedUrl of canonicalUrls) {
+    if (!c.includes(`<loc>${expectedUrl}</loc>`)) {
+      errors.push(`dist/sitemap.xml missing canonical URL: ${expectedUrl}`);
+    }
   }
   for (const [block] of urlBlocks) {
     const lastmodMatch = block.match(/<lastmod>([^<]+)<\/lastmod>/i);
     if (!lastmodMatch || Number.isNaN(Date.parse(lastmodMatch[1].trim()))) {
-      errors.push(`dist/sitemap-0.xml <url> entry missing valid ISO <lastmod>: ${block.slice(0, 120)}`);
+      errors.push(`dist/sitemap.xml <url> entry missing valid ISO <lastmod>: ${block.slice(0, 120)}`);
+    }
+  }
+});
+assertFile('sitemap-index.xml');
+assertFile('sitemap-0.xml', (c) => {
+  for (const expectedUrl of canonicalUrls) {
+    if (!c.includes(`<loc>${expectedUrl}</loc>`)) {
+      errors.push(`dist/sitemap-0.xml missing canonical URL: ${expectedUrl}`);
     }
   }
 });
@@ -181,7 +231,7 @@ const cssBundleText = fs.existsSync(astroDir)
       .join('\n')
   : '';
 
-// 2. Banned copy rules (blocking) + owner-gated rules (non-blocking warn until #3 closes)
+// 2. Banned copy rules (blocking)
 const BANNED_COPY_RULES = [
   { id: 'legacy-typo', pattern: /\b(deductables|collison|comeplete\s+tune|qualityn|serivce)\b/i },
   { id: 'retired-uncoating', pattern: /\buncoating\b/i },
@@ -234,9 +284,11 @@ for (const [page, html] of Object.entries(pageContents)) {
   if (!html) continue;
   const route = pageRouteMap[page];
   const is404 = page === '404.html';
-  const isAutoBody = page === 'auto-body/index.html';
+  const isAutoBody = route.startsWith('/auto-body');
+  const isMechanicRoute = route.startsWith('/services') || route.startsWith('/financing');
   const isFinancing = page === 'financing/index.html';
   const isPolicies = page === 'policies/index.html';
+  const isDedicatedService = dedicatedServicePages.has(page);
 
   // Tracking & secret hygiene
   if (!html.includes('https://go.pcsautomotive.com/e')) {
@@ -258,6 +310,11 @@ for (const [page, html] of Object.entries(pageContents)) {
     errors.push(`Potential secret leak detected in dist/${page}`);
   }
 
+  // Zero web forms (#56)
+  if (/<form\b/i.test(html)) {
+    errors.push(`Unexpected <form> element in dist/${page} (violates #56 zero web forms rule)`);
+  }
+
   // Copy surface checks
   const copyText = collectCopySurface(html);
   for (const rule of BANNED_COPY_RULES) {
@@ -269,7 +326,7 @@ for (const [page, html] of Object.entries(pageContents)) {
   for (const rule of WARN_COPY_RULES) {
     const matches = copyText.match(new RegExp(rule.pattern.source, `${rule.pattern.flags}g`));
     if (matches && matches.length > 0) {
-      warnings.push(`[warn:${rule.id}] ${matches.length} occurrence(s) in dist/${page} (owner verification pending #3)`);
+      warnings.push(`[warn:${rule.id}] ${matches.length} occurrence(s) in dist/${page}`);
     }
   }
 
@@ -321,6 +378,35 @@ for (const [page, html] of Object.entries(pageContents)) {
     errors.push(`dist/${page} contains ${emptySrcMatches.length} <img> tag(s) with empty src=""`);
   }
 
+  // Mobile CRO checks: OpenStatusBadge + context-aware 2-col MobileActionBar with query_place_id
+  if (!is404) {
+    if (!html.includes('data-pcs-open-status')) {
+      errors.push(`dist/${page} missing fixed-height OpenStatusBadge (data-pcs-open-status)`);
+    }
+  }
+  const stickyBarMatch = html.match(
+    /<div\b[^>]*data-track-placement="mobile_sticky_bar"[^>]*>([\s\S]*?)<\/div>/i
+  );
+  if (!stickyBarMatch) {
+    errors.push(`dist/${page} missing MobileActionBar (data-track-placement="mobile_sticky_bar")`);
+  } else if (isAutoBody) {
+    const bar = stickyBarMatch[1];
+    if (!bar.includes('tel:+12162514242') || bar.includes('tel:+12162513130')) {
+      errors.push(`dist/${page} MobileActionBar must isolate 13801 phone (251-4242) only`);
+    }
+    if (!bar.includes('query_place_id=ChIJr9MGo_ntMIgRinD2Lolcm2A')) {
+      errors.push(`dist/${page} MobileActionBar missing 1-tap 13801 Google Maps query_place_id`);
+    }
+  } else if (isMechanicRoute) {
+    const bar = stickyBarMatch[1];
+    if (!bar.includes('tel:+12162513130') || bar.includes('tel:+12162514242')) {
+      errors.push(`dist/${page} MobileActionBar must isolate 13920 phone (251-3130) only`);
+    }
+    if (!bar.includes('query_place_id=ChIJm2iX2_ntMIgRIXcLTfwC0jI')) {
+      errors.push(`dist/${page} MobileActionBar missing 1-tap 13920 Google Maps query_place_id`);
+    }
+  }
+
   // Header & nav tel: isolation checks
   const headerMatch = html.match(/<header\b[\s\S]*?<\/header>/i);
   if (!headerMatch) {
@@ -357,16 +443,15 @@ for (const [page, html] of Object.entries(pageContents)) {
   }
 
   // Dead #hash target checks (same-page and cross-page local links)
-  for (const m of html.matchAll(/<a\b[^>]*href="((?:\/(?:services\/|auto-body\/|financing\/|policies\/)?)?#([^"]+))"/gi)) {
+  for (const m of html.matchAll(/<a\b[^>]*href="((?:\/[a-z0-9/-]*\/)?#([^"]+))"/gi)) {
     const fullHref = m[1];
     const hash = m[2];
     if (!hash) continue;
     let targetRoute = route;
-    if (fullHref.startsWith('/services/#')) targetRoute = '/services/';
-    else if (fullHref.startsWith('/auto-body/#')) targetRoute = '/auto-body/';
-    else if (fullHref.startsWith('/financing/#')) targetRoute = '/financing/';
-    else if (fullHref.startsWith('/policies/#')) targetRoute = '/policies/';
-    else if (fullHref.startsWith('/#')) targetRoute = '/';
+    if (fullHref.startsWith('/')) {
+      const slashIdx = fullHref.indexOf('#');
+      targetRoute = fullHref.slice(0, slashIdx) || '/';
+    }
     const targetIds = pageIds[targetRoute];
     if (!targetIds || !targetIds.has(hash)) {
       errors.push(`Dead hash link in dist/${page}: href="${fullHref}" (missing id="${hash}" on ${targetRoute})`);
@@ -433,7 +518,8 @@ for (const [page, html] of Object.entries(pageContents)) {
     }
   }
 
-  if (isFinancing) {
+  // Snap Loan compliance on /financing/ and mechanic pages with Snap callout
+  if (isFinancing || route.startsWith('/services')) {
     const snapCopy = collectCopySurface(html);
     for (const banned of [
       { id: 'snap-48078', pattern: /\b48078\b/ },
@@ -449,6 +535,9 @@ for (const [page, html] of Object.entries(pageContents)) {
         errors.push(`Snap compliance violation [${banned.id}] "${m[0]}" found in dist/${page}`);
       }
     }
+  }
+
+  if (isFinancing) {
     if (/>\s*https?:\/\/snapfinance\.com\/legal\/products\s*</i.test(html)) {
       errors.push(`dist/${page} must use descriptive anchor text instead of bare URL for snapfinance.com/legal/products`);
     }
@@ -464,6 +553,8 @@ for (const [page, html] of Object.entries(pageContents)) {
       }
     }
   }
+
+  // Strict Two-Shop Isolation on /auto-body/ AND ALL /auto-body/* routes (raw HTML + visible text!)
   if (isAutoBody) {
     for (const mechanicOnly of [
       'free standard bulb replacement',
@@ -475,10 +566,34 @@ for (const [page, html] of Object.entries(pageContents)) {
         errors.push(`Two-shop isolation violation: "${mechanicOnly}" found on dist/${page}`);
       }
     }
-    if (/href="\/financing\/?"/i.test(html)) {
-      errors.push(`Two-shop isolation violation: /financing/ link found on dist/${page} prior to #67 enrollment`);
+    if (/href="\/financing\/?"/i.test(html) || /\/financing\//i.test(html)) {
+      errors.push(`Two-shop isolation violation: /financing/ reference found in raw HTML of dist/${page} prior to #67 enrollment`);
+    }
+    if (/\bsnap\b/i.test(html)) {
+      errors.push(`Two-shop isolation violation: "snap" token found in raw HTML of dist/${page} prior to #67 enrollment`);
     }
   }
+
+  // Strict Two-Shop Isolation on /services/ (no Section 5 Auto Body block!)
+  if (page === 'services/index.html') {
+    if (html.includes('id="body-undercoating-detailing"')) {
+      errors.push('Two-shop isolation violation: Auto Body Section 5 (#body-undercoating-detailing) must be removed from /services/');
+    }
+    for (const req of [
+      '$375',
+      '$475',
+      'per axle',
+      '$150',
+      'drop-off required',
+      'Free Standard Bulb Replacement (standard incandescent/halogen bulbs only; excludes specialty LED/HID assemblies and bumper/housing removal)',
+      'New Tire Sales & Installation — all major brands ordered via distributors',
+    ]) {
+      if (!copyText.toLowerCase().includes(req.toLowerCase())) {
+        errors.push(`dist/${page} missing required service disclosure: "${req}"`);
+      }
+    }
+  }
+
   if (isPolicies) {
     for (const req of [
       '3%',
@@ -497,21 +612,6 @@ for (const [page, html] of Object.entries(pageContents)) {
     ]) {
       if (!copyText.toLowerCase().includes(req.toLowerCase()) && !html.toLowerCase().includes(req.toLowerCase())) {
         errors.push(`dist/${page} missing required policy disclosure: "${req}"`);
-      }
-    }
-  }
-  if (page === 'services/index.html') {
-    for (const req of [
-      '$375',
-      '$475',
-      'per axle',
-      '$150',
-      'drop-off required',
-      'Free Standard Bulb Replacement (standard incandescent/halogen bulbs only; excludes specialty LED/HID assemblies and bumper/housing removal)',
-      'New Tire Sales & Installation — all major brands ordered via distributors',
-    ]) {
-      if (!copyText.toLowerCase().includes(req.toLowerCase())) {
-        errors.push(`dist/${page} missing required service disclosure: "${req}"`);
       }
     }
   }
@@ -545,7 +645,12 @@ for (const [page, html] of Object.entries(pageContents)) {
         const autoRepair = graph.find((n) => n['@type'] === 'AutoRepair');
         const autoBody = graph.find((n) => n['@type'] === 'AutoBodyShop');
         const webPage = graph.find((n) => n['@type'] === 'WebPage');
+        const serviceNode = graph.find((n) => n['@type'] === 'Service');
+        const breadcrumbNode = graph.find((n) => n['@type'] === 'BreadcrumbList');
 
+        if (serialized.includes('AggregateRating')) {
+          errors.push(`JSON-LD must NOT emit self-serving AggregateRating schema in dist/${page}`);
+        }
         if (!org || org['@id'] !== 'https://pcsautomotive.com/#organization') {
           errors.push(`JSON-LD missing corporate Organization entity in dist/${page}`);
         } else if (org.foundingDate !== '1990') {
@@ -557,6 +662,11 @@ for (const [page, html] of Object.entries(pageContents)) {
         if (!autoRepair || !autoBody) {
           errors.push(`JSON-LD must contain sibling top-level AutoRepair & AutoBodyShop entities in dist/${page}`);
         }
+        for (const zip of ['44111', '44107', '44116', '44126', '44135', '44144']) {
+          if (!serialized.includes(`"postalCode":"${zip}"`)) {
+            errors.push(`JSON-LD areaServed missing West Side postalCode "${zip}" in dist/${page}`);
+          }
+        }
         const undercoatingOffer = autoBody?.hasOfferCatalog?.itemListElement?.find(
           (o) => o?.itemOffered?.name === 'Undercoating (Ohio Road-Salt Protection)'
         );
@@ -567,7 +677,8 @@ for (const [page, html] of Object.entries(pageContents)) {
         const expectsFaq =
           page === 'services/index.html' ||
           page === 'auto-body/index.html' ||
-          page === 'financing/index.html';
+          page === 'financing/index.html' ||
+          isDedicatedService;
         if (expectsFaq && (faqNodes.length !== 1 || !Array.isArray(faqNodes[0].mainEntity) || faqNodes[0].mainEntity.length < 5)) {
           errors.push(`JSON-LD expected exactly 1 FAQPage with >=5 questions in dist/${page}, found ${faqNodes.length}`);
         }
@@ -595,13 +706,32 @@ for (const [page, html] of Object.entries(pageContents)) {
         if (!serialized.includes('https://www.facebook.com/PCSAutoCleveland') || !serialized.includes('https://www.instagram.com/pcsautocleveland/')) {
           errors.push(`JSON-LD missing canonical Facebook/Instagram sameAs URLs in dist/${page}`);
         }
-        const expectedMainEntity = isAutoBody
-          ? 'https://pcsautomotive.com/auto-body/#auto-body'
-          : isPolicies
-            ? 'https://pcsautomotive.com/#organization'
+
+        if (isDedicatedService) {
+          const expectedProvider = isAutoBody
+            ? 'https://pcsautomotive.com/auto-body/#auto-body'
             : 'https://pcsautomotive.com/#auto-repair';
-        if (!webPage || webPage.mainEntity?.['@id'] !== expectedMainEntity) {
-          errors.push(`JSON-LD WebPage.mainEntity mismatch in dist/${page}: expected ${expectedMainEntity}`);
+          const expectedServiceId = `https://pcsautomotive.com${route}#service`;
+          if (!serviceNode || serviceNode['@id'] !== expectedServiceId) {
+            errors.push(`JSON-LD missing dedicated @type: "Service" node (${expectedServiceId}) in dist/${page}`);
+          } else if (serviceNode.provider?.['@id'] !== expectedProvider) {
+            errors.push(`JSON-LD Service.provider mismatch in dist/${page}: expected ${expectedProvider}`);
+          }
+          if (!webPage || webPage.mainEntity?.['@id'] !== expectedServiceId) {
+            errors.push(`JSON-LD WebPage.mainEntity mismatch in dist/${page}: expected ${expectedServiceId}`);
+          }
+          if (!breadcrumbNode || !Array.isArray(breadcrumbNode.itemListElement) || breadcrumbNode.itemListElement.length !== 3) {
+            errors.push(`JSON-LD expected 3-level BreadcrumbList in dist/${page}`);
+          }
+        } else {
+          const expectedMainEntity = isAutoBody
+            ? 'https://pcsautomotive.com/auto-body/#auto-body'
+            : isPolicies
+              ? 'https://pcsautomotive.com/#organization'
+              : 'https://pcsautomotive.com/#auto-repair';
+          if (!webPage || webPage.mainEntity?.['@id'] !== expectedMainEntity) {
+            errors.push(`JSON-LD WebPage.mainEntity mismatch in dist/${page}: expected ${expectedMainEntity}`);
+          }
         }
       } catch (err) {
         errors.push(`Invalid JSON-LD block in dist/${page}: ${err.message}`);
@@ -648,5 +778,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Verification PASSED: Checked ${htmlPages.length} pages, ${totalRefs.size} unique local references (${webpCount} WebP references), and ${warnings.length} non-blocking warning(s).`
+  `Verification PASSED: Checked ${htmlPages.length} pages (${canonicalUrls.length} canonical routes in flat sitemap.xml), ${totalRefs.size} unique local references (${webpCount} WebP references), and ${warnings.length} non-blocking warning(s).`
 );

@@ -1,41 +1,61 @@
 # PCS Automotive Inc. & PCS Auto Body
 
-> Complete automotive repair, collision repair, structural frame shop, Ohio road-salt undercoating, inside & outside detailing, and commercial fleet/wheelchair-lift service on Triskett Road in Cleveland, Ohio (Kamm's Corners / West Park). Where Quality and Service Meet.
+> Complete automotive repair, collision repair, structural frame shop, Ohio road-salt undercoating, inside & outside detailing, and commercial fleet/wheelchair-lift service on Triskett Road in Cleveland, Ohio (Kamm's Corners / West Park). Family-Owned Since 1990. Where Quality and Service Meet.
 
-## Website Pages
+## Core Website Pages
 - Home: https://pcsautomotive.com/
-- Complete Automotive Services: https://pcsautomotive.com/services/
-- PCS Auto Body, Undercoating & Detailing: https://pcsautomotive.com/auto-body/ (also canonical destination for pcsautobody.com)
-- Auto Repair Financing (Snap Loan — 13920 Triskett Rd): https://pcsautomotive.com/financing/
+- Complete Mechanic Services (13920 Triskett Rd): https://pcsautomotive.com/services/
+- PCS Auto Body, Undercoating & Detailing (13801 Triskett Rd): https://pcsautomotive.com/auto-body/ (also canonical destination for pcsautobody.com)
+- Auto Repair Financing (Snap Loan — 13920 Triskett Rd ONLY): https://pcsautomotive.com/financing/
 - Service Policies, Warranty & Privacy: https://pcsautomotive.com/policies/
 
-## Locations & Contact
+## Dedicated Service Pages (Canonical Direct Links)
+- Oil Changes ($50 Standard / $75 Full Synthetic — 13920): https://pcsautomotive.com/services/oil-change/
+- Brake Pads & Rotors ($375 Cars / $475 SUVs & Trucks — 13920): https://pcsautomotive.com/services/brake-repair/
+- Muffler & Exhaust Repair (13920): https://pcsautomotive.com/services/muffler-exhaust/
+- Wheel Alignments ($150 Drop-Off Required — 13920): https://pcsautomotive.com/services/wheel-alignment/
+- New Tires & Free Flat Tire Repair (13920): https://pcsautomotive.com/services/tires/
+- Collision Repair, Frame Shop & Paint (13801): https://pcsautomotive.com/auto-body/collision-repair/
+- Ohio Road-Salt Undercoating ($800+ Cars — 13801): https://pcsautomotive.com/auto-body/undercoating/
+- Inside & Outside Auto Detailing (From $250 — 13801): https://pcsautomotive.com/auto-body/detailing/
+
+## Locations & Contact (Strict Two-Shop Isolation)
 - **PCS Automotive (Mechanic Shop)**: 13920 Triskett Rd, Cleveland, OH 44111 — Phone: (216) 251-3130
 - **PCS Auto Body & Detailing**: 13801 Triskett Rd, Cleveland, OH 44111 — Phone: (216) 251-4242
 - **Email**: pcsauto1@gmail.com
 - **Hours**: Monday – Friday, 7:30 AM – 5:00 PM (Closed Saturday & Sunday)
-- **Scheduling Note**: Walk-ins limited — drop-off recommended
+- **Scheduling Note**: Walk-ins limited — drop-off recommended (wheel alignments require drop-off; no walk-in waits)
 - **Payment Policy**: 3% credit card surcharge; no surcharge (0%) on debit cards, prepaid cards, cash, or Snap Loan financing invoices (13920 Triskett Rd)
 - **Warranty**: 12-month / 12,000-mile parts & labor warranty (no warranty on customer-supplied parts)
 - **Facebook**: https://www.facebook.com/PCSAutoCleveland
 - **Instagram**: https://www.instagram.com/pcsautocleveland/
 
+## Service Area & Cleveland West Side ZIP Codes
+- Primary neighborhoods: West Park (44111), Kamm's Corners (44111), Lakewood (44107), Rocky River (44116), Fairview Park (44126), Puritas / Bellaire (44135), Brooklyn (44144), Old Brooklyn (44109), Cudell (44102), Parma (44129, 44130), Brook Park (44142), and Westlake (44145)
+
+## Hard Service Exclusions
+- New tires only — NO used tires and NO mobile tire service; all tire sales, mounting, balancing, and flat repairs are performed in-bay at 13920 Triskett Rd
+- No heavy semi-trucks or motorhomes
+- Snap Loan financing is currently enrolled ONLY at 13920 Triskett Rd (Mechanic Shop), not 13801 Triskett Rd
+- Direct human customer service only — no AI call receptionists and no web quote forms
+
 ## Mechanic Shop Services (13920 Triskett Rd)
 - Free check-engine diagnostics and initial inspections (extended electrical or teardown diagnostics, if needed, are quoted in advance)
 - Standard Oil Change ($50) & Full Synthetic Oil Change ($75) — up to 5 quarts; +$10 per additional quart over 5 quarts; specialty oil/filters, Ohio sales tax, and 3% credit card surcharge (0% on debit/cash) extra where applicable; drop-off recommended
 - Brake pads & rotors ($375 per axle most cars; $475 per axle most SUVs & trucks — front or rear disc brakes; excludes rear drums, 3/4-ton+/heavy-duty/commercial, European/luxury/performance, captive rotors, EPB service if applicable, and calipers/lines/hardware; Ohio sales tax & 3% credit card fee extra, 0% debit/cash), shocks, struts, CV axles, and hub bearings
-- New Tire Sales & Installation — all major brands ordered via distributors (new tires only), tire rotations, wheel alignments ($150 for most cars, SUVs & light trucks; drop-off required; excludes heavy-duty/lifted/specialty vehicles, ADAS calibration, and worn/seized steering or suspension repairs needed prior to alignment; tax & 3% credit card fee extra, 0% debit/cash), FREE air checks, and FREE flat tire repair (plugging repairable tread punctures, and remounting on the rim if needed; drop-off recommended since pulling a wheel requires an open bay)
+- Muffler & exhaust repair: exhaust leaks, rusted pipes, mufflers, flex pipes, welded exhaust work, and catalytic converter diagnostics with free check-engine scanning
+- New Tire Sales & Installation — all major brands ordered via distributors (new tires only; no used tires, no mobile tire service), tire rotations, wheel alignments ($150 for most cars, SUVs & light trucks; drop-off required; excludes heavy-duty/lifted/specialty vehicles, ADAS calibration, and worn/seized steering or suspension repairs needed prior to alignment; tax & 3% credit card fee extra, 0% debit/cash), FREE air checks, and FREE flat tire repair (plugging repairable tread punctures, and remounting on the rim if needed; drop-off recommended since pulling a wheel requires an open bay)
 - Free Standard Bulb Replacement (standard incandescent/halogen bulbs only; excludes specialty LED/HID assemblies and bumper/housing removal)
-- Transmission repair, complete tune-ups, batteries, cooling system drain & fill, exhaust, heating & A/C
+- Transmission repair, complete tune-ups, batteries, cooling system drain & fill, heating & A/C
 - Wheelchair-lift vehicles, box trucks, and commercial fleet vehicles
 - Free loaner cars available (first-come, first-served; full-coverage insurance covering the loaner required — PCS Automotive is not responsible for insurance; strictly no smoking or vaping; prompt return when vehicle is ready)
 - 12-month / 12,000-mile parts & labor warranty (no warranty on customer-supplied parts)
-- Snap Loan financing available for qualifying Mechanic Shop repairs at 13920 Triskett Rd (see https://pcsautomotive.com/financing/)
+- Snap Loan financing available for qualifying Mechanic Shop repairs ($300+ invoice) at 13920 Triskett Rd (see https://pcsautomotive.com/financing/)
 
 ## Body Shop, Undercoating & Detailing (13801 Triskett Rd)
 - Complete collision repair for all makes and models
 - Full structural frame shop and precision auto body paint
-- Direct insurance claim coordination (all major insurance carriers welcome; under Ohio law, you choose your body shop)
+- Direct insurance claim coordination (all major insurance carriers welcome; under Ohio law OAC 3901-1-54 you choose your body shop; transparent billing under ORC § 2913.47 and Ohio SB 306 / R.C. 1345.82)
 - Undercoating (Northeast Ohio road-salt & undercarriage rust protection — cars starting at $800+; trucks & SUVs quoted on inspection)
 - Inside & outside detailing — Cars starting at $250 (most cars $250; major cleanup quoted prior to service); Trucks & SUVs $350–$500 based on size & condition
 - Free estimates and inspections

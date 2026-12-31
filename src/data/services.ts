@@ -2,6 +2,8 @@ export interface ServiceItem {
   name: string;
   description: string;
   highlight?: string;
+  detailHref?: string;
+  detailLabel?: string;
 }
 
 export interface ServiceCategory {
@@ -29,12 +31,16 @@ export const serviceCategories: ServiceCategory[] = [
         description:
           'Conventional oil, lube, and filter service with fluid levels checked and topped off. Up to 5 quarts; anything over 5 quarts is +$10 per additional quart. Specialty oil/filters, Ohio sales tax, and 3% credit card fee extra where applicable (no fee on debit or cash). Walk-ins limited — drop-off recommended.',
         highlight: '$50 • Up to 5 Qt',
+        detailHref: '/services/oil-change/',
+        detailLabel: 'Oil Change Details & FAQs',
       },
       {
         name: 'Full Synthetic Oil Change — $75',
         description:
           'Full synthetic oil and filter service engineered for high-mileage and Cleveland winter protection, with fluid top-off included. Up to 5 quarts; anything over 5 quarts is +$10 per additional quart. Specialty oil/filters, Ohio sales tax, and 3% credit card fee extra where applicable (no fee on debit or cash). Walk-ins limited — drop-off recommended.',
         highlight: '$75 • Up to 5 Qt',
+        detailHref: '/services/oil-change/',
+        detailLabel: 'Full Synthetic Oil Details',
       },
       {
         name: 'Batteries & Charging System',
@@ -79,18 +85,24 @@ export const serviceCategories: ServiceCategory[] = [
         description:
           'Standard disc brake pads & rotors replacement: $375 per axle for most cars and $475 per axle for most SUVs & trucks (front or rear). Excludes rear drum brakes, 3/4-ton+/heavy-duty/commercial vehicles, European/luxury/performance brake systems, captive hub-style rotors, rear Electronic Parking Brake (EPB) service if applicable, and additional parts (calipers, brackets, slide pins, lines/hoses, bearings, or brake fluid flush — quoted before work begins). Excludes Ohio sales tax & 3% credit card fee (0% debit/cash). Drop-off recommended; see Service Policies.',
         highlight: '$375 / $475 Axle',
+        detailHref: '/services/brake-repair/',
+        detailLabel: 'Brake Repair Pricing & FAQs',
       },
       {
         name: 'New Tire Sales & Installation, Free Air & Free Tire Repair',
         description:
-          'New Tire Sales & Installation — all major brands ordered via distributors (new tires only; no used tires), plus tire mounting, balancing, and rotations, FREE air checks, and FREE flat tire repair (plugging on repairable tread punctures — and if needed, we will even remount the tire on the rim). Because pulling a wheel requires an open bay and our bays stay busy, drop-off is recommended.',
+          'New Tire Sales & Installation — all major brands ordered via distributors (new tires only; no used tires, no mobile tire service), plus tire mounting, balancing, and rotations, FREE air checks, and FREE flat tire repair (plugging on repairable tread punctures — and if needed, we will even remount the tire on the rim). Because pulling a wheel requires an open bay and our bays stay busy, drop-off is recommended.',
         highlight: 'New Tires • Free Repair',
+        detailHref: '/services/tires/',
+        detailLabel: 'Tires & Free Flat Repair',
       },
       {
         name: 'Wheel Alignments — $150',
         description:
           'Precision wheel alignment for most passenger cars, SUVs, and light-duty trucks — $150 (drop-off required; walk-in waits not available). Requires sound steering and suspension components; worn tie rods, ball joints, control arms, wheel bearings, severely seized adjusters/camber bolts, 3/4-ton+/heavy-duty or lifted/modified suspensions, specialty shim kits, or ADAS steering-angle recalibration are inspected and quoted separately before work begins. Excludes Ohio sales tax & 3% credit card fee (0% debit/cash).',
         highlight: '$150 • Drop-Off',
+        detailHref: '/services/wheel-alignment/',
+        detailLabel: 'Wheel Alignment Details',
       },
       {
         name: 'Shocks, Struts, CV Axles & Hub Bearings',
@@ -101,9 +113,9 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     id: 'diagnostics-drivetrain',
-    shortLabel: 'Diagnostics & Engine',
+    shortLabel: 'Diagnostics, Muffler & Engine',
     eyebrow: 'Mechanic Shop • 13920 Triskett Rd',
-    title: 'Diagnostics, Engine, Transmission & Climate',
+    title: 'Diagnostics, Exhaust, Engine, Transmission & Climate',
     shop: 'autoRepair',
     summary:
       'Accurate root-cause troubleshooting before you spend a dime. We service domestic and import vehicles with fast turnaround times.',
@@ -113,6 +125,14 @@ export const serviceCategories: ServiceCategory[] = [
         description:
           'Free check-engine code scanning and initial inspections so you know what your vehicle needs before authorizing work. Extended electrical or teardown diagnostics, if needed, are quoted in advance.',
         highlight: 'Free Scans',
+      },
+      {
+        name: 'Muffler, Exhaust & Catalytic Converter Repair',
+        description:
+          'Exhaust leak repair, rusted pipe replacement, mufflers, flex pipes, welded exhaust work, and catalytic converter diagnostics with free check-engine scanning.',
+        highlight: 'Free Check-Engine Scan',
+        detailHref: '/services/muffler-exhaust/',
+        detailLabel: 'Muffler & Exhaust Guide',
       },
       {
         name: 'Transmission Service & Repair',
@@ -125,11 +145,6 @@ export const serviceCategories: ServiceCategory[] = [
           'Spark plugs, ignition coils, fuel system service, sensors, and major mechanical engine repairs.',
       },
       {
-        name: 'Exhaust, Muffler & Catalytic Converter',
-        description:
-          'Exhaust leak repair, mufflers, pipes, and converter-back exhaust replacement.',
-      },
-      {
         name: 'Heating & Air Conditioning (A/C)',
         description:
           'A/C recharge, compressor and condenser repairs, heater cores, and blower motors for year-round Cleveland comfort.',
@@ -139,11 +154,11 @@ export const serviceCategories: ServiceCategory[] = [
   {
     id: 'fleet-commercial',
     shortLabel: 'Fleets & Wheelchair-Lift',
-    eyebrow: 'Both Triskett Rd Facilities',
+    eyebrow: 'Mechanic Shop • 13920 Triskett Rd',
     title: 'Commercial Fleets, Box Trucks & Wheelchair-Lift Vehicles',
-    shop: 'both',
+    shop: 'autoRepair',
     summary:
-      'Downtime costs money and disrupts essential transportation. Our staffed mechanical and body bays handle specialty vehicles many neighborhood shops turn away.',
+      'Downtime costs money and disrupts essential transportation. Our staffed Triskett Road mechanical bays handle commercial and mobility vehicles many neighborhood shops turn away.',
     items: [
       {
         name: 'Wheelchair-Lift & Accessibility Vehicles',
@@ -153,51 +168,17 @@ export const serviceCategories: ServiceCategory[] = [
       {
         name: 'Box Trucks & Commercial Work Vehicles',
         description:
-          'Mechanical maintenance, brakes, tires, suspension, and collision repair built for commercial duty cycles.',
+          'Mechanical maintenance, brakes, tires, suspension, and exhaust repair built for commercial duty cycles.',
       },
       {
-        name: 'Business Fleet Maintenance & Body Care',
+        name: 'Business Fleet Mechanical Maintenance',
         description:
-          'Keep your entire fleet running and looking sharp with mechanical repair, collision work, and detailing under one roof.',
+          'Keep your local work fleet running safely with oil changes, brakes, tires, diagnostics, and preventative inspections at 13920 Triskett Rd.',
       },
       {
-        name: 'Priority Fleet Drop-Off & Commercial Estimates',
+        name: 'Priority Fleet Drop-Off & Written Estimates',
         description:
-          'Dedicated weekday drop-off coordination and upfront written estimates to keep your drivers and business fleet moving.',
-      },
-    ],
-  },
-  {
-    id: 'body-undercoating-detailing',
-    shortLabel: 'Body, Undercoating & Detailing',
-    eyebrow: 'Body Shop & Detailing • 13801 Triskett Rd',
-    title: 'Collision Repair, Undercoating & Inside/Outside Detailing',
-    shop: 'autoBody',
-    summary:
-      'Dedicated body, frame, paint, rust-protection, and detailing facility right across Triskett Road from our mechanic shop.',
-    items: [
-      {
-        name: 'Complete Collision Repair & Auto Body Paint',
-        description:
-          'Dent repair, panel replacement, bumper repair, and factory-matched paint refinishing with fast turnaround times.',
-        highlight: 'Free Estimates',
-      },
-      {
-        name: 'Full Structural Frame Shop',
-        description:
-          'In-house frame straightening and structural alignment to restore factory safety tolerances after a collision.',
-      },
-      {
-        name: 'Undercoating (Ohio Road-Salt Protection)',
-        description:
-          'Thorough undercarriage rust protection designed to shield frames, rockers, and brake lines from harsh Northeast Ohio road salt. Cars starting at $800+; trucks & SUVs quoted on inspection.',
-        highlight: 'Cars $800+',
-      },
-      {
-        name: 'Inside & Outside Detailing (Cars & Trucks)',
-        description:
-          'Full interior and exterior deep clean, post-winter salt and grime cleanup, and showroom-quality polish. Cars starting at $250 (most cars $250; major cleanup quoted prior to service); Trucks & SUVs $350–$500 based on size & condition. Drop-off recommended.',
-        highlight: 'From $250',
+          'Dedicated weekday drop-off coordination and upfront written estimates under Ohio OAC 109:4-3-13 to keep your drivers moving.',
       },
     ],
   },
