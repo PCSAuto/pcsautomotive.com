@@ -18,7 +18,7 @@ You can add or replace shop photos directly on **github.com** without installing
 
 1. Open one of the photo folders in this repository:
    - `src/assets/gallery/facility/` — Building exteriors & storefronts
-   - `src/assets/gallery/auto-repair/` — Mechanical bays & repair work
+   - `src/assets/gallery/auto-repair/` — Mechanical bays & repair work *(auto-hidden from filter pills while empty; reappears automatically once refreshed photos are added)*
    - `src/assets/gallery/auto-body/` — Collision, frame shop & detailing
 2. Click **Add file → Upload files**, drop your `.jpg`, `.jpeg`, `.png`, or `.webp` photo(s), and click **Commit changes** to `main`.
 3. **GitHub Actions automatically builds and publishes the site (~60 seconds)**:
@@ -28,7 +28,7 @@ You can add or replace shop photos directly on **github.com** without installing
 
 ## How to Update Hours, Phones, Email, or Services
 
-Edit **`src/data/business.json`**, **`src/data/services.ts`**, or **`src/data/service-pages.ts`** directly on GitHub (click the pencil icon → edit → **Commit changes**). Changes automatically update the header, service hubs, all 8 dedicated service landing pages, map cards, footer, and Google Schema.org structured data across the entire site. Customer terms (3% credit card surcharge / 0% debit, prepaid, cash & Snap Loan invoices, 12-month / 12,000-mile warranty, oil, brake pads & rotors `$375`/`$475` per axle, wheel alignments `$150` drop-off required, undercoating from `$800+` for cars, & detailing pricing, Free Standard Bulb Replacement for incandescent/halogen bulbs, loaner rules, Ohio repair rights, and analytics privacy) live on **`src/pages/policies.astro`** (`/policies/`), and compliant Snap Loan (`SLN`) financing details for `13920 Triskett Rd` live on **`src/pages/financing.astro`** (`/financing/`). *(Note: Automated checks in `npm run verify` validate all 13 canonical pages, the flat `/sitemap.xml`, dynamic IndexNow URL extraction, first-party `/metrics/gtm.js`, strict two-shop isolation on `/auto-body/*` and `/services/`, and block banned/unverified claims across all HTML pages and `public/llms.txt`.)*
+Edit **`src/data/business.json`**, **`src/data/services.ts`**, or **`src/data/service-pages.ts`** directly on GitHub (click the pencil icon → edit → **Commit changes**). Changes automatically update the header, service hubs, all 8 dedicated service landing pages, map cards, footer, and Google Schema.org structured data across the entire site. Customer terms (3% credit card surcharge / 0% debit, prepaid, cash & Snap Loan invoices, 12-month / 12,000-mile warranty, oil, brake pads & rotors `$375`/`$475` per axle, wheel alignments `$150` drop-off required, undercoating from `$800+` for cars, & detailing pricing, Free Standard Bulb Replacement for incandescent/halogen bulbs, loaner rules, Ohio repair rights, and analytics privacy) live on **`src/pages/policies.astro`** (`/policies/`), and compliant Snap Loan (`SLN`) financing details for `13920 Triskett Rd` live on **`src/pages/financing.astro`** (`/financing/`). *(Note: Automated checks in `npm run verify` validate all 13 canonical pages, the flat `/sitemap.xml`, dynamic IndexNow URL extraction, first-party `/metrics/gtm.js`, strict two-shop isolation on `/auto-body/*` and `/services/`, and block banned/unverified claims — including customer-supplied parts warranty copy and retired employee photo `03-mechanic-service-bay` — across all HTML pages and `public/llms.txt`.)*
 
 ## How to Swap Logos
 

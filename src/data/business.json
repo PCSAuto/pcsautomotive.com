@@ -20,8 +20,8 @@
   },
   "dropOffNote": "Walk-ins limited — drop-off recommended",
   "paymentNote": "3% credit card surcharge; no surcharge (0%) on debit cards, prepaid cards, cash, or Snap Loan financing invoices",
-  "warrantyNote": "12-month / 12,000-mile parts & labor warranty (no warranty on customer-supplied parts)",
-  "loanerFootnote": "Full-coverage insurance covering loaner use required (PCS Automotive is not responsible for insurance); first-come, first-served; strictly no smoking or vaping; prompt return when vehicle is ready. Posted prices exclude Ohio sales tax, specialty oil/filters, and a 3% credit card surcharge (no fee on debit cards or cash). Extended electrical/teardown diagnostics quoted in advance. 12-month / 12,000-mile parts & labor warranty (no warranty on customer-supplied parts).",
+  "warrantyNote": "12-month / 12,000-mile parts & labor warranty",
+  "loanerFootnote": "Full-coverage insurance covering loaner use required (PCS Automotive is not responsible for insurance); first-come, first-served; strictly no smoking or vaping; prompt return when vehicle is ready. Posted prices exclude Ohio sales tax, specialty oil/filters, and a 3% credit card surcharge (no fee on debit cards or cash). Extended electrical/teardown diagnostics quoted in advance. 12-month / 12,000-mile parts & labor warranty.",
   "hours": {
     "summary": "Mon – Fri: 7:30 AM – 5:00 PM",
     "weekend": "Sat – Sun: Closed",

@@ -168,7 +168,7 @@ export const oilChangePage: ServiceLandingData = {
   termsHeading: 'Pricing Details, Ohio Repair Rights & Shop Terms',
   termsParagraphs: [
     'Standard ($50) and Full Synthetic ($75) oil change prices include up to 5 quarts of oil, a standard filter, and fluid top-off. Additional quarts over 5 quarts are +$10 per quart. Specialty oil weights, cartridge/specialty filters, applicable Ohio sales tax, environmental/shop-supply fees where applicable, and the 3% credit card surcharge (0% on debit cards, prepaid cards, cash, or Snap Loan financing invoices) are extra.',
-    'Free Standard Bulb Replacement applies to standard incandescent/halogen bulbs only and excludes specialty LED/HID assemblies and bumper or housing removal. Qualifying mechanical repairs with PCS-supplied parts carry our 12-month / 12,000-mile parts & labor warranty (no warranty on customer-supplied parts; normal wear items excluded). Under Ohio OAC 109:4-3-13, any repair above $50 receives your choice of estimate before work begins.',
+    'Free Standard Bulb Replacement applies to standard incandescent/halogen bulbs only and excludes specialty LED/HID assemblies and bumper or housing removal. Qualifying mechanical repairs carry our 12-month / 12,000-mile parts & labor warranty (normal wear items excluded). Under Ohio OAC 109:4-3-13, any repair above $50 receives your choice of estimate before work begins.',
   ],
   relatedHeading: 'Other Mechanic Services at 13920 Triskett Rd',
   relatedLinks: [
@@ -218,7 +218,7 @@ export const oilChangePage: ServiceLandingData = {
     {
       question: 'What payment methods and warranty cover service at PCS Automotive?',
       answer:
-        'We accept cash, debit cards, prepaid cards, major credit cards (3% credit card surcharge; 0% surcharge on debit cards, prepaid cards, cash, or Snap Loan financing invoices for qualifying $300+ repairs). Qualifying repairs with PCS-supplied parts are backed by our 12-month / 12,000-mile parts & labor warranty (no warranty on customer-supplied parts).',
+        'We accept cash, debit cards, prepaid cards, major credit cards (3% credit card surcharge; 0% surcharge on debit cards, prepaid cards, cash, or Snap Loan financing invoices for qualifying $300+ repairs). Qualifying repairs are backed by our 12-month / 12,000-mile parts & labor warranty.',
     },
   ],
   schemaService: {
@@ -330,14 +330,14 @@ export const brakeRepairPage: ServiceLandingData = {
     {
       title: '12-Month / 12,000-Mile Parts & Labor Warranty',
       description:
-        'Every qualifying brake repair using PCS-supplied parts carries our 12-month / 12,000-mile warranty against parts or workmanship defects (normal pad/rotor wear excluded; no warranty on customer-supplied parts).',
+        'Every qualifying brake repair carries our 12-month / 12,000-mile warranty against parts or workmanship defects (normal pad/rotor wear excluded).',
       badge: '12-Mo / 12k-Mi',
     },
   ],
   termsHeading: 'Full Brake Pricing Fine Print & Exclusions',
   termsParagraphs: [
     '$375 per axle (most cars) and $475 per axle (most SUVs & trucks) applies to standard front or rear disc brakes only and includes 1 set of PCS-supplied brake pads, 2 rotors, and standard installation labor. Excludes rear drum brakes (shoes/drums/hardware), 3/4-ton, 1-ton & heavy-duty/commercial vehicles (2500/3500, F-250+, dually axles, box trucks), European/luxury/high-performance brake systems (Brembo/multi-piston calipers, slotted/drilled/two-piece rotors, electronic wear sensors where required), captive or hub-integrated rotors, and rear Electronic Parking Brake (EPB) scan-tool service/recalibration quoted if applicable.',
-    'Calipers, brackets, seized slide pins, brake lines/hoses, parking brake shoes/cables, backing plates, wheel bearings, brake fluid flushes, and dealer-OEM upgrades are inspected and quoted separately before work begins under Ohio OAC 109:4-3-13. Includes 12-month / 12,000-mile warranty against defects (normal wear excluded; no warranty on customer-supplied parts). Excludes Ohio sales tax, shop/disposal fees where applicable, and 3% credit card surcharge (0% on debit cards, prepaid cards, cash, and Snap Loan financing invoices). Drop-off recommended.',
+    'Calipers, brackets, seized slide pins, brake lines/hoses, parking brake shoes/cables, backing plates, wheel bearings, brake fluid flushes, and dealer-OEM upgrades are inspected and quoted separately before work begins under Ohio OAC 109:4-3-13. Includes 12-month / 12,000-mile warranty against defects (normal wear excluded). Excludes Ohio sales tax, shop/disposal fees where applicable, and 3% credit card surcharge (0% on debit cards, prepaid cards, cash, and Snap Loan financing invoices). Drop-off recommended.',
   ],
   relatedHeading: 'Related Mechanical Services at 13920 Triskett Rd',
   relatedLinks: [
@@ -382,7 +382,7 @@ export const brakeRepairPage: ServiceLandingData = {
     {
       question: 'Are brake repairs covered by your 12-month / 12,000-mile warranty?',
       answer:
-        'Yes. Qualifying brake repairs using PCS-supplied parts are covered by our 12-month / 12,000-mile parts and labor warranty against defects in parts or workmanship (whichever comes first). Normal brake wear is excluded, and customer-supplied parts carry no warranty.',
+        'Yes. Qualifying brake repairs are covered by our 12-month / 12,000-mile parts and labor warranty against defects in parts or workmanship (whichever comes first). Normal brake wear is excluded.',
     },
     {
       question: 'Can I use a free loaner car or Snap Loan financing for brake repair?',
@@ -513,7 +513,7 @@ export const mufflerExhaustPage: ServiceLandingData = {
   termsHeading: 'Exhaust Diagnostics, Estimates, Warranty & Payment Terms',
   termsParagraphs: [
     'Initial check-engine code scanning and visual exhaust inspections are free at 13920 Triskett Rd (extended electrical or teardown diagnostics, if needed, are quoted in advance). Under Ohio Motor Vehicle Repairs Rule OAC 109:4-3-13, you receive an upfront written or oral estimate for repairs over $50 and approve work before it begins.',
-    'Qualifying muffler and exhaust repairs performed with PCS-supplied parts carry our 12-month / 12,000-mile parts and labor warranty (no warranty on customer-supplied parts). All repair totals exclude applicable Ohio sales tax and a 3% credit card surcharge (0% surcharge on debit cards, prepaid cards, cash, and Snap Loan financing invoices for qualifying $300+ repairs). Walk-ins are limited — drop-off is recommended.',
+    'Qualifying muffler and exhaust repairs carry our 12-month / 12,000-mile parts and labor warranty. All repair totals exclude applicable Ohio sales tax and a 3% credit card surcharge (0% surcharge on debit cards, prepaid cards, cash, and Snap Loan financing invoices for qualifying $300+ repairs). Walk-ins are limited — drop-off is recommended.',
   ],
   relatedHeading: 'Other Mechanic Services at 13920 Triskett Rd',
   relatedLinks: [
@@ -563,7 +563,7 @@ export const mufflerExhaustPage: ServiceLandingData = {
     {
       question: 'What warranty and financing options cover muffler and exhaust repairs?',
       answer:
-        'Qualifying muffler and exhaust repairs using PCS-supplied parts are backed by our 12-month / 12,000-mile parts and labor warranty (no warranty on customer-supplied parts). For unexpected repairs ($300+ invoice), flexible Snap Loan financing is available at 13920 Triskett Rd with 0% credit card surcharge on Snap Loan invoices.',
+        'Qualifying muffler and exhaust repairs are backed by our 12-month / 12,000-mile parts and labor warranty. For unexpected repairs ($300+ invoice), flexible Snap Loan financing is available at 13920 Triskett Rd with 0% credit card surcharge on Snap Loan invoices.',
     },
   ],
   schemaService: {

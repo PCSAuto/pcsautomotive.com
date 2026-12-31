@@ -261,6 +261,8 @@ const BANNED_COPY_RULES = [
     id: 'unverified-towing',
     pattern: /\b(?:towing\s*(?:&|and)\s*pick-?up\s*\/\s*drop-?off|towing\s+(?:is\s+)?available\s+(?:upon|on)\s+request)\b/i,
   },
+  { id: 'customer-supplied-parts', pattern: /\bcustomer[- ]supplied\s+parts?\b/i },
+  { id: 'retired-employee-photo', pattern: /03-mechanic-service-bay/i },
 ];
 
 const WARN_COPY_RULES = [];
@@ -601,7 +603,6 @@ for (const [page, html] of Object.entries(pageContents)) {
       'snap loan',
       '0% credit card surcharge',
       '12,000',
-      'customer-supplied',
       'https://policies.google.com/technologies/partner-sites',
       '$375',
       '$475',

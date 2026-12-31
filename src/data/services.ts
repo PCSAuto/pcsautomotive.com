@@ -213,7 +213,7 @@ export const servicesFaqs: FaqItem[] = [
   {
     question: 'What warranty covers repairs at PCS Automotive?',
     answer:
-      'Qualifying repairs performed with PCS-supplied parts are covered by our 12-month / 12,000-mile parts and labor warranty (whichever comes first). Customer-supplied parts carry no parts or labor warranty. Normal wear items are excluded; see our Service Policies page for complete details.',
+      'Qualifying repairs performed by PCS Automotive are covered by our 12-month / 12,000-mile parts and labor warranty (whichever comes first). Normal wear items are excluded; see our Service Policies page for complete details.',
   },
   {
     question: 'Are free loaner vehicles or financing available for mechanical repairs?',

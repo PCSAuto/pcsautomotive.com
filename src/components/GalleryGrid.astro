@@ -14,7 +14,7 @@ const categories = [
   { id: 'facility', label: 'Facilities' },
   { id: 'auto-repair', label: 'Auto Repair' },
   { id: 'auto-body', label: 'Auto Body' },
-];
+].filter((cat) => cat.id === 'all' || photos.some((p) => p.category === cat.id));
 ---
 
 <section id="gallery" class="bg-pcs-charcoal py-16 text-white sm:py-20">
