@@ -7,6 +7,7 @@ import {
   MapPin,
   Car,
   BadgeCheck,
+  Lightbulb,
   ArrowRight,
   CircleCheck,
 } from '@lucide/astro';
@@ -23,7 +24,7 @@ const breadcrumbs = [
 
 <BaseLayout
   title="Auto Repair Services | PCS Automotive — Cleveland, OH 44111"
-  description="Full mechanical & fleet service at 13920 Triskett Rd, Cleveland: $50/$75 oil changes, brakes, alignments, FREE diagnostics, FREE air & flat tire repair."
+  description="Full mechanical & fleet service at 13920 Triskett Rd, Cleveland: $50/$75 oil, brakes, new tires, alignments, FREE diagnostics, air & flat tire repair."
   breadcrumbs={breadcrumbs}
 >
   <!-- SERVICES HERO -->
@@ -204,6 +205,16 @@ const breadcrumbs = [
         </div>
 
         <div class="rounded-2xl border border-white/10 bg-pcs-black p-6">
+          <Lightbulb class="h-7 w-7 text-pcs-red-light" aria-hidden="true" />
+          <h2 class="mt-3 font-display text-2xl font-bold uppercase">
+            Free Standard Bulb Replacement
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-gray-300">
+            Free Standard Bulb Replacement (standard incandescent/halogen bulbs only; excludes specialty LED/HID assemblies and bumper/housing removal) at 13920 Triskett Rd.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-pcs-black p-6">
           <Car class="h-7 w-7 text-pcs-red-light" aria-hidden="true" />
           <h2 class="mt-3 font-display text-2xl font-bold uppercase">
             Free Loaner Cars Available*
@@ -212,22 +223,29 @@ const breadcrumbs = [
             First-come, first-served while your car is in our bays. *Full-coverage insurance covering loaner use req.; no smoking/vaping; prompt return on completion.
           </p>
         </div>
-
-        <div class="rounded-2xl border border-white/10 bg-pcs-black p-6">
-          <ShieldCheck class="h-7 w-7 text-pcs-red-light" aria-hidden="true" />
-          <h2 class="mt-3 font-display text-2xl font-bold uppercase">
-            Warranty &amp; Service Policies
-          </h2>
-          <p class="mt-2 text-sm leading-relaxed text-gray-300">
-            12-mo / 12,000-mi parts &amp; labor warranty (no warranty on customer-supplied parts). 3% credit card fee; 0% debit &amp; cash.{' '}
-            <a href="/policies/" class="font-semibold text-pcs-red-light underline hover:text-white">
-              View Policies &amp; Privacy
-            </a>.
-          </p>
-        </div>
       </div>
 
       <div class="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-white/15 bg-pcs-black p-6 sm:flex-row sm:items-center">
+        <div class="flex items-start gap-3.5">
+          <ShieldCheck class="mt-1 h-7 w-7 shrink-0 text-pcs-red-light" aria-hidden="true" />
+          <div>
+            <p class="font-display text-2xl font-bold uppercase text-white">
+              Warranty &amp; Service Policies
+            </p>
+            <p class="mt-1 text-sm text-gray-300">
+              12-mo / 12,000-mi parts &amp; labor warranty (no warranty on customer-supplied parts). 3% credit card fee; 0% debit &amp; cash.
+            </p>
+          </div>
+        </div>
+        <a
+          href="/policies/"
+          class="inline-flex shrink-0 items-center gap-2 rounded-lg border border-white/25 bg-pcs-charcoal px-5 py-3 text-sm font-bold uppercase tracking-wider text-white transition hover:border-pcs-red hover:bg-pcs-red"
+        >
+          <span>View Policies &amp; Privacy</span>
+        </a>
+      </div>
+
+      <div class="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-white/15 bg-pcs-black p-6 sm:flex-row sm:items-center">
         <div>
           <p class="font-display text-2xl font-bold uppercase text-white">
             Need Flexible Payment Options?

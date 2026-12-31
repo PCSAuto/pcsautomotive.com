@@ -107,6 +107,14 @@ assertFile('llms.txt', (c) => {
   if (!c.includes('https://www.instagram.com/pcsautocleveland/')) {
     errors.push('dist/llms.txt missing canonical Instagram URL');
   }
+  for (const req of [
+    'Free Standard Bulb Replacement (standard incandescent/halogen bulbs only; excludes specialty LED/HID assemblies and bumper/housing removal)',
+    'New Tire Sales & Installation — all major brands ordered via distributors',
+  ]) {
+    if (!c.includes(req)) {
+      errors.push(`dist/llms.txt missing required service copy: "${req}"`);
+    }
+  }
 });
 assertFile('sitemap-index.xml');
 assertFile('sitemap.xml', (c) => {
@@ -188,7 +196,12 @@ const BANNED_COPY_RULES = [
   { id: 'wrong-oil-price', pattern: /(?:\$29\.95|\$30\b[^.]{0,30}\boil\b|\boil\b[^.]{0,30}\$30\b)/i },
   {
     id: 'unverified-promo',
-    pattern: /\b(?:smart\s*tv|raffle|free\s+all\s+bulbs|lowest\s+price|first\s+responder|tractor[- ]trailer)\b/i,
+    pattern: /\b(?:smart\s*tv|raffle|free\s+all\s+bulbs|lowest\s+price|first\s+responder|nurse\s+discount|tractor[- ]trailer)\b/i,
+  },
+  { id: 'retired-75-off-coupon', pattern: /\$75\s+off\b/i },
+  {
+    id: 'unverified-tire-brand-exclusivity',
+    pattern: /\b(?:authorized|exclusive)\s+(?:goodyear|firestone)\b/i,
   },
   { id: 'unverified-rv', pattern: /\bRV\b/ },
   { id: 'unverified-loaner-count', pattern: /\b(?:15|50)\s+(?:free\s+)?loaners?\b/i },
@@ -446,17 +459,47 @@ for (const [page, html] of Object.entries(pageContents)) {
       }
     }
   }
+  if (isAutoBody) {
+    for (const mechanicOnly of [
+      'free standard bulb replacement',
+      'new tire sales',
+    ]) {
+      if (copyText.toLowerCase().includes(mechanicOnly)) {
+        errors.push(`Two-shop isolation violation: "${mechanicOnly}" found on dist/${page}`);
+      }
+    }
+  }
   if (isPolicies) {
-    for (const req of ['3%', 'debit', '12,000', 'customer-supplied', 'https://policies.google.com/technologies/partner-sites', '$375', '$475', 'per axle', '$150', 'drop-off required']) {
-      if (!html.toLowerCase().includes(req.toLowerCase())) {
+    for (const req of [
+      '3%',
+      'debit',
+      '12,000',
+      'customer-supplied',
+      'https://policies.google.com/technologies/partner-sites',
+      '$375',
+      '$475',
+      'per axle',
+      '$150',
+      'drop-off required',
+      'Free Standard Bulb Replacement (standard incandescent/halogen bulbs only; excludes specialty LED/HID assemblies and bumper/housing removal)',
+    ]) {
+      if (!copyText.toLowerCase().includes(req.toLowerCase()) && !html.toLowerCase().includes(req.toLowerCase())) {
         errors.push(`dist/${page} missing required policy disclosure: "${req}"`);
       }
     }
   }
   if (page === 'services/index.html') {
-    for (const req of ['$375', '$475', 'per axle', '$150', 'drop-off required']) {
-      if (!html.toLowerCase().includes(req.toLowerCase())) {
-        errors.push(`dist/${page} missing required service pricing disclosure: "${req}"`);
+    for (const req of [
+      '$375',
+      '$475',
+      'per axle',
+      '$150',
+      'drop-off required',
+      'Free Standard Bulb Replacement (standard incandescent/halogen bulbs only; excludes specialty LED/HID assemblies and bumper/housing removal)',
+      'New Tire Sales & Installation — all major brands ordered via distributors',
+    ]) {
+      if (!copyText.toLowerCase().includes(req.toLowerCase())) {
+        errors.push(`dist/${page} missing required service disclosure: "${req}"`);
       }
     }
   }

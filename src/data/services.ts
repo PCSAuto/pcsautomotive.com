@@ -49,8 +49,14 @@ export const serviceCategories: ServiceCategory[] = [
       {
         name: 'Preventative Inspections & Wiper Blades',
         description:
-          'Multi-point safety inspections, bulbs, and wiper blade installation to keep your daily driver safe in Northeast Ohio weather.',
+          'Multi-point safety inspections and wiper blade installation to keep your daily driver safe in Northeast Ohio weather.',
         highlight: 'Free Inspections',
+      },
+      {
+        name: 'Free Standard Bulb Replacement',
+        description:
+          'Free Standard Bulb Replacement (standard incandescent/halogen bulbs only; excludes specialty LED/HID assemblies and bumper/housing removal) at our 13920 Triskett Rd Mechanic Shop.',
+        highlight: 'Free • Standard Bulbs',
       },
       {
         name: 'Belts, Hoses & Filter Maintenance',
@@ -75,10 +81,10 @@ export const serviceCategories: ServiceCategory[] = [
         highlight: '$375 / $475 Axle',
       },
       {
-        name: 'Tires, Free Air & Free Tire Repair',
+        name: 'New Tire Sales & Installation, Free Air & Free Tire Repair',
         description:
-          'Competitive tire pricing, tire mounting and rotations, complimentary air checks, and FREE flat tire repair (plugging on repairable tread punctures — and if needed, we will even remount the tire on the rim). Because pulling a wheel requires an open bay and our bays stay busy, drop-off is recommended for tire repair.',
-        highlight: 'Free Air & Repair',
+          'New Tire Sales & Installation — all major brands ordered via distributors (new tires only; no used tires), plus tire mounting, balancing, and rotations, FREE air checks, and FREE flat tire repair (plugging on repairable tread punctures — and if needed, we will even remount the tire on the rim). Because pulling a wheel requires an open bay and our bays stay busy, drop-off is recommended.',
+        highlight: 'New Tires • Free Repair',
       },
       {
         name: 'Wheel Alignments — $150',
