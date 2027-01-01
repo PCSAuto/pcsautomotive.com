@@ -53,7 +53,7 @@ function collectCopySurface(html) {
   return `${visible}\n${attrs.join('\n')}`;
 }
 
-// 1. Required routes & static files (17 canonical routes + 404.html)
+// 1. Required routes & static files (18 canonical routes + 404.html)
 const mechanicServicePages = [
   'services/oil-change/index.html',
   'services/brake-repair/index.html',
@@ -67,6 +67,7 @@ const mechanicServicePages = [
 
 const autoBodyServicePages = [
   'auto-body/collision-repair/index.html',
+  'auto-body/box-truck-collision/index.html',
   'auto-body/ohio-right-to-choose-insurance/index.html',
   'auto-body/undercoating/index.html',
   'auto-body/detailing/index.html',
@@ -101,6 +102,7 @@ const pageRouteMap = {
   'services/fleet-commercial/index.html': '/services/fleet-commercial/',
   'auto-body/index.html': '/auto-body/',
   'auto-body/collision-repair/index.html': '/auto-body/collision-repair/',
+  'auto-body/box-truck-collision/index.html': '/auto-body/box-truck-collision/',
   'auto-body/ohio-right-to-choose-insurance/index.html': '/auto-body/ohio-right-to-choose-insurance/',
   'auto-body/undercoating/index.html': '/auto-body/undercoating/',
   'auto-body/detailing/index.html': '/auto-body/detailing/',
@@ -712,8 +714,11 @@ for (const [page, html] of Object.entries(pageContents)) {
         if (!serialized.includes('+1-216-251-3130') || !serialized.includes('+1-216-251-4242')) {
           errors.push(`JSON-LD missing shop phone numbers in dist/${page}`);
         }
-        if (!serialized.includes('pcsauto1@gmail.com')) {
-          errors.push(`JSON-LD missing un-obfuscated email in dist/${page}`);
+        if (!serialized.includes('info@pcsautomotive.com')) {
+          errors.push(`JSON-LD missing un-obfuscated info@pcsautomotive.com email in dist/${page}`);
+        }
+        if (serialized.includes('pcsauto1@gmail.com')) {
+          errors.push(`JSON-LD still contains legacy pcsauto1@gmail.com in dist/${page}`);
         }
         if (!serialized.includes('https://www.facebook.com/PCSAutoCleveland') || !serialized.includes('https://www.instagram.com/pcsautocleveland/')) {
           errors.push(`JSON-LD missing canonical Facebook/Instagram sameAs URLs in dist/${page}`);

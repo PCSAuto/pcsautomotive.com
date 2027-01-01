@@ -19,6 +19,7 @@ const ROUTE_SOURCES = {
   '/services/fleet-commercial/': ['src/pages/services/fleet-commercial.astro', 'src/data/service-pages.ts'],
   '/auto-body/': ['src/pages/auto-body.astro'],
   '/auto-body/collision-repair/': ['src/pages/auto-body/collision-repair.astro', 'src/data/service-pages.ts'],
+  '/auto-body/box-truck-collision/': ['src/pages/auto-body/box-truck-collision.astro', 'src/data/service-pages.ts'],
   '/auto-body/ohio-right-to-choose-insurance/': ['src/pages/auto-body/ohio-right-to-choose-insurance.astro', 'src/data/service-pages.ts'],
   '/auto-body/undercoating/': ['src/pages/auto-body/undercoating.astro', 'src/data/service-pages.ts'],
   '/auto-body/detailing/': ['src/pages/auto-body/detailing.astro', 'src/data/service-pages.ts'],

@@ -2078,8 +2078,171 @@ export const mechanicDedicatedPages: ServiceLandingData[] = [
   fleetCommercialPage,
 ];
 
+export const boxTruckCollisionPage: ServiceLandingData = {
+  slug: 'box-truck-collision',
+  route: '/auto-body/box-truck-collision/',
+  shop: 'autoBody',
+  title: 'Box Truck & Commercial Van Body Repair Cleveland | PCS Auto Body',
+  description:
+    'Commercial box truck & work van collision, body, frame & paint repair at 13801 Triskett Rd, Cleveland 44111 — heavy-duty lift bay & free estimates.',
+  breadcrumbName: 'Box Truck & Commercial Collision',
+  eyebrow: 'PCS Auto Body • 13801 Triskett Rd',
+  dropOffBadge: 'Heavy-Duty Lift Bay • All Commercial Insurance Welcome',
+  h1Prefix: 'Box Truck & Commercial Van ',
+  h1Accent: 'Body & Collision Repair',
+  h1Suffix: ' in Cleveland',
+  heroLead:
+    'A damaged delivery truck or contractor van costs revenue every day it sits off the road. Our 13801 Triskett Rd Auto Body facility houses our heavy-duty lift and spacious collision bays — handling box truck, cargo van, and fleet body, frame, and paint repairs right off I-90 and I-71.',
+  priceCards: [
+    {
+      label: 'Commercial Collision Estimates',
+      price: 'FREE',
+      sublabel: 'Written damage estimates for commercial insurance or fleet self-pay',
+      featured: true,
+    },
+    {
+      label: 'Dedicated Heavy-Duty Bay',
+      price: '13801 Triskett Rd',
+      sublabel: 'Box trucks, step vans & tall work vans (no heavy Class 8 semis)',
+      featured: true,
+    },
+  ],
+  priceFootnote:
+    'Free written commercial collision estimates Mon–Fri 7:30 AM – 5:00 PM at 13801 Triskett Rd. Excludes heavy Class 8 semi-trucks and 53-foot trailers. Ohio sales tax and 3% credit card surcharge apply where applicable (0% surcharge on debit cards, prepaid cards, cash, or insurance checks).',
+  trustPills: [
+    'Heavy-Duty Lift at 13801 Triskett',
+    'Ohio Right to Choose (OAC 3901-1-54)',
+    '4.8★ (160+ Google Reviews)',
+  ],
+  directAnswerHeading: 'Where Can Cleveland Businesses Get Box Truck and Commercial Van Body Repair?',
+  directAnswerBody:
+    'PCS Auto Body Shop at 13801 Triskett Rd, Cleveland, OH 44111 performs collision, body, frame, and paint repair for commercial box trucks, delivery trucks, contractor work vans, and local business fleets. Equipped with our heavy-duty lift and full structural frame shop, we handle cab and front-end damage, bumpers, fenders, doors, cargo-box corner and panel damage, and color-matched refinishing — working directly with all major commercial auto insurance carriers. Call (216) 251-4242 Mon–Fri 7:30 AM – 5:00 PM.',
+  summaryRows: [
+    { label: 'Commercial Vehicles Repaired', value: 'Box trucks, cube vans, cargo vans, contractor vans & fleet trucks' },
+    { label: 'Facility Advantage', value: 'Heavy-duty lift & full structural frame shop at 13801 Triskett Rd' },
+    { label: 'Not Serviced', value: 'Heavy Class 8 semi-trucks and 53-foot commercial trailers' },
+    { label: 'Insurance & Self-Pay', value: 'All commercial carriers welcome (Ohio OAC 3901-1-54 & SB 306)' },
+    { label: 'Location & Direct Phone', value: '13801 Triskett Rd, Cleveland 44111 • (216) 251-4242' },
+    { label: 'Mechanical Partner Across St.', value: '13920 Triskett Rd handles box-truck mechanical work too' },
+  ],
+  featuresEyebrow: 'Built for Greater Cleveland Delivery & Trade Fleets',
+  featuresHeading: 'Box Truck, Work Van & Commercial Collision Capabilities',
+  featuresIntro:
+    'Most passenger-car body shops turn tall commercial vans and box trucks away at the door. Our 13801 Triskett Rd body shop has the bay clearance, heavy-duty lift, and structural tools to get your fleet back to work.',
+  features: [
+    {
+      title: 'Cab, Bumper, Fender & Front-End Collision Repair',
+      description:
+        'Repair and replace damaged commercial truck cabs, hoods, steel or composite bumpers, fenders, grilles, headlights, mirrors, and side steps to restore safe fleet operation.',
+      badge: 'Box Trucks & Vans',
+    },
+    {
+      title: 'Cargo Box Corners, Panels & Door Damage',
+      description:
+        'Low-clearance bridge scrapes, loading-dock corner impacts, side panel dents, and damaged rear or cab doors inspected and restored cleanly so weather stays out of your cargo.',
+      badge: 'Dock & Clearance Hits',
+    },
+    {
+      title: 'Heavy-Duty Lift & Structural Frame Straightening',
+      description:
+        'Our 13801 Triskett Rd building houses our heavy-duty lift alongside our in-house structural frame shop, letting technicians inspect and repair heavier commercial chassis accurately.',
+      badge: 'Heavy-Duty Lift',
+    },
+    {
+      title: 'Commercial Paint Matching & Refinishing',
+      description:
+        'Clean factory-white and fleet-color refinishing, panel blending, and clear-coat work so your company trucks stay sharp and professional on Cleveland customer calls.',
+    },
+    {
+      title: 'Commercial Insurance & Direct Adjuster Work',
+      description:
+        'We coordinate written estimates, photo supplements, and approvals directly with all major commercial auto insurers — following Ohio Right to Choose (OAC 3901-1-54) and Ohio SB 306 (R.C. 1345.82).',
+      badge: 'Free Estimates',
+    },
+    {
+      title: 'Mechanical Support Right Across Triskett Road',
+      description:
+        'If a collision also bent suspension, exhaust, or mechanical components on your box truck or work van, our 13920 Triskett Rd Mechanic Shop is right across the street.',
+    },
+  ],
+  termsHeading: 'Commercial Collision Estimates, Scope & Undrivable Truck Drop-Off',
+  termsParagraphs: [
+    'All commercial box truck and work van collision estimates are free at 13801 Triskett Rd Monday through Friday, 7:30 AM – 5:00 PM. Call (216) 251-4242 ahead of bringing in a tall box truck so our team can confirm dimensions and bay clearance. We do not perform collision repair on heavy Class 8 semi-trucks or 53-foot commercial trailers.',
+    'Consistent with Ohio law (OAC 3901-1-54, ORC § 2913.47, and Ohio SB 306 / R.C. 1345.82), you choose your licensed collision shop, we bill transparently at standard shop rates without requiring Assignments of Benefits or Powers of Attorney, and we coordinate directly with your commercial carrier. If your vehicle is not drivable, have your preferred commercial tow provider deliver it to 13801 Triskett Rd during business hours and call ahead.',
+  ],
+  relatedHeading: 'Other Services at PCS Auto Body (13801 Triskett Rd)',
+  relatedLinks: [
+    {
+      title: 'Collision Repair & Frame Shop',
+      subtitle: 'Passenger cars, SUVs & pickup trucks — in-house frame shop & paint.',
+      href: '/auto-body/collision-repair/',
+    },
+    {
+      title: 'Ohio Right to Choose & Insurance Guide',
+      subtitle: 'Plain-English OAC 3901-1-54, parts disclosure & SB 306 claim rights.',
+      href: '/auto-body/ohio-right-to-choose-insurance/',
+    },
+    {
+      title: 'Ohio Road-Salt Undercoating ($800+ Cars)',
+      subtitle: 'Shield frames and rockers from harsh Northeast Ohio salt.',
+      href: '/auto-body/undercoating/',
+    },
+    {
+      title: 'Inside & Outside Detailing (From $250)',
+      subtitle: 'Full interior & exterior clean for cars ($250+) and trucks/SUVs ($350–$500).',
+      href: '/auto-body/detailing/',
+    },
+  ],
+  faqHeading: 'Box Truck & Commercial Body Repair FAQs — Cleveland, OH 44111',
+  faqs: [
+    {
+      question: 'What commercial vehicles can PCS Auto Body repair at 13801 Triskett Rd?',
+      answer:
+        'Our 13801 Triskett Rd facility (which houses our heavy-duty lift and structural frame bays) handles collision, body, frame, and paint repairs for commercial box trucks, cube vans, cargo and contractor vans, pickup fleets, and wheelchair-accessible transport vans. We do not service heavy Class 8 semi-trucks or 53-foot trailers.',
+    },
+    {
+      question: 'Can you repair loading-dock corner hits, box panels, and cab damage on box trucks?',
+      answer:
+        'Yes. We inspect and repair front-end collisions, damaged bumpers, fenders, hoods, mirrors, doors, and common cargo-box corner and panel impacts. Call (216) 251-4242 with your truck dimensions to arrange a free written estimate.',
+    },
+    {
+      question: 'Do you work with commercial auto insurance carriers and fleet self-pay accounts?',
+      answer:
+        'Yes. We coordinate estimates, photo documentation, and supplements directly with all major commercial insurance carriers under Ohio Right to Choose (OAC 3901-1-54) and also write upfront estimates for fleet self-pay repairs.',
+    },
+    {
+      question: 'Should I call ahead before bringing a box truck for a free estimate?',
+      answer:
+        'Yes. Calling (216) 251-4242 Monday through Friday, 7:30 AM – 5:00 PM lets our 13801 Triskett Rd team confirm your box height/length and schedule bay access promptly so your driver is not kept waiting.',
+    },
+    {
+      question: 'What if my box truck needs mechanical repair in addition to body work?',
+      answer:
+        'PCS Automotive operates our dedicated Mechanic Shop right across the street at 13920 Triskett Rd ((216) 251-3130), handling mechanical fleet maintenance, brakes, tires, suspension, and exhaust for work vans and box trucks.',
+    },
+  ],
+  schemaService: {
+    name: 'Box Truck & Commercial Van Collision, Frame & Paint Repair',
+    serviceType: 'Commercial Auto Body and Collision Repair',
+    description:
+      'Commercial box truck, cube van, work van, and business fleet collision, body, structural frame, and paint repair at PCS Auto Body Shop, 13801 Triskett Rd, Cleveland, OH 44111 (heavy-duty lift bay; excludes heavy Class 8 semi-trucks).',
+    shop: 'autoBody',
+    offers: [
+      {
+        '@type': 'Offer',
+        name: 'Free Commercial Box Truck & Van Collision Estimate',
+        price: '0.00',
+        priceCurrency: 'USD',
+        description:
+          'Free written collision estimates for commercial box trucks, work vans, and fleet vehicles at 13801 Triskett Rd Mon–Fri 7:30 AM – 5:00 PM.',
+      },
+    ],
+  },
+};
+
 export const autoBodyDedicatedPages: ServiceLandingData[] = [
   collisionRepairPage,
+  boxTruckCollisionPage,
   undercoatingPage,
   detailingPage,
   ohioRightToChoosePage,
