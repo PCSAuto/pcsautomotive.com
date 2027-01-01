@@ -340,7 +340,8 @@ for (const [page, html] of Object.entries(pageContents)) {
   }
   if (
     !html.includes('AW-18653030783/pdCmCKvo6dQdEP_Sur5F') ||
-    !html.includes('AW-18653030783/KjhjCK7o6dQdEP_Sur5F')
+    !html.includes('AW-18653030783/KjhjCK7o6dQdEP_Sur5F') ||
+    !html.includes('AW-18653030783/dY7pCP_tkNodEP_Sur5F')
   ) {
     errors.push(`Missing Google Ads conversion labels in dist/${page}`);
   }
