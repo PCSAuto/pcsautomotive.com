@@ -15,6 +15,7 @@ import {
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HeroSlideshow from '@/components/HeroSlideshow.astro';
 import OpenStatusBadge from '@/components/OpenStatusBadge.astro';
+import AfterHoursBar from '@/components/AfterHoursBar.astro';
 import GalleryGrid from '@/components/GalleryGrid.astro';
 import LocationsSection from '@/components/LocationsSection.astro';
 import business from '@/data/business.json';
@@ -106,6 +107,8 @@ const heroPreloadImage = heroSlide0Webp
               </span>
             </a>
           </div>
+
+          <AfterHoursBar shop="both" />
 
           <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm text-gray-300">
             <a

@@ -53,17 +53,21 @@ function collectCopySurface(html) {
   return `${visible}\n${attrs.join('\n')}`;
 }
 
-// 1. Required routes & static files (13 canonical routes + 404.html)
+// 1. Required routes & static files (17 canonical routes + 404.html)
 const mechanicServicePages = [
   'services/oil-change/index.html',
   'services/brake-repair/index.html',
   'services/muffler-exhaust/index.html',
   'services/wheel-alignment/index.html',
   'services/tires/index.html',
+  'services/check-engine-diagnostics/index.html',
+  'services/steering-suspension/index.html',
+  'services/fleet-commercial/index.html',
 ];
 
 const autoBodyServicePages = [
   'auto-body/collision-repair/index.html',
+  'auto-body/ohio-right-to-choose-insurance/index.html',
   'auto-body/undercoating/index.html',
   'auto-body/detailing/index.html',
 ];
@@ -92,8 +96,12 @@ const pageRouteMap = {
   'services/muffler-exhaust/index.html': '/services/muffler-exhaust/',
   'services/wheel-alignment/index.html': '/services/wheel-alignment/',
   'services/tires/index.html': '/services/tires/',
+  'services/check-engine-diagnostics/index.html': '/services/check-engine-diagnostics/',
+  'services/steering-suspension/index.html': '/services/steering-suspension/',
+  'services/fleet-commercial/index.html': '/services/fleet-commercial/',
   'auto-body/index.html': '/auto-body/',
   'auto-body/collision-repair/index.html': '/auto-body/collision-repair/',
+  'auto-body/ohio-right-to-choose-insurance/index.html': '/auto-body/ohio-right-to-choose-insurance/',
   'auto-body/undercoating/index.html': '/auto-body/undercoating/',
   'auto-body/detailing/index.html': '/auto-body/detailing/',
   'financing/index.html': '/financing/',
@@ -380,10 +388,13 @@ for (const [page, html] of Object.entries(pageContents)) {
     errors.push(`dist/${page} contains ${emptySrcMatches.length} <img> tag(s) with empty src=""`);
   }
 
-  // Mobile CRO checks: OpenStatusBadge + context-aware 2-col MobileActionBar with query_place_id
+  // Mobile CRO checks: OpenStatusBadge + AfterHoursBar (#56 zero-form) + context-aware 2-col MobileActionBar
   if (!is404) {
     if (!html.includes('data-pcs-open-status')) {
       errors.push(`dist/${page} missing fixed-height OpenStatusBadge (data-pcs-open-status)`);
+    }
+    if ((page === 'index.html' || page === 'services/index.html' || page === 'auto-body/index.html' || isDedicatedService) && !html.includes('data-pcs-after-hours-bar')) {
+      errors.push(`dist/${page} missing zero-form AfterHoursBar (data-pcs-after-hours-bar)`);
     }
   }
   const stickyBarMatch = html.match(

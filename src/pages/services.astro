@@ -15,6 +15,7 @@ import {
 } from '@lucide/astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import OpenStatusBadge from '@/components/OpenStatusBadge.astro';
+import AfterHoursBar from '@/components/AfterHoursBar.astro';
 import LocationsSection from '@/components/LocationsSection.astro';
 import business from '@/data/business.json';
 import { serviceCategories, servicesFaqs } from '@/data/services';
@@ -54,6 +55,24 @@ const dedicatedGuides = [
     badge: 'Free Air & Plugs',
     detail: 'All major new tire brands via distributors + free flat repair.',
     href: '/services/tires/',
+  },
+  {
+    title: 'Check-Engine Diagnostics',
+    badge: 'FREE Code Scan',
+    detail: 'Free initial check-engine scan & honest root-cause inspection.',
+    href: '/services/check-engine-diagnostics/',
+  },
+  {
+    title: 'Steering & Suspension',
+    badge: 'Shocks & Struts',
+    detail: 'Struts, tie rods, ball joints, control arms, CV axles & bearings.',
+    href: '/services/steering-suspension/',
+  },
+  {
+    title: 'Commercial Fleets',
+    badge: 'Vans & Box Trucks',
+    detail: 'Work vans, box trucks & wheelchair-lift mobility vehicles.',
+    href: '/services/fleet-commercial/',
   },
 ];
 ---
@@ -127,6 +146,8 @@ const dedicatedGuides = [
             <span>{business.hours.summary}</span>
           </span>
         </div>
+
+        <AfterHoursBar shop="autoRepair" />
       </div>
     </div>
     <div class="pcs-pinstripe" aria-hidden="true"></div>
@@ -149,7 +170,7 @@ const dedicatedGuides = [
         </p>
       </div>
 
-      <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {dedicatedGuides.map((guide) => (
           <a
             href={guide.href}

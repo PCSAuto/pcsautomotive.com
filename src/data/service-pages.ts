@@ -1018,6 +1018,11 @@ export const collisionRepairPage: ServiceLandingData = {
   relatedHeading: 'Other Services at PCS Auto Body (13801 Triskett Rd)',
   relatedLinks: [
     {
+      title: 'Ohio Right to Choose & Insurance Guide',
+      subtitle: 'Plain-English OAC 3901-1-54, parts disclosure & SB 306 claim rights.',
+      href: '/auto-body/ohio-right-to-choose-insurance/',
+    },
+    {
       title: 'Ohio Road-Salt Undercoating ($800+ Cars)',
       subtitle: 'Shield frames, rockers & brake lines from harsh Northeast Ohio salt.',
       href: '/auto-body/undercoating/',
@@ -1419,16 +1424,663 @@ export const detailingPage: ServiceLandingData = {
   },
 };
 
+export const checkEngineDiagnosticsPage: ServiceLandingData = {
+  slug: 'check-engine-diagnostics',
+  route: '/services/check-engine-diagnostics/',
+  shop: 'autoRepair',
+  title: 'Free Check-Engine Diagnostics Cleveland OH | PCS Automotive',
+  description:
+    'Free check-engine code scanning & initial diagnostics at 13920 Triskett Rd, Cleveland 44111. Upfront quotes on extended testing, 12-mo/12k-mi warranty.',
+  breadcrumbName: 'Check-Engine Diagnostics',
+  eyebrow: 'Mechanic Shop • 13920 Triskett Rd',
+  dropOffBadge: 'Walk-ins limited — drop-off recommended',
+  h1Prefix: 'Free Check-Engine Diagnostics in ',
+  h1Accent: 'Cleveland, OH (West Park 44111)',
+  heroLead:
+    'Warning light on your dash? Get free check-engine code scanning and an honest initial inspection from seasoned mechanics at 13920 Triskett Rd — not a parts-store printout that leaves you guessing which part to replace.',
+  priceCards: [
+    {
+      label: 'Check-Engine Scan & Initial Inspection',
+      price: 'FREE',
+      sublabel: 'Initial OBD-II fault scan & inspection • No obligation',
+      featured: true,
+    },
+    {
+      label: 'Extended Electrical or Teardown Testing',
+      price: 'Quoted Upfront',
+      sublabel: 'Only if deeper circuit/teardown testing is needed (OAC 109:4-3-13)',
+      featured: true,
+    },
+  ],
+  priceFootnote:
+    'Initial check-engine code scanning and inspections are free at 13920 Triskett Rd. Extended electrical or teardown diagnostics, if needed, are quoted in advance before work begins. Qualifying repairs carry our 12-month / 12,000-mile warranty.',
+  trustPills: [
+    'Family-Owned Since 1990',
+    '12-Mo / 12k-Mi Warranty',
+    '4.5★ (289 Google Reviews)',
+  ],
+  directAnswerHeading: 'Where Can I Get Free Check-Engine Light Diagnostics in Cleveland?',
+  directAnswerBody:
+    'At PCS Automotive (13920 Triskett Rd, Cleveland, OH 44111), initial check-engine code scanning and visual inspections are free Monday through Friday, 7:30 AM – 5:00 PM. Our experienced technicians read fault codes, inspect obvious mechanical or vacuum issues, and give you a clear repair plan — and if extended electrical troubleshooting or component teardown is required, we quote that upfront before doing any billable work. Call (216) 251-3130 to coordinate drop-off.',
+  summaryRows: [
+    { label: 'Initial Code Scan', value: 'FREE check-engine code scan & initial visual inspection' },
+    { label: 'Extended Diagnostics', value: 'Electrical or teardown testing quoted upfront in advance' },
+    { label: 'Common Fault Codes', value: 'Misfires, O2 sensors, P0420 catalytic, EVAP, battery & ABS' },
+    { label: 'Location & Direct Phone', value: '13920 Triskett Rd, Cleveland 44111 • (216) 251-3130' },
+    { label: 'Warranty Coverage', value: '12-Month / 12,000-Mile parts & labor on qualifying repairs' },
+    { label: 'Loaners & Financing', value: 'Free loaner cars* & 13920 Snap Loan financing (0% CC fee)' },
+  ],
+  featuresEyebrow: 'Root-Cause Troubleshooting — Not Parts Guessing',
+  featuresHeading: 'What We Diagnose Behind Your Check-Engine & Warning Lights',
+  featuresIntro:
+    'A trouble code points to a circuit or system — not always a single bad sensor. Pinpointing the real root cause first saves you from paying twice for parts you never needed.',
+  features: [
+    {
+      title: 'Free OBD-II Check-Engine Code Scan',
+      description:
+        'We pull active and pending trouble codes on domestic and import vehicles and walk you through what the code means in plain English before any paid work begins.',
+      badge: 'Free Scan',
+    },
+    {
+      title: 'Engine Misfire, Coil & Spark Plug Faults',
+      description:
+        'Rough idle, hesitation, or flashing check-engine light (P0300–P0308)? We trace ignition coils, spark plugs, fuel injectors, and vacuum leaks accurately so you do not damage your catalytic converter.',
+    },
+    {
+      title: 'O2 Sensor, P0420 & Emissions Troubleshooting',
+      description:
+        'Before spending money on a new converter, we check for Cleveland road-salt exhaust leaks, faulty oxygen sensors, and exhaust efficiency faults so you fix the real problem.',
+      badge: 'Emissions Ready',
+    },
+    {
+      title: 'EVAP Leaks, Sensors & Cooling System Codes',
+      description:
+        'Loose gas-cap seals, purge valves, thermostat codes, and mass airflow sensor issues diagnosed cleanly to restore fuel economy and pass Ohio E-Check readiness.',
+    },
+    {
+      title: 'Battery, Alternator & Charging Diagnostics',
+      description:
+        'Dashboard battery light or slow cold-morning cranking in Cleveland winters? We load-test batteries, starters, and alternators to keep you from getting stranded.',
+    },
+    {
+      title: 'Upfront Quotes & Free Loaner Vehicles*',
+      description:
+        'Extended electrical or teardown diagnostics and all repair work are quoted upfront under Ohio OAC 109:4-3-13, with first-come, first-served free loaner cars* available while repairs are completed.',
+      badge: 'Free Loaners*',
+    },
+  ],
+  termsHeading: 'Free Scan Scope, Extended Diagnostics & Ohio Repair Rights',
+  termsParagraphs: [
+    'At 13920 Triskett Rd, initial check-engine code scanning and visual inspections are free with no obligation. When a complex intermittent fault, wiring-harness short, or internal engine issue requires extended electrical troubleshooting or component teardown, our team provides an upfront estimate and gets your approval first under Ohio Motor Vehicle Repairs Rule OAC 109:4-3-13.',
+    'Qualifying mechanical repairs using PCS-supplied parts are backed by our 12-month / 12,000-mile parts and labor warranty. All repair totals exclude applicable Ohio sales tax and a 3% credit card surcharge (0% surcharge on debit cards, prepaid cards, cash, or Snap Loan financing invoices for qualifying $300+ repairs). Walk-ins are limited — drop-off is recommended.',
+  ],
+  relatedHeading: 'Other Mechanic Services at 13920 Triskett Rd',
+  relatedLinks: [
+    {
+      title: 'Muffler & Exhaust Repair',
+      subtitle: 'Fix exhaust leaks, rusted pipes, flex pipes & catalytic converter faults.',
+      href: '/services/muffler-exhaust/',
+    },
+    {
+      title: 'Steering & Suspension Repair',
+      subtitle: 'Shocks, struts, tie rods, ball joints, control arms & CV axles.',
+      href: '/services/steering-suspension/',
+    },
+    {
+      title: 'Brake Pads & Rotors ($375 / $475)',
+      subtitle: 'Front or rear disc brake replacement with 12-mo/12k-mi warranty.',
+      href: '/services/brake-repair/',
+    },
+    {
+      title: 'Oil Changes ($50 / $75)',
+      subtitle: 'Standard $50 and Full Synthetic $75 up to 5 quarts (+$10/qt over 5).',
+      href: '/services/oil-change/',
+    },
+  ],
+  faqHeading: 'Check-Engine Diagnostics FAQs — Cleveland, OH 44111',
+  faqs: [
+    {
+      question: 'Is check-engine light scanning really free at PCS Automotive?',
+      answer:
+        'Yes. Initial check-engine code scanning and basic visual inspections are free at our 13920 Triskett Rd Mechanic Shop. If a difficult electrical, wiring, or internal issue requires extended teardown or circuit testing, we always quote that clearly in advance before doing any billable work.',
+    },
+    {
+      question: 'Why bring my check-engine light to a mechanic instead of an auto parts store?',
+      answer:
+        'Parts stores hand you a generic code number aimed at selling parts over the counter, which often leads to replacing a good sensor while the real fault (like a vacuum or exhaust leak) stays broken. Our Cleveland mechanics interpret codes in context and inspect the vehicle properly so you only pay for the right repair.',
+    },
+    {
+      question: 'Is it safe to drive with a steady vs. flashing check-engine light?',
+      answer:
+        'A steady check-engine light should be scanned promptly before fuel economy drops or secondary wear builds up. A flashing check-engine light usually signals an active engine misfire that can quickly overheat and damage your catalytic converter — avoid heavy driving and call (216) 251-3130 right away.',
+    },
+    {
+      question: 'Do I need to drop off my car for diagnostics and repairs?',
+      answer:
+        'Because our bays stay busy with full mechanical work, walk-ins are limited and weekday drop-off is recommended. Call (216) 251-3130 Monday through Friday, 7:30 AM – 5:00 PM so we can coordinate a quick scan or drop-off time.',
+    },
+    {
+      question: 'Are diagnostic repairs covered by your warranty and eligible for loaners or financing?',
+      answer:
+        'Yes. Qualifying repairs carry our 12-month / 12,000-mile parts and labor warranty, free loaner vehicles* are available first-come, first-served while your vehicle is in our shop (full-coverage insurance covering loaner use required; no smoking/vaping; prompt return), and qualifying $300+ invoices at 13920 Triskett Rd are eligible for Snap Loan financing with 0% credit card surcharge.',
+    },
+  ],
+  schemaService: {
+    name: 'Free Check-Engine Diagnostics & Warning Light Inspection',
+    serviceType: 'Automotive Diagnostics',
+    description:
+      'Free check-engine code scanning and initial inspections at 13920 Triskett Rd, Cleveland, OH 44111; extended electrical or teardown diagnostics quoted upfront before work begins.',
+    shop: 'autoRepair',
+    offers: [
+      {
+        '@type': 'Offer',
+        name: 'Free Check-Engine Code Scan & Initial Inspection',
+        price: '0.00',
+        priceCurrency: 'USD',
+        description:
+          'Free initial OBD-II check-engine code scanning and visual inspection; extended electrical or teardown diagnostics quoted upfront.',
+      },
+    ],
+  },
+};
+
+export const steeringSuspensionPage: ServiceLandingData = {
+  slug: 'steering-suspension',
+  route: '/services/steering-suspension/',
+  shop: 'autoRepair',
+  title: 'Steering & Suspension Repair Cleveland OH | PCS Automotive',
+  description:
+    'Shocks, struts, tie rods, ball joints, control arms, CV axles & wheel bearings at 13920 Triskett Rd, Cleveland 44111. Pair with a $150 wheel alignment.',
+  breadcrumbName: 'Steering & Suspension',
+  eyebrow: 'Mechanic Shop • 13920 Triskett Rd',
+  dropOffBadge: 'Walk-ins limited — drop-off recommended',
+  h1Prefix: 'Steering & Suspension Repair in ',
+  h1Accent: 'Cleveland, OH (West Park 44111)',
+  heroLead:
+    'Clunking over West Side potholes, wandering steering, humming wheel bearings, or bouncing struts? Our 13920 Triskett Rd mechanics inspect and repair shocks, struts, tie rods, ball joints, control arms, CV axles, and hub bearings — and handle your $150 wheel alignment under the same roof.',
+  priceCards: [
+    {
+      label: 'Front-End & Suspension Inspection',
+      price: 'Upfront Quote',
+      sublabel: 'Honest lift check of worn joints, bushings, struts & bearings',
+      featured: true,
+    },
+    {
+      label: 'Pair With Wheel Alignment',
+      price: '$150 Alignment',
+      sublabel: 'Most cars, SUVs & light trucks • Drop-off required Mon–Fri',
+      featured: true,
+    },
+  ],
+  priceFootnote:
+    'Steering & suspension repairs quoted upfront after lift inspection (Ohio OAC 109:4-3-13). $150 wheel alignment applies to most cars, SUVs & light trucks (drop-off required; excludes HD/lifted vehicles & ADAS calibration). Tax & 3% CC fee extra (0% debit/cash/Snap Loan).',
+  trustPills: [
+    'Family-Owned Since 1990',
+    '12-Mo / 12k-Mi Warranty',
+    '4.5★ (289 Google Reviews)',
+  ],
+  directAnswerHeading: 'What Causes Clunking, Vibrations, or Loose Steering on Cleveland Roads?',
+  directAnswerBody:
+    'Deep Northeast Ohio potholes and winter road salt wear out struts, shock absorbers, sway-bar links, ball joints, control arm bushings, tie rod ends, CV axles, and wheel hub bearings fast. At PCS Automotive (13920 Triskett Rd, Cleveland, OH 44111), we inspect your front and rear suspension on the lift, show you exactly what is loose or unsafe, quote repairs upfront under Ohio OAC 109:4-3-13, and back qualifying work with a 12-month / 12,000-mile warranty. Call (216) 251-3130.',
+  summaryRows: [
+    { label: 'Core Suspension Work', value: 'Shocks, struts, coil springs, sway-bar links & control arms' },
+    { label: 'Steering & Drivetrain', value: 'Tie rod ends, ball joints, rack & pinion, CV axles & hub bearings' },
+    { label: 'Post-Repair Alignment', value: '$150 wheel alignment (most cars/SUVs/light trucks; drop-off req.)' },
+    { label: 'Location & Direct Phone', value: '13920 Triskett Rd, Cleveland 44111 • (216) 251-3130' },
+    { label: 'Warranty Coverage', value: '12-Month / 12,000-Mile parts & labor (PCS-supplied parts)' },
+    { label: 'Loaners & Financing', value: 'Free loaner cars* & 13920 Snap Loan financing (0% CC fee)' },
+  ],
+  featuresEyebrow: 'Built for Cleveland Potholes & Winter Salt',
+  featuresHeading: 'Complete Front-End, Ride-Control & Drivetrain Wear Repair',
+  featuresIntro:
+    'Worn steering and suspension parts ruin brand-new tires, lengthen stopping distances, and turn highway lane changes unpredictable. We restore tight, predictable handling cleanly.',
+  features: [
+    {
+      title: 'Shocks, Struts & Coil Springs',
+      description:
+        'Stop excessive bouncing, nose-diving under braking, leaking strut oil, and snapped salt-rusted coil springs with properly matched ride-control assemblies.',
+      badge: 'Ride Control',
+    },
+    {
+      title: 'Tie Rods, Ball Joints & Control Arms',
+      description:
+        'Eliminate steering play, front-end clunks over bumps, and premature inside tire wear by replacing loose ball joints, inner/outer tie rod ends, and cracked control arm bushings.',
+      badge: 'Safety Critical',
+    },
+    {
+      title: 'Wheel Hub Bearings & CV Axles',
+      description:
+        'Roaring or humming that gets louder with speed often points to a failing hub bearing, while clicking on sharp turns points to a torn CV axle boot. We pinpoint the exact wheel and fix it right.',
+      badge: 'Noise & Vibration',
+    },
+    {
+      title: 'Sway Bar Links & Bushings',
+      description:
+        'Rattling over rough West Park and Lakewood side streets is frequently caused by broken sway-bar end links or worn bushings — inspected and repaired without unnecessary upsells.',
+    },
+    {
+      title: 'In-House $150 Wheel Alignment',
+      description:
+        'After replacing tie rods, struts, or control arms, we complete your $150 wheel alignment (drop-off required; most cars, SUVs & light trucks) right in the same shop.',
+      badge: '$150 Drop-Off',
+    },
+    {
+      title: 'Free Loaners*, Warranty & 13920 Financing',
+      description:
+        'Qualifying suspension repairs carry our 12-month / 12,000-mile warranty, first-come, first-served free loaner vehicles*, and optional Snap Loan financing ($300+ invoices, 0% CC surcharge).',
+      badge: '12-Mo / 12k-Mi',
+    },
+  ],
+  termsHeading: 'Suspension Inspection, Estimates, Alignment & Payment Terms',
+  termsParagraphs: [
+    'Every steering and suspension job begins with a hands-on lift inspection and an upfront estimate under Ohio OAC 109:4-3-13 so you approve exact costs before work begins. Many steering and strut replacements require a follow-up wheel alignment so your tires wear evenly.',
+    'Standard wheel alignments are $150 for most passenger cars, SUVs, and light-duty trucks (drop-off required; excludes 3/4-ton+/heavy-duty or lifted/modified suspensions, specialty shim kits, severely seized adjusters/camber bolts, and ADAS steering-angle recalibration, which are quoted separately). Qualifying repairs carry our 12-month / 12,000-mile warranty. Prices exclude Ohio sales tax and a 3% credit card surcharge (0% debit, prepaid, cash, or Snap Loan invoices).',
+  ],
+  relatedHeading: 'Related Mechanical Services at 13920 Triskett Rd',
+  relatedLinks: [
+    {
+      title: 'Wheel Alignments ($150)',
+      subtitle: 'Precision drop-off alignment after pothole hits or front-end repairs.',
+      href: '/services/wheel-alignment/',
+    },
+    {
+      title: 'Brake Pads & Rotors ($375 / $475)',
+      subtitle: 'Front or rear disc brake replacement with 12-mo/12k-mi warranty.',
+      href: '/services/brake-repair/',
+    },
+    {
+      title: 'New Tires & Free Flat Repair',
+      subtitle: 'All major new tire brands via distributors + free flat tire plugs.',
+      href: '/services/tires/',
+    },
+    {
+      title: 'Free Check-Engine Diagnostics',
+      subtitle: 'Free initial check-engine code scan & honest root-cause inspection.',
+      href: '/services/check-engine-diagnostics/',
+    },
+  ],
+  faqHeading: 'Steering & Suspension FAQs — Cleveland, OH 44111',
+  faqs: [
+    {
+      question: 'What are the most common signs my car needs steering or suspension repair?',
+      answer:
+        'Watch for clunking or rattling over bumps, a steering wheel that feels loose or pulls to one side, uneven or cupped tire tread wear, humming or roaring that grows louder at highway speed (wheel bearing), clicking on tight turns (CV axle), or excessive bouncing after hitting potholes.',
+    },
+    {
+      question: 'Do I need a wheel alignment after replacing struts, tie rods, or control arms?',
+      answer:
+        'In most cases, yes. Replacing steering or suspension components changes wheel geometry, and driving without an alignment can scrub out good tires within a few thousand miles. We handle both the repair and your $150 drop-off wheel alignment (most cars, SUVs & light trucks) at 13920 Triskett Rd.',
+    },
+    {
+      question: 'Can you inspect my front end after hitting a hard Cleveland pothole?',
+      answer:
+        'Yes. A hard pothole strike can bend a strut, crack a wheel bearing, damage a tie rod or ball joint, or knock alignment out of spec. Call (216) 251-3130 Mon–Fri 7:30 AM – 5:00 PM to arrange a drop-off inspection before the damage ruins your tires.',
+    },
+    {
+      question: 'Are shocks, struts, and suspension repairs covered by your warranty?',
+      answer:
+        'Yes. Qualifying steering, suspension, CV axle, and hub bearing repairs using PCS-supplied parts are covered by our 12-month / 12,000-mile parts and labor warranty (whichever comes first).',
+    },
+    {
+      question: 'Are free loaner cars or financing available for larger suspension jobs?',
+      answer:
+        'Yes. Free loaner vehicles are available first-come, first-served while your vehicle is in our bays (active full-coverage insurance covering loaner use required; no smoking/vaping; prompt return when ready), and qualifying $300+ mechanical invoices at 13920 Triskett Rd are eligible for Snap Loan financing with 0% credit card surcharge.',
+    },
+  ],
+  schemaService: {
+    name: 'Steering, Suspension, Shocks, Struts, CV Axles & Hub Bearings Repair',
+    serviceType: 'Suspension and Steering Repair',
+    description:
+      'Complete steering and suspension repair at 13920 Triskett Rd, Cleveland, OH 44111: shocks, struts, tie rods, ball joints, control arms, CV axles, wheel hub bearings, and $150 drop-off wheel alignments.',
+    shop: 'autoRepair',
+    offers: [
+      {
+        '@type': 'Offer',
+        name: 'Steering & Suspension Inspection and Repair',
+        description:
+          'Upfront written estimates under Ohio OAC 109:4-3-13 for shocks, struts, tie rods, ball joints, control arms, CV axles & wheel bearings with 12-month / 12,000-mile warranty.',
+      },
+    ],
+  },
+};
+
+export const fleetCommercialPage: ServiceLandingData = {
+  slug: 'fleet-commercial',
+  route: '/services/fleet-commercial/',
+  shop: 'autoRepair',
+  title: 'Fleet, Box Truck & Mobility Van Repair Cleveland | PCS',
+  description:
+    'Commercial fleet, box truck, work van & wheelchair-lift vehicle repair at 13920 Triskett Rd, Cleveland 44111. Upfront estimates & weekday drop-off.',
+  breadcrumbName: 'Commercial Fleets & Mobility Vans',
+  eyebrow: 'Mechanic Shop • 13920 Triskett Rd',
+  dropOffBadge: 'Commercial Drop-Off • Mon–Fri 7:30 AM – 5:00 PM',
+  h1Prefix: 'Commercial Fleet, ',
+  h1Accent: 'Box Truck & Wheelchair-Lift Van Repair',
+  h1Suffix: ' in Cleveland',
+  heroLead:
+    'Downtime costs your business money and disrupts essential passenger transport. Our staffed mechanical bays at 13920 Triskett Rd maintain local work vans, box trucks, business fleets, and wheelchair-lift mobility vehicles across Cleveland’s West Side.',
+  priceCards: [
+    {
+      label: 'Commercial & Fleet Diagnostics',
+      price: 'Upfront Quotes',
+      sublabel: 'Clear written estimates before work begins (Ohio OAC 109:4-3-13)',
+      featured: true,
+    },
+    {
+      label: 'Commercial Scope at 13920 Triskett Rd',
+      price: 'Vans & Box Trucks',
+      sublabel: 'Work vans, box trucks & mobility vehicles (no heavy semis/motorhomes)',
+      featured: true,
+    },
+  ],
+  priceFootnote:
+    'Commercial, 3/4-ton+, heavy-duty, box truck, and wheelchair-lift mechanical services are quoted upfront separately from standard passenger-car rates. We do not service heavy semi-trucks or motorhomes. Tax & 3% CC fee extra (0% debit/cash).',
+  trustPills: [
+    'Family-Owned Since 1990',
+    '12-Mo / 12k-Mi Warranty',
+    'West Park / I-90 & I-71 Access',
+  ],
+  directAnswerHeading: 'What Commercial Fleet and Mobility Vehicles Does PCS Automotive Service?',
+  directAnswerBody:
+    'At 13920 Triskett Rd in Cleveland, OH 44111 — right off I-90, I-71, and West 140th Street — PCS Automotive performs mechanical maintenance and repair for local business fleets, cargo and contractor work vans, box trucks, and wheelchair-lift / medical transport vehicles. We handle preventative maintenance, brakes, suspension, exhaust, tires, batteries, cooling, A/C, and diagnostics with clear upfront estimates. Note: we do not service heavy semi-trucks or motorhomes. Call (216) 251-3130.',
+  summaryRows: [
+    { label: 'Vehicles Serviced', value: 'Work vans, cargo vans, box trucks, fleet cars & mobility vans' },
+    { label: 'Not Serviced', value: 'No heavy semi-trucks and no motorhomes' },
+    { label: 'Core Fleet Services', value: 'Preventative oil/fluids, brakes, tires, suspension, exhaust & A/C' },
+    { label: 'Location & Direct Phone', value: '13920 Triskett Rd, Cleveland 44111 • (216) 251-3130' },
+    { label: 'Hours & Coordination', value: 'Mon–Fri 7:30 AM – 5:00 PM • Direct human counter (zero call centers)' },
+    { label: 'Estimates & Payment', value: 'Upfront written quotes • 0% fee debit/cash • 3% CC surcharge' },
+  ],
+  featuresEyebrow: 'Built for Local Cleveland Trades & Transport Operators',
+  featuresHeading: 'Reliable Mechanical Maintenance That Keeps Your Crew Moving',
+  featuresIntro:
+    'Many neighborhood shops turn away taller work vans, box trucks, and accessibility transport vehicles. Talk directly with our 13920 Triskett Rd counter for honest turnaround times and clear fleet paperwork.',
+  features: [
+    {
+      title: 'Wheelchair-Lift & Mobility Transport Vehicles',
+      description:
+        'Experienced mechanical maintenance and repair for wheelchair-accessible vans and non-emergency transport vehicles that families and local providers rely on every weekday.',
+      badge: 'Mobility Vans',
+    },
+    {
+      title: 'Box Trucks & Local Delivery Vehicles',
+      description:
+        'Heavy-use brakes, exhaust, charging systems, cooling, tires, and suspension care built for stop-and-go Greater Cleveland delivery and contractor routes (excludes heavy semi-trucks).',
+      badge: 'Box Trucks',
+    },
+    {
+      title: 'Contractor, HVAC, Plumbing & Service Vans',
+      description:
+        'Keep Sprinter-size, Transit, Express, and Savana work vans dependable with scheduled fluid maintenance, heavy-duty brakes, tires, batteries, and fast fault diagnostics.',
+      badge: 'Work Vans',
+    },
+    {
+      title: 'New Commercial & Light-Truck Tire Orders',
+      description:
+        'New tires across all major brands ordered via wholesale distributors, plus mounting, balancing, rotations, free air checks, and free repairable tread-puncture flat repair (new tires only).',
+    },
+    {
+      title: 'Brakes, Exhaust, Suspension & A/C Service',
+      description:
+        'One West Side shop for heavy-duty disc/drum brakes, salt-rusted mufflers and pipes, worn front-end joints, heating, and cab A/C — all quoted upfront before work starts.',
+    },
+    {
+      title: 'Direct Local Counter & Upfront Paperwork',
+      description:
+        'No automated phone trees or corporate approval delays. Speak straight to our Triskett Road shop team Mon–Fri 7:30 AM – 5:00 PM for honest status updates and clear invoices.',
+      badge: 'Direct Service',
+    },
+  ],
+  termsHeading: 'Commercial Pricing Scope, Exclusions & Shop Policies',
+  termsParagraphs: [
+    'Commercial fleet vehicles, box trucks, 3/4-ton and 1-ton heavy-duty vans/trucks, and wheelchair-lift mobility vehicles require heavy-duty parts and lift time, so pricing is quoted upfront by inspection under Ohio OAC 109:4-3-13 rather than standard passenger-car rates (passenger $375/$475 brake rates and $150 alignment rates exclude 3/4-ton+/heavy-duty/commercial vehicles).',
+    'PCS Automotive does not service heavy semi-trucks or motorhomes, and sells new tires only (no used tires, no mobile roadside tire service). Qualifying mechanical repairs using PCS-supplied parts carry our 12-month / 12,000-mile parts and labor warranty. Invoices exclude applicable Ohio sales tax and a 3% credit card surcharge (0% surcharge on debit cards, prepaid cards, cash, or Snap Loan financing invoices for qualifying personal/shop invoices at 13920 Triskett Rd).',
+  ],
+  relatedHeading: 'Other Mechanic Services at 13920 Triskett Rd',
+  relatedLinks: [
+    {
+      title: 'Brake Repair & Heavy-Duty Inspections',
+      subtitle: 'Passenger disc brakes ($375/$475) plus upfront heavy-duty quotes.',
+      href: '/services/brake-repair/',
+    },
+    {
+      title: 'New Tires & Free Flat Repair',
+      subtitle: 'All major new tire brands via distributors + free flat tire plugs.',
+      href: '/services/tires/',
+    },
+    {
+      title: 'Muffler & Exhaust Repair',
+      subtitle: 'Rusted pipes, mufflers, flex pipes & catalytic converter scans.',
+      href: '/services/muffler-exhaust/',
+    },
+    {
+      title: 'Free Check-Engine Diagnostics',
+      subtitle: 'Free initial check-engine code scan & root-cause troubleshooting.',
+      href: '/services/check-engine-diagnostics/',
+    },
+  ],
+  faqHeading: 'Commercial Fleet & Mobility Van FAQs — Cleveland, OH 44111',
+  faqs: [
+    {
+      question: 'What types of commercial and fleet vehicles do you service at 13920 Triskett Rd?',
+      answer:
+        'Our 13920 Triskett Rd Mechanic Shop services local business fleet cars, contractor and delivery cargo vans, box trucks, and wheelchair-lift / mobility transport vehicles. We do not service heavy semi-trucks or motorhomes.',
+    },
+    {
+      question: 'Do you repair wheelchair-accessible vans and medical transport vehicles?',
+      answer:
+        'Yes. Our technicians have hands-on experience servicing the mechanical systems (brakes, tires, suspension, exhaust, heating/A/C, batteries, and preventative maintenance) of wheelchair-lift and accessibility transport vans.',
+    },
+    {
+      question: 'Do standard passenger prices ($375/$475 brakes or $150 alignments) apply to box trucks or 3/4-ton+ vans?',
+      answer:
+        'No. Because 3/4-ton, 1-ton, dually, box truck, and commercial vehicles use heavier-duty components and extra service time, all commercial repairs and alignments are inspected and quoted upfront before work begins under Ohio OAC 109:4-3-13.',
+    },
+    {
+      question: 'How do local businesses coordinate fleet drop-offs and turnaround times?',
+      answer:
+        'Call our 13920 Triskett Rd counter directly at (216) 251-3130 Monday through Friday, 7:30 AM – 5:00 PM. You speak straight with our local shop staff — never a call center — so we can schedule drop-offs cleanly and keep your vehicles earning.',
+    },
+    {
+      question: 'What warranty and payment methods apply to fleet repairs?',
+      answer:
+        'Qualifying mechanical repairs using PCS-supplied parts carry our 12-month / 12,000-mile parts and labor warranty (whichever comes first; normal wear excluded). We accept debit cards, prepaid cards, and cash with 0% surcharge, and major credit cards with a 3% credit card surcharge.',
+    },
+  ],
+  schemaService: {
+    name: 'Commercial Fleet, Box Truck & Wheelchair-Lift Vehicle Repair',
+    serviceType: 'Commercial Fleet Maintenance and Repair',
+    description:
+      'Mechanical repair and preventative maintenance for commercial fleets, work vans, box trucks, and wheelchair-lift mobility vehicles at 13920 Triskett Rd, Cleveland, OH 44111 (excludes heavy semi-trucks and motorhomes).',
+    shop: 'autoRepair',
+    offers: [
+      {
+        '@type': 'Offer',
+        name: 'Commercial Fleet, Box Truck & Wheelchair-Lift Mechanical Service',
+        description:
+          'Upfront written estimates under Ohio OAC 109:4-3-13 for local business fleets, work vans, box trucks, and mobility transport vehicles at 13920 Triskett Rd.',
+      },
+    ],
+  },
+};
+
+export const ohioRightToChoosePage: ServiceLandingData = {
+  slug: 'ohio-right-to-choose-insurance',
+  route: '/auto-body/ohio-right-to-choose-insurance/',
+  shop: 'autoBody',
+  title: 'Ohio Right to Choose Body Shop & Insurance Guide | PCS Auto Body',
+  description:
+    'Know your Ohio Right to Choose (OAC 3901-1-54) & SB 306 collision rights at PCS Auto Body, 13801 Triskett Rd, Cleveland 44111. Free estimates & loaners*.',
+  breadcrumbName: 'Ohio Right to Choose & Insurance Guide',
+  eyebrow: 'PCS Auto Body • 13801 Triskett Rd',
+  dropOffBadge: 'All Major Insurance Welcome • Free Estimates',
+  h1Prefix: 'Ohio Right to Choose Your ',
+  h1Accent: 'Own Auto Body Shop',
+  h1Suffix: ' — Cleveland Insurance Claim Guide',
+  heroLead:
+    'After an accident in Cleveland, your insurance adjuster may suggest a preferred direct-repair shop — but under Ohio law (OAC 3901-1-54), the choice of licensed collision shop is always yours. Bring your vehicle directly to PCS Auto Body Shop at 13801 Triskett Rd.',
+  priceCards: [
+    {
+      label: 'Insurance-Independent Estimates',
+      price: 'FREE',
+      sublabel: 'Thorough written damage estimates • Zero obligation Mon–Fri',
+      featured: true,
+    },
+    {
+      label: 'Free Loaner Cars While in Shop',
+      price: 'FREE Loaners*',
+      sublabel: 'Even without rental coverage • Active full-coverage insurance req.',
+      featured: true,
+    },
+  ],
+  priceFootnote:
+    'Free estimates Mon–Fri 7:30 AM – 5:00 PM at 13801 Triskett Rd. *Free loaners first-come, first-served with active full-coverage insurance covering loaner use (PCS Automotive is not responsible for insurance); no smoking/vaping; prompt return when ready.',
+  trustPills: [
+    'Ohio Right to Choose (OAC 3901-1-54)',
+    'Ohio SB 306 (R.C. 1345.82) Compliant',
+    '4.8★ (160+ Google Reviews)',
+  ],
+  directAnswerHeading: 'Can My Insurance Company Force Me to Use Their Preferred Body Shop in Ohio?',
+  directAnswerBody:
+    'No. Under Ohio Administrative Code 3901-1-54, no insurer can require you to repair your vehicle at a specific body shop or penalize you for choosing an independent licensed collision facility. PCS Auto Body Shop (13801 Triskett Rd, Cleveland, OH 44111) works directly with all major insurance carriers, writes thorough estimates focused on your vehicle’s safety and factory fit, follows Ohio SB 306 (R.C. 1345.82) and ORC § 2913.47 strictly, and provides free loaner cars*. Call (216) 251-4242.',
+  summaryRows: [
+    { label: 'Your Legal Choice', value: 'Ohio OAC 3901-1-54 — you choose any licensed body shop' },
+    { label: 'Parts Disclosure Law', value: 'Ohio R.C. 1345.81 — written disclosure of non-OEM crash parts' },
+    { label: 'Transparent Billing', value: 'Ohio SB 306 (R.C. 1345.82) & ORC § 2913.47 — standard shop rates' },
+    { label: 'No AOB / POA Required', value: 'Zero Assignments of Benefits or Powers of Attorney required' },
+    { label: 'Location & Direct Phone', value: '13801 Triskett Rd, Cleveland 44111 • (216) 251-4242' },
+    { label: 'Loaner Vehicles*', value: 'Free loaner cars* (first-come, first-served; full coverage req.)' },
+  ],
+  featuresEyebrow: 'Plain-English Ohio Collision Claim Protection',
+  featuresHeading: 'Four Ohio Driver Rights Every Cleveland Motorist Should Know',
+  featuresIntro:
+    'Insurance claims move faster and finish cleaner when you know how Ohio law protects your vehicle’s repair quality, parts choices, and billing transparency.',
+  features: [
+    {
+      title: '1. Right to Choose Your Shop (OAC 3901-1-54)',
+      description:
+        'An insurer can give you a list of direct-repair shops, but Ohio law prohibits steering or requiring you to use them. Simply tell your adjuster you are taking your vehicle to PCS Auto Body at 13801 Triskett Rd.',
+      badge: 'OAC 3901-1-54',
+    },
+    {
+      title: '2. Written Parts Disclosure (Ohio R.C. 1345.81)',
+      description:
+        'Under Ohio law, any written collision estimate proposing non-OEM aftermarket crash parts must clearly identify them in writing so you understand exactly what goes onto your vehicle before repairs begin.',
+      badge: 'R.C. 1345.81',
+    },
+    {
+      title: '3. Transparent Claims & SB 306 Standards (R.C. 1345.82)',
+      description:
+        'PCS Auto Body follows Ohio SB 306 strictly: standard shop rates, zero Assignments of Benefits or Powers of Attorney required, prompt insurer inspection access during business hours, and halting storage fees upon official total-loss notice.',
+      badge: 'Ohio SB 306',
+    },
+    {
+      title: '4. Honest Claim Billing (ORC § 2913.47)',
+      description:
+        'We document damage accurately with photos and itemized supplements, coordinate directly with every major carrier, and maintain 100% honest, transparent billing compliant with Ohio law.',
+      badge: 'ORC § 2913.47',
+    },
+    {
+      title: '5. Direct Adjuster & Supplement Handling',
+      description:
+        'Hidden frame, bracket, or sensor damage often appears once damaged panels come off. We submit clear photographic supplements directly to your adjuster so nothing gets missed or rushed.',
+    },
+    {
+      title: '6. Free Loaner Cars* Even Without Rental Coverage',
+      description:
+        'Do not have rental reimbursement on your policy? Our free loaner cars* at 13801 Triskett Rd keep you moving while your collision repair is underway (first-come, first-served; full-coverage insurance covering loaner use required).',
+      badge: 'Free Loaners*',
+    },
+  ],
+  termsHeading: 'What to Do Immediately After an Accident in Cleveland',
+  termsParagraphs: [
+    'Once everyone is safe and you have exchanged information or filed a police report, call PCS Auto Body Shop at (216) 251-4242 Monday through Friday, 7:30 AM – 5:00 PM. If your car is drivable, stop by 13801 Triskett Rd for a free written estimate. If your vehicle is not drivable, ask your roadside assistance or preferred tow company to deliver it directly to 13801 Triskett Rd during business hours and call us ahead of time so our bays are ready.',
+    'You only need one estimate to start your repair — even if an insurer asks you to visit a drive-in claims center first, you still retain the right under OAC 3901-1-54 to have repairs performed at PCS Auto Body Shop. Accepted payment methods include insurance claim checks, cash, debit cards, prepaid cards (0% surcharge), and major credit cards (3% credit card surcharge).',
+  ],
+  relatedHeading: 'Other Services at PCS Auto Body (13801 Triskett Rd)',
+  relatedLinks: [
+    {
+      title: 'Collision Repair & Frame Shop',
+      subtitle: 'In-house structural frame shop, factory-matched paint & free estimates.',
+      href: '/auto-body/collision-repair/',
+    },
+    {
+      title: 'Ohio Road-Salt Undercoating ($800+ Cars)',
+      subtitle: 'Shield frames, rockers & brake lines from harsh Northeast Ohio salt.',
+      href: '/auto-body/undercoating/',
+    },
+    {
+      title: 'Inside & Outside Detailing (From $250)',
+      subtitle: 'Full interior & exterior deep clean for cars ($250+) and trucks/SUVs ($350–$500).',
+      href: '/auto-body/detailing/',
+    },
+    {
+      title: 'PCS Auto Body Shop Overview',
+      subtitle: 'Explore our 4-step collision process, shop photos & 13801 Triskett Rd details.',
+      href: '/auto-body/',
+    },
+  ],
+  faqHeading: 'Ohio Insurance & Collision Claim FAQs — Cleveland, OH 44111',
+  faqs: [
+    {
+      question: 'Do I have to get three estimates before choosing PCS Auto Body in Ohio?',
+      answer:
+        'No. Ohio law does not require you to shop around for three estimates. Once you choose PCS Auto Body Shop at 13801 Triskett Rd, we prepare a thorough free written estimate and coordinate directly with your insurance company or the at-fault driver’s carrier.',
+    },
+    {
+      question: 'What should I say if my insurer pushes a preferred or direct-repair shop?',
+      answer:
+        'Simply state: “Under Ohio law, I am choosing PCS Auto Body Shop at 13801 Triskett Rd in Cleveland to repair my vehicle.” We handle claims with all major national and regional carriers every week and work directly with their adjusters.',
+    },
+    {
+      question: 'What happens if hidden damage is discovered after my car is disassembled?',
+      answer:
+        'Hidden structural, bracket, bumper-bar, or cooling damage is very common after a collision. We photograph everything, write a clear itemized supplement, and submit it directly to the insurance adjuster for approval before completing the repair.',
+    },
+    {
+      question: 'Does PCS Auto Body require an Assignment of Benefits or Power of Attorney?',
+      answer:
+        'No. Consistent with Ohio SB 306 (R.C. 1345.82), PCS Auto Body Shop bills standard transparent shop rates, never requires Assignments of Benefits or Powers of Attorney, grants prompt insurer inspection access during business hours, and halts storage charges upon official total-loss notification.',
+    },
+    {
+      question: 'How do free loaner vehicles work if my insurance policy does not include rental coverage?',
+      answer:
+        'Free loaner vehicles are available on a first-come, first-served basis while your vehicle is in our shop for collision repair. You must carry active full-coverage insurance covering loaner use (PCS Automotive is not responsible for insurance), smoking and vaping are strictly prohibited, and the loaner must be returned promptly when your vehicle is ready.',
+    },
+  ],
+  schemaService: {
+    name: 'Insurance Collision Claim Coordination & Ohio Right to Choose Support',
+    serviceType: 'Insurance Collision Repair Coordination',
+    description:
+      'Plain-English Ohio Right to Choose (OAC 3901-1-54), parts disclosure (R.C. 1345.81), and Ohio SB 306 (R.C. 1345.82) collision claim coordination with free estimates and free loaner cars* at PCS Auto Body Shop, 13801 Triskett Rd, Cleveland, OH 44111.',
+    shop: 'autoBody',
+    offers: [
+      {
+        '@type': 'Offer',
+        name: 'Free Insurance-Independent Collision Estimate',
+        price: '0.00',
+        priceCurrency: 'USD',
+        description:
+          'No-obligation written collision estimate and direct adjuster coordination under Ohio OAC 3901-1-54 Mon–Fri 7:30 AM – 5:00 PM.',
+      },
+    ],
+  },
+};
+
 export const mechanicDedicatedPages: ServiceLandingData[] = [
   oilChangePage,
   brakeRepairPage,
   mufflerExhaustPage,
   wheelAlignmentPage,
   tiresPage,
+  checkEngineDiagnosticsPage,
+  steeringSuspensionPage,
+  fleetCommercialPage,
 ];
 
 export const autoBodyDedicatedPages: ServiceLandingData[] = [
   collisionRepairPage,
   undercoatingPage,
   detailingPage,
+  ohioRightToChoosePage,
 ];

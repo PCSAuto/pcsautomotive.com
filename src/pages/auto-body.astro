@@ -15,6 +15,7 @@ import {
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HeroSlideshow from '@/components/HeroSlideshow.astro';
 import OpenStatusBadge from '@/components/OpenStatusBadge.astro';
+import AfterHoursBar from '@/components/AfterHoursBar.astro';
 import LocationsSection from '@/components/LocationsSection.astro';
 import business from '@/data/business.json';
 import { autoBodyFaqs } from '@/data/services';
@@ -175,12 +176,21 @@ const breadcrumbs = [
             </a>
           </div>
 
+          <AfterHoursBar shop="autoBody" />
+
           <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-gray-300">
             <a
               href="/auto-body/collision-repair/"
               class="inline-flex items-center gap-1.5 font-semibold text-white underline decoration-pcs-red decoration-2 underline-offset-4 transition hover:text-pcs-red-light"
             >
               <span>Collision &amp; Frame Guide</span>
+              <ArrowRight class="h-4 w-4 text-pcs-red-light" aria-hidden="true" />
+            </a>
+            <a
+              href="/auto-body/ohio-right-to-choose-insurance/"
+              class="inline-flex items-center gap-1.5 font-semibold text-white underline decoration-pcs-chrome/60 decoration-2 underline-offset-4 transition hover:text-pcs-red-light"
+            >
+              <span>Ohio Right to Choose</span>
               <ArrowRight class="h-4 w-4 text-pcs-red-light" aria-hidden="true" />
             </a>
             <a

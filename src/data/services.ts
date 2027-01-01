@@ -108,6 +108,8 @@ export const serviceCategories: ServiceCategory[] = [
         name: 'Shocks, Struts, CV Axles & Hub Bearings',
         description:
           'Complete steering, suspension, and drivetrain wear-item replacement to eliminate clunks, vibrations, and uneven tire wear.',
+        detailHref: '/services/steering-suspension/',
+        detailLabel: 'Steering & Suspension Guide',
       },
     ],
   },
@@ -125,6 +127,8 @@ export const serviceCategories: ServiceCategory[] = [
         description:
           'Free check-engine code scanning and initial inspections so you know what your vehicle needs before authorizing work. Extended electrical or teardown diagnostics, if needed, are quoted in advance.',
         highlight: 'Free Scans',
+        detailHref: '/services/check-engine-diagnostics/',
+        detailLabel: 'Check-Engine Diagnostics Guide',
       },
       {
         name: 'Muffler, Exhaust & Catalytic Converter Repair',
@@ -164,11 +168,15 @@ export const serviceCategories: ServiceCategory[] = [
         name: 'Wheelchair-Lift & Accessibility Vehicles',
         description:
           'Experienced maintenance and repair for wheelchair-accessible vans and mobility transport vehicles.',
+        detailHref: '/services/fleet-commercial/',
+        detailLabel: 'Commercial Fleet & Mobility Guide',
       },
       {
         name: 'Box Trucks & Commercial Work Vehicles',
         description:
           'Mechanical maintenance, brakes, tires, suspension, and exhaust repair built for commercial duty cycles.',
+        detailHref: '/services/fleet-commercial/',
+        detailLabel: 'Commercial Fleet & Box Trucks',
       },
       {
         name: 'Business Fleet Mechanical Maintenance',

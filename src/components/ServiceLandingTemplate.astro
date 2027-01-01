@@ -13,6 +13,7 @@ import {
 } from '@lucide/astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import OpenStatusBadge from '@/components/OpenStatusBadge.astro';
+import AfterHoursBar from '@/components/AfterHoursBar.astro';
 import LocationsSection from '@/components/LocationsSection.astro';
 import business from '@/data/business.json';
 import {
@@ -156,6 +157,8 @@ const breadcrumbs = [
             <span>Directions ({isAutoBody ? '13801' : '13920'} Triskett)</span>
           </a>
         </div>
+
+        <AfterHoursBar shop={page.shop} />
 
         <!-- Compact 3-Pill Verified Trust Strip -->
         <ul class="mt-6 flex flex-wrap items-center gap-2.5 text-xs font-semibold text-gray-200">
