@@ -53,7 +53,7 @@ function collectCopySurface(html) {
   return `${visible}\n${attrs.join('\n')}`;
 }
 
-// 1. Required routes & static files (18 canonical routes + 404.html)
+// 1. Required routes & static files (19 canonical routes + 404.html)
 const mechanicServicePages = [
   'services/oil-change/index.html',
   'services/brake-repair/index.html',
@@ -85,6 +85,7 @@ const htmlPages = [
   'auto-body/index.html',
   ...autoBodyServicePages,
   'financing/index.html',
+  'contact/index.html',
   'policies/index.html',
   '404.html',
 ];
@@ -107,6 +108,7 @@ const pageRouteMap = {
   'auto-body/undercoating/index.html': '/auto-body/undercoating/',
   'auto-body/detailing/index.html': '/auto-body/detailing/',
   'financing/index.html': '/financing/',
+  'contact/index.html': '/contact/',
   'policies/index.html': '/policies/',
   '404.html': '/404.html',
 };
@@ -299,6 +301,7 @@ for (const [page, html] of Object.entries(pageContents)) {
   const isAutoBody = route.startsWith('/auto-body');
   const isMechanicRoute = route.startsWith('/services') || route.startsWith('/financing');
   const isFinancing = page === 'financing/index.html';
+  const isContact = page === 'contact/index.html';
   const isPolicies = page === 'policies/index.html';
   const isDedicatedService = dedicatedServicePages.has(page);
 
@@ -322,9 +325,22 @@ for (const [page, html] of Object.entries(pageContents)) {
     errors.push(`Potential secret leak detected in dist/${page}`);
   }
 
-  // Zero web forms (#56)
-  if (/<form\b/i.test(html)) {
-    errors.push(`Unexpected <form> element in dist/${page} (violates #56 zero web forms rule)`);
+  // Strictly isolate web form to /contact/ only (#56 amended 2027-01-01)
+  if (!isContact && /<form\b/i.test(html)) {
+    errors.push(`Unexpected <form> element in dist/${page} (<form> allowed only on /contact/)`);
+  }
+  if (isContact) {
+    for (const req of [
+      'id="pcs-contact-form"',
+      'https://go.pcsautomotive.com/contact',
+      '0x4AAAAAAHMlC5p-kzHFLYz9',
+      'name="website_url"',
+      'id="pcs-turnstile-slot"',
+    ]) {
+      if (!html.includes(req)) {
+        errors.push(`dist/${page} missing required Contact Form element: "${req}"`);
+      }
+    }
   }
 
   // Copy surface checks
@@ -743,7 +759,7 @@ for (const [page, html] of Object.entries(pageContents)) {
         } else {
           const expectedMainEntity = isAutoBody
             ? 'https://pcsautomotive.com/auto-body/#auto-body'
-            : isPolicies
+            : isPolicies || isContact
               ? 'https://pcsautomotive.com/#organization'
               : 'https://pcsautomotive.com/#auto-repair';
           if (!webPage || webPage.mainEntity?.['@id'] !== expectedMainEntity) {

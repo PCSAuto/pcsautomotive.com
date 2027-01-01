@@ -24,6 +24,7 @@ const ROUTE_SOURCES = {
   '/auto-body/undercoating/': ['src/pages/auto-body/undercoating.astro', 'src/data/service-pages.ts'],
   '/auto-body/detailing/': ['src/pages/auto-body/detailing.astro', 'src/data/service-pages.ts'],
   '/financing/': ['src/pages/financing.astro'],
+  '/contact/': ['src/pages/contact.astro'],
   '/policies/': ['src/pages/policies.astro'],
 };
 

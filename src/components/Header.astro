@@ -9,9 +9,11 @@ const pathname = Astro.url.pathname;
 const isAutoBody = pathname.startsWith('/auto-body');
 const isServices = pathname.startsWith('/services');
 const isFinancing = pathname.startsWith('/financing');
+const isContact = pathname.startsWith('/contact');
 const isHome = pathname === '/' || pathname === '/index.html';
 const hasLocations = isHome || isServices || isAutoBody || isFinancing;
 const locationsHref = hasLocations ? '#locations' : '/#locations';
+const contactHref = isAutoBody ? '/contact/?shop=auto-body' : '/contact/';
 
 const primaryCall = isAutoBody
   ? { label: 'Call Body Shop', href: business.locations.autoBody.phoneHref }
@@ -22,7 +24,7 @@ const navLinks = [
   { label: 'Services', href: '/services/', active: isServices },
   { label: 'Auto Body', href: '/auto-body/', active: isAutoBody },
   ...(!isAutoBody ? [{ label: 'Financing', href: '/financing/', active: isFinancing }] : []),
-  { label: 'Shop Photos', href: '/#gallery', active: false },
+  { label: 'Contact', href: contactHref, active: isContact },
   { label: 'Locations', href: locationsHref, active: false },
 ];
 ---

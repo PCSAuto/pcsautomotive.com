@@ -7,6 +7,7 @@
 - Complete Mechanic Services (13920 Triskett Rd): https://pcsautomotive.com/services/
 - PCS Auto Body, Undercoating & Detailing (13801 Triskett Rd): https://pcsautomotive.com/auto-body/ (also canonical destination for pcsautobody.com)
 - Auto Repair Financing (Snap Loan — 13920 Triskett Rd ONLY): https://pcsautomotive.com/financing/
+- Contact & Request a Quote (13920 Mechanic & 13801 Auto Body): https://pcsautomotive.com/contact/
 - Service Policies, Warranty & Privacy: https://pcsautomotive.com/policies/
 
 ## Dedicated Service Pages (Canonical Direct Links)
@@ -42,7 +43,7 @@
 - New tires only — NO used tires and NO mobile tire service; all tire sales, mounting, balancing, and flat repairs are performed in-bay at 13920 Triskett Rd
 - No heavy semi-trucks or motorhomes
 - Snap Loan financing is currently enrolled ONLY at 13920 Triskett Rd (Mechanic Shop), not 13801 Triskett Rd
-- Direct human customer service only — no AI call receptionists and no web quote forms
+- Direct human customer service only — no AI call receptionists or AI chat bots (quote & callback requests on /contact/ are answered by Triskett Rd staff Mon–Fri 7:30 AM – 5:00 PM)
 
 ## Mechanic Shop Services (13920 Triskett Rd)
 - Free check-engine diagnostics and initial inspections (extended electrical or teardown diagnostics, if needed, are quoted in advance)

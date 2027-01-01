@@ -10,6 +10,8 @@
   "instagramUrl": "https://www.instagram.com/pcsautocleveland/",
   "tracking": {
     "eventEndpoint": "https://go.pcsautomotive.com/e",
+    "contactEndpoint": "https://go.pcsautomotive.com/contact",
+    "turnstileSiteKey": "0x4AAAAAAHMlC5p-kzHFLYz9",
     "ga4MeasurementId": "G-SS3ENFL3CF",
     "gtmContainerId": "GTM-M6DWNCPP",
     "googleAdsId": "AW-18653030783",

@@ -1,38 +1,15 @@
 ---
 import { Mail } from '@lucide/astro';
-import business from '@/data/business.json';
 
 interface Props {
   shop: 'autoRepair' | 'autoBody' | 'both';
+  serviceSlug?: string;
 }
 
-const { shop } = Astro.props;
-
-const mechanicMailto = `mailto:${business.email}?subject=${encodeURIComponent(
-  'PCS Mechanic Shop (13920) — Callback / Drop-Off Request'
-)}&body=${encodeURIComponent(
-  [
-    'Location: PCS Automotive Mechanic Shop (13920 Triskett Rd)',
-    'Name: ',
-    'Phone number: ',
-    'Vehicle (Year/Make/Model): ',
-    'Service or issue: ',
-    'Preferred weekday drop-off: ',
-  ].join('\n')
-)}`;
-
-const bodyMailto = `mailto:${business.email}?subject=${encodeURIComponent(
-  'PCS Auto Body Shop (13801) — Estimate / Callback Request'
-)}&body=${encodeURIComponent(
-  [
-    'Location: PCS Auto Body Shop (13801 Triskett Rd)',
-    'Name: ',
-    'Phone number: ',
-    'Vehicle (Year/Make/Model): ',
-    'Damage, undercoating, or detailing details: ',
-    'Insurance carrier (optional): ',
-  ].join('\n')
-)}`;
+const { shop, serviceSlug = '' } = Astro.props;
+const serviceSuffix = serviceSlug ? `&service=${encodeURIComponent(serviceSlug)}` : '';
+const mechanicHref = `/contact/?shop=auto-repair${serviceSuffix}`;
+const bodyHref = `/contact/?shop=auto-body${serviceSuffix}`;
 ---
 
 <div
@@ -41,45 +18,45 @@ const bodyMailto = `mailto:${business.email}?subject=${encodeURIComponent(
 >
   <span class="inline-flex min-w-0 items-center gap-2 font-medium text-gray-200">
     <Mail class="h-4 w-4 shrink-0 text-pcs-red-light" aria-hidden="true" />
-    <span data-pcs-after-hours-label>Can&rsquo;t call now? Email the shop</span>
+    <span data-pcs-after-hours-label>Can&rsquo;t call now? Request a quote</span>
   </span>
 
   {shop === 'both' ? (
     <div class="flex flex-wrap items-center gap-2">
       <a
-        href={mechanicMailto}
+        href={mechanicHref}
         data-track-shop="auto_repair"
         data-track-placement="after_hours_strip"
         class="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-pcs-black/80 px-3 py-1.5 font-bold text-white transition hover:border-pcs-red hover:bg-pcs-red"
       >
-        <span>Email 13920 Mechanic</span>
+        <span>Mechanic Quote (13920)</span>
       </a>
       <a
-        href={bodyMailto}
+        href={bodyHref}
         data-track-shop="auto_body"
         data-track-placement="after_hours_strip"
         class="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-pcs-black/80 px-3 py-1.5 font-bold text-white transition hover:border-pcs-red hover:bg-pcs-red"
       >
-        <span>Email 13801 Body Shop</span>
+        <span>Body Shop Quote (13801)</span>
       </a>
     </div>
   ) : shop === 'autoBody' ? (
     <a
-      href={bodyMailto}
+      href={bodyHref}
       data-track-shop="auto_body"
       data-track-placement="after_hours_strip"
       class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/20 bg-pcs-black/80 px-3 py-1.5 font-bold text-white transition hover:border-pcs-red hover:bg-pcs-red"
     >
-      <span>Email 13801 Body Shop</span>
+      <span>Request Body Quote</span>
     </a>
   ) : (
     <a
-      href={mechanicMailto}
+      href={mechanicHref}
       data-track-shop="auto_repair"
       data-track-placement="after_hours_strip"
       class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/20 bg-pcs-black/80 px-3 py-1.5 font-bold text-white transition hover:border-pcs-red hover:bg-pcs-red"
     >
-      <span>Email 13920 Mechanic</span>
+      <span>Request Quote / Callback</span>
     </a>
   )}
 </div>
@@ -113,7 +90,7 @@ const bodyMailto = `mailto:${business.email}?subject=${encodeURIComponent(
       if (!isOpen) {
         bars.forEach((bar) => {
           const label = bar.querySelector('[data-pcs-after-hours-label]');
-          if (label) label.textContent = 'Closed now \u00b7 Email for callback';
+          if (label) label.textContent = 'Closed now \u00b7 Request a callback';
           bar.classList.remove('border-white/15', 'bg-pcs-charcoal/85');
           bar.classList.add('border-amber-400/45', 'bg-amber-500/10');
         });

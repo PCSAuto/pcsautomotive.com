@@ -4,9 +4,9 @@ Official static website for **PCS Automotive Inc.** (`13920 Triskett Rd`) and **
 
 ---
 
-## Site Architecture (18 Canonical Pages — Strict Two-Shop Isolation)
+## Site Architecture (19 Canonical Pages — Strict Two-Shop Isolation)
 
-- **Dual-Shop & Policies:** `/` (Home), `/policies/` (Service Policies, Warranty & Privacy)
+- **Dual-Shop & Policies:** `/` (Home), `/contact/` (Two-Shop Quote & Callback Form), `/policies/` (Service Policies, Warranty & Privacy)
 - **`13920 Triskett Rd` Mechanic Shop `(216) 251-3130`:** `/services/`, `/services/oil-change/`, `/services/brake-repair/`, `/services/muffler-exhaust/`, `/services/wheel-alignment/`, `/services/tires/`, `/services/check-engine-diagnostics/`, `/services/steering-suspension/`, `/services/fleet-commercial/`, `/financing/` (Snap Loan `SLN` — `13920` only)
 - **`13801 Triskett Rd` Auto Body Shop `(216) 251-4242`:** `/auto-body/`, `/auto-body/collision-repair/`, `/auto-body/box-truck-collision/`, `/auto-body/ohio-right-to-choose-insurance/`, `/auto-body/undercoating/`, `/auto-body/detailing/`
 
@@ -28,7 +28,7 @@ You can add or replace shop photos directly on **github.com** without installing
 
 ## How to Update Hours, Phones, Email, or Services
 
-Edit **`src/data/business.json`**, **`src/data/services.ts`**, or **`src/data/service-pages.ts`** directly on GitHub (click the pencil icon → edit → **Commit changes**). Changes automatically update the header, service hubs, all 13 dedicated service landing pages, map cards, footer, and Google Schema.org structured data across the entire site. Customer terms (3% credit card surcharge / 0% debit, prepaid, cash & Snap Loan invoices, 12-month / 12,000-mile warranty, oil, brake pads & rotors `$375`/`$475` per axle, wheel alignments `$150` drop-off required, undercoating from `$800+` for cars, & detailing pricing, Free Standard Bulb Replacement for incandescent/halogen bulbs, loaner rules, Ohio repair rights, and analytics privacy) live on **`src/pages/policies.astro`** (`/policies/`), and compliant Snap Loan (`SLN`) financing details for `13920 Triskett Rd` live on **`src/pages/financing.astro`** (`/financing/`). *(Note: Automated checks in `npm run verify` validate all 18 canonical pages, the flat `/sitemap.xml`, dynamic IndexNow URL extraction, first-party `/metrics/gtm.js`, zero-form `AfterHoursBar`, strict two-shop isolation on `/auto-body/*` and `/services/`, and block banned/unverified claims — including customer-supplied parts warranty copy and retired employee photo `03-mechanic-service-bay` — across all HTML pages and `public/llms.txt`.)*
+Edit **`src/data/business.json`**, **`src/data/services.ts`**, or **`src/data/service-pages.ts`** directly on GitHub (click the pencil icon → edit → **Commit changes**). Changes automatically update the header, service hubs, all 13 dedicated service landing pages, map cards, footer, and Google Schema.org structured data across the entire site. Customer terms (3% credit card surcharge / 0% debit, prepaid, cash & Snap Loan invoices, 12-month / 12,000-mile warranty, oil, brake pads & rotors `$375`/`$475` per axle, wheel alignments `$150` drop-off required, undercoating from `$800+` for cars, & detailing pricing, Free Standard Bulb Replacement for incandescent/halogen bulbs, loaner rules, Ohio repair rights, and analytics privacy) live on **`src/pages/policies.astro`** (`/policies/`), and compliant Snap Loan (`SLN`) financing details for `13920 Triskett Rd` live on **`src/pages/financing.astro`** (`/financing/`). *(Note: Automated checks in `npm run verify` validate all 19 canonical pages, the flat `/sitemap.xml`, dynamic IndexNow URL extraction, first-party `/metrics/gtm.js`, zero-form `AfterHoursBar`, strict two-shop isolation on `/auto-body/*` and `/services/`, and block banned/unverified claims — including customer-supplied parts warranty copy and retired employee photo `03-mechanic-service-bay` — across all HTML pages and `public/llms.txt`.)*
 
 ## How to Swap Logos
 
@@ -49,6 +49,6 @@ Both `pcsautomotive.com` and `pcsautobody.com` are managed on **Cloudflare autho
 ```bash
 npm install      # Install dependencies (requires Node 22+)
 npm run dev      # Start local dev server at http://localhost:4321
-npm run verify   # Type-check, production build, flat sitemap, and verify all 18 routes/SEO/isolation/GTM
+npm run verify   # Type-check, production build, flat sitemap, and verify all 19 routes/SEO/isolation/GTM
 npm run preview  # Preview the built site from ./dist
 ```

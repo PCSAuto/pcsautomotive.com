@@ -20,6 +20,7 @@ const { breadcrumbs = [], faqs = [], service, noindex = false } = Astro.props;
 const pathname = Astro.url.pathname;
 const isAutoBody = pathname.startsWith('/auto-body');
 const isPolicies = pathname.startsWith('/policies');
+const isContact = pathname.startsWith('/contact');
 const pageUrl = new URL(pathname, business.siteUrl).toString();
 
 const orgId = `${business.siteUrl}/#organization`;
@@ -87,7 +88,7 @@ if (!noindex) {
       : autoRepairId
     : isAutoBody
       ? autoBodyId
-      : isPolicies
+      : isPolicies || isContact
         ? orgId
         : autoRepairId;
 

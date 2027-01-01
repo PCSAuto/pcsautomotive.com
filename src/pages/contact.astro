@@ -1,0 +1,854 @@
+---
+import {
+  Phone,
+  Navigation,
+  Mail,
+  Clock,
+  ShieldCheck,
+  Wrench,
+  Send,
+  CircleCheck,
+  MapPin,
+} from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import OpenStatusBadge from '@/components/OpenStatusBadge.astro';
+import business from '@/data/business.json';
+
+const breadcrumbs = [
+  { name: 'Home', url: `${business.siteUrl}/` },
+  { name: 'Contact & Request a Quote', url: `${business.siteUrl}/contact/` },
+];
+
+const mechanicServices = [
+  { slug: 'oil-change', label: 'Oil Change ($50 Standard / $75 Full Synthetic)' },
+  { slug: 'brake-repair', label: 'Brake Pads & Rotors ($375 Cars / $475 SUVs & Trucks)' },
+  { slug: 'wheel-alignment', label: 'Wheel Alignment ($150 — Drop-Off Required)' },
+  { slug: 'tires', label: 'New Tires & Free Flat Tire Repair' },
+  { slug: 'muffler-exhaust', label: 'Muffler & Exhaust Repair' },
+  { slug: 'check-engine-diagnostics', label: 'Free Check-Engine Diagnostics' },
+  { slug: 'steering-suspension', label: 'Steering & Suspension (Shocks, Struts, Bearings)' },
+  { slug: 'fleet-commercial', label: 'Commercial Fleet, Box Truck or Mobility Van' },
+  { slug: 'general-mechanic', label: 'Transmission, A/C, Heating or General Mechanical' },
+];
+
+const autoBodyServices = [
+  { slug: 'collision-repair', label: 'Collision Repair & Structural Frame Shop' },
+  { slug: 'ohio-right-to-choose-insurance', label: 'Insurance Claim / Ohio Right to Choose Estimate' },
+  { slug: 'box-truck-collision', label: 'Box Truck & Commercial Van Body Repair' },
+  { slug: 'undercoating', label: 'Ohio Road-Salt Undercoating (Cars From $800+)' },
+  { slug: 'detailing', label: 'Inside & Outside Detailing (Cars $250+ / Trucks $350–$500)' },
+  { slug: 'general-body', label: 'Bumper, Dent or Auto Body Paint Estimate' },
+];
+
+const contactConfigJson = JSON.stringify({
+  endpoint: business.tracking.contactEndpoint,
+  turnstileSiteKey: business.tracking.turnstileSiteKey,
+  mechanicServices,
+  autoBodyServices,
+  shops: {
+    auto_repair: {
+      label: 'PCS Automotive Mechanic Shop',
+      street: business.locations.autoRepair.street,
+      phoneDisplay: business.locations.autoRepair.phoneDisplay,
+      phoneHref: business.locations.autoRepair.phoneHref,
+      directionsUrl: business.locations.autoRepair.directionsUrl,
+    },
+    auto_body: {
+      label: 'PCS Auto Body Shop',
+      street: business.locations.autoBody.street,
+      phoneDisplay: business.locations.autoBody.phoneDisplay,
+      phoneHref: business.locations.autoBody.phoneHref,
+      directionsUrl: business.locations.autoBody.directionsUrl,
+    },
+  },
+});
+---
+
+<BaseLayout
+  title="Contact & Request a Quote | PCS Automotive — Cleveland, OH"
+  description="Request an auto repair or collision estimate on Triskett Rd in Cleveland, OH 44111. Direct human callbacks Mon–Fri 7:30 AM – 5:00 PM — zero AI."
+  breadcrumbs={breadcrumbs}
+>
+  <!-- HERO -->
+  <section id="top" class="pcs-mesh-bg relative overflow-hidden text-white">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
+      <div class="max-w-3xl">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-pcs-red/40 bg-pcs-red/15 px-3 py-1 text-xs font-bold uppercase tracking-widest text-pcs-red-light">
+            <Mail class="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Direct Human Response &bull; Zero AI</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-pcs-chrome">
+            <span>{business.hours.summary}</span>
+          </span>
+        </div>
+
+        <OpenStatusBadge variant="hero" />
+
+        <h1 class="mt-4 font-display text-4xl font-extrabold uppercase leading-[0.98] tracking-tight text-white sm:text-6xl">
+          Contact Us <span class="text-pcs-red-light">&amp;</span> Request a Quote
+        </h1>
+
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-gray-300 sm:text-lg">
+          Choose the right Triskett Road shop below and send your vehicle details anytime — evening, weekend, or during work hours. A real member of our Cleveland counter team follows up Monday through Friday, 7:30 AM – 5:00 PM.
+        </p>
+      </div>
+    </div>
+    <div class="pcs-pinstripe" aria-hidden="true"></div>
+  </section>
+
+  <!-- CONTACT FORM + DIRECT TWO-SHOP SIDEBAR -->
+  <section class="bg-pcs-light py-12 sm:py-16">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12">
+      <!-- FORM COLUMN -->
+      <div class="lg:col-span-8">
+        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-md sm:p-8">
+          <div id="pcs-form-container">
+            <h2 class="font-display text-3xl font-extrabold uppercase tracking-tight text-pcs-black">
+              Send a Quote or Callback Request
+            </h2>
+            <p class="mt-1.5 text-sm text-gray-600">
+              Select the shop you need so your message goes straight to the right Triskett Road counter.
+            </p>
+
+            <form id="pcs-contact-form" class="mt-6 space-y-6" novalidate>
+              <!-- Hidden honeypot anti-spam field -->
+              <div class="hidden" aria-hidden="true">
+                <label for="pcs-website-url">Website</label>
+                <input
+                  id="pcs-website-url"
+                  name="website_url"
+                  type="text"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
+              </div>
+
+              <!-- 1. Strict Two-Shop Selector -->
+              <fieldset>
+                <legend class="text-xs font-bold uppercase tracking-wider text-gray-700">
+                  1. Which Triskett Road Shop Do You Need? *
+                </legend>
+                <div class="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <label
+                    id="shop-card-auto_repair"
+                    class="flex cursor-pointer items-start gap-3 rounded-xl border-2 border-pcs-red bg-pcs-red/5 p-4 transition"
+                  >
+                    <input
+                      type="radio"
+                      name="shop"
+                      value="auto_repair"
+                      checked
+                      class="mt-1 h-4 w-4 accent-pcs-red"
+                    />
+                    <span class="min-w-0">
+                      <span class="flex items-center gap-1.5 font-display text-xl font-bold uppercase text-pcs-black">
+                        <Wrench class="h-4 w-4 text-pcs-red" aria-hidden="true" />
+                        <span>13920 Mechanic Shop</span>
+                      </span>
+                      <span class="mt-0.5 block text-xs text-gray-600">
+                        Oil, brakes, alignments, tires, mufflers, diagnostics, suspension &amp; fleets
+                      </span>
+                    </span>
+                  </label>
+
+                  <label
+                    id="shop-card-auto_body"
+                    class="flex cursor-pointer items-start gap-3 rounded-xl border-2 border-gray-200 bg-white p-4 transition hover:border-gray-300"
+                  >
+                    <input
+                      type="radio"
+                      name="shop"
+                      value="auto_body"
+                      class="mt-1 h-4 w-4 accent-pcs-red"
+                    />
+                    <span class="min-w-0">
+                      <span class="flex items-center gap-1.5 font-display text-xl font-bold uppercase text-pcs-black">
+                        <ShieldCheck class="h-4 w-4 text-pcs-red" aria-hidden="true" />
+                        <span>13801 Auto Body Shop</span>
+                      </span>
+                      <span class="mt-0.5 block text-xs text-gray-600">
+                        Collision, frame shop, insurance claims, box truck body, undercoating &amp; detailing
+                      </span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- 2. Contact Info -->
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="customer_name" class="block text-xs font-bold uppercase tracking-wider text-gray-700">
+                    Your Name *
+                  </label>
+                  <input
+                    id="customer_name"
+                    name="customer_name"
+                    type="text"
+                    required
+                    maxlength="100"
+                    autocomplete="name"
+                    placeholder="First &amp; Last Name"
+                    class="mt-1.5 block w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-pcs-black shadow-sm focus:border-pcs-red focus:outline-none focus:ring-2 focus:ring-pcs-red/20"
+                  />
+                </div>
+                <div>
+                  <label for="customer_phone" class="block text-xs font-bold uppercase tracking-wider text-gray-700">
+                    Phone Number *
+                  </label>
+                  <input
+                    id="customer_phone"
+                    name="customer_phone"
+                    type="tel"
+                    required
+                    maxlength="32"
+                    autocomplete="tel"
+                    placeholder="(216) 555-0199"
+                    class="mt-1.5 block w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-pcs-black shadow-sm focus:border-pcs-red focus:outline-none focus:ring-2 focus:ring-pcs-red/20"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="customer_email" class="block text-xs font-bold uppercase tracking-wider text-gray-700">
+                    Email Address <span class="font-normal text-gray-500">(Optional unless email reply preferred)</span>
+                  </label>
+                  <input
+                    id="customer_email"
+                    name="customer_email"
+                    type="email"
+                    maxlength="160"
+                    autocomplete="email"
+                    placeholder="you@example.com"
+                    class="mt-1.5 block w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-pcs-black shadow-sm focus:border-pcs-red focus:outline-none focus:ring-2 focus:ring-pcs-red/20"
+                  />
+                </div>
+                <div>
+                  <label for="preferred_contact" class="block text-xs font-bold uppercase tracking-wider text-gray-700">
+                    Preferred Reply Method
+                  </label>
+                  <select
+                    id="preferred_contact"
+                    name="preferred_contact"
+                    class="mt-1.5 block w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-pcs-black shadow-sm focus:border-pcs-red focus:outline-none focus:ring-2 focus:ring-pcs-red/20"
+                  >
+                    <option value="phone">Phone Call</option>
+                    <option value="email">Email Reply</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- 3. Vehicle & Service Details -->
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="vehicle_info" class="block text-xs font-bold uppercase tracking-wider text-gray-700">
+                    Vehicle (Year / Make / Model) *
+                  </label>
+                  <input
+                    id="vehicle_info"
+                    name="vehicle_info"
+                    type="text"
+                    required
+                    maxlength="140"
+                    placeholder="e.g., 2019 Honda CR-V"
+                    class="mt-1.5 block w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-pcs-black shadow-sm focus:border-pcs-red focus:outline-none focus:ring-2 focus:ring-pcs-red/20"
+                  />
+                </div>
+                <div>
+                  <label for="service_category" class="block text-xs font-bold uppercase tracking-wider text-gray-700">
+                    Service Needed *
+                  </label>
+                  <select
+                    id="service_category"
+                    name="service_category"
+                    required
+                    class="mt-1.5 block w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-pcs-black shadow-sm focus:border-pcs-red focus:outline-none focus:ring-2 focus:ring-pcs-red/20"
+                  >
+                    {mechanicServices.map((svc) => (
+                      <option value={svc.label} data-slug={svc.slug}>
+                        {svc.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="preferred_dropoff" class="block text-xs font-bold uppercase tracking-wider text-gray-700">
+                    Preferred Weekday Drop-Off
+                  </label>
+                  <select
+                    id="preferred_dropoff"
+                    name="preferred_dropoff"
+                    class="mt-1.5 block w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-pcs-black shadow-sm focus:border-pcs-red focus:outline-none focus:ring-2 focus:ring-pcs-red/20"
+                  >
+                    <option value="Next available weekday morning">Next available weekday morning</option>
+                    <option value="Later this week (Mon–Fri)">Later this week (Mon–Fri)</option>
+                    <option value="Flexible — call me to coordinate">Flexible — call me to coordinate</option>
+                    <option value="Just looking for an estimate first">Just looking for an estimate first</option>
+                  </select>
+                </div>
+
+                <!-- Shown strictly when 13801 Auto Body is selected -->
+                <div id="pcs-insurance-field" class="hidden">
+                  <label for="insurance_carrier" class="block text-xs font-bold uppercase tracking-wider text-gray-700">
+                    Insurance Carrier <span class="font-normal text-gray-500">(Optional)</span>
+                  </label>
+                  <input
+                    id="insurance_carrier"
+                    name="insurance_carrier"
+                    type="text"
+                    maxlength="100"
+                    placeholder="e.g., Progressive, GEICO, or Self-Pay"
+                    class="mt-1.5 block w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-pcs-black shadow-sm focus:border-pcs-red focus:outline-none focus:ring-2 focus:ring-pcs-red/20"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="message" class="block text-xs font-bold uppercase tracking-wider text-gray-700">
+                  How Can We Help? *
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  required
+                  maxlength="1500"
+                  placeholder="Share symptoms, tire size, warning lights, or accident/detailing details..."
+                  class="mt-1.5 block w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-pcs-black shadow-sm focus:border-pcs-red focus:outline-none focus:ring-2 focus:ring-pcs-red/20"
+                ></textarea>
+              </div>
+
+              <!-- Optional Future Email Campaign Opt-In (Unchecked by Default) -->
+              <label class="flex cursor-pointer items-start gap-2.5 rounded-lg border border-gray-200 bg-pcs-light/70 p-3.5 text-xs text-gray-700">
+                <input
+                  id="marketing_opt_in"
+                  name="marketing_opt_in"
+                  type="checkbox"
+                  class="mt-0.5 h-4 w-4 shrink-0 accent-pcs-red"
+                />
+                <span>
+                  <strong>Optional:</strong> Send me occasional PCS Automotive seasonal maintenance reminders (winter oil, spring detailing, alignment specials). Unsubscribe anytime — we never sell or share your email.
+                </span>
+              </label>
+
+              <!-- Zero-CLS Reserved Cloudflare Turnstile Container -->
+              <div class="min-h-[68px]">
+                <div id="pcs-turnstile-slot" class="flex min-h-[68px] items-center"></div>
+              </div>
+
+              <!-- Inline Error Alert -->
+              <div
+                id="pcs-form-error"
+                role="alert"
+                class="hidden rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
+              ></div>
+
+              <!-- Submit Row -->
+              <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <button
+                  id="pcs-submit-btn"
+                  type="submit"
+                  class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-pcs-red px-6 py-3 text-sm font-bold uppercase tracking-wider text-white shadow-md shadow-pcs-red/25 transition hover:bg-pcs-red-dark disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  <Send class="h-4 w-4" aria-hidden="true" />
+                  <span id="pcs-submit-label">Send Request to Shop</span>
+                </button>
+                <p class="text-xs text-gray-500">
+                  Protected by Cloudflare Turnstile. See our{' '}
+                  <a href="/policies/#privacy" class="font-semibold text-pcs-red underline hover:text-pcs-black">
+                    Privacy &amp; Service Policies
+                  </a>.
+                </p>
+              </div>
+            </form>
+          </div>
+
+          <!-- Confirmation State -->
+          <div id="pcs-form-success" class="hidden space-y-5 py-4" role="status" aria-live="polite">
+            <div class="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-5">
+              <CircleCheck class="mt-0.5 h-6 w-6 shrink-0 text-emerald-600" aria-hidden="true" />
+              <div>
+                <h2 class="font-display text-3xl font-extrabold uppercase text-pcs-black">
+                  Request Received
+                </h2>
+                <p id="pcs-success-detail" class="mt-1.5 text-sm leading-relaxed text-gray-700">
+                  Thank you! Your request has been saved and routed to our Cleveland Triskett Road team. A real staff member will follow up during business hours (Mon–Fri 7:30 AM – 5:00 PM).
+                </p>
+                <p id="pcs-success-ref" class="mt-2 text-xs font-mono text-gray-500"></p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <a
+                id="pcs-success-call"
+                href={business.locations.autoRepair.phoneHref}
+                data-track-shop="auto_repair"
+                data-track-placement="contact_success"
+                class="inline-flex items-center gap-2 rounded-lg bg-pcs-red px-5 py-3 text-sm font-bold text-white transition hover:bg-pcs-red-dark"
+              >
+                <Phone class="h-4 w-4" aria-hidden="true" />
+                <span id="pcs-success-call-label">Call {business.locations.autoRepair.phoneDisplay}</span>
+              </a>
+              <a
+                id="pcs-success-directions"
+                href={business.locations.autoRepair.directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track-shop="auto_repair"
+                data-track-placement="contact_success"
+                class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-5 py-3 text-sm font-bold text-pcs-black transition hover:border-pcs-red"
+              >
+                <Navigation class="h-4 w-4 text-pcs-red" aria-hidden="true" />
+                <span>Open Google Maps Directions</span>
+              </a>
+              <button
+                id="pcs-send-another"
+                type="button"
+                class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-pcs-light px-4 py-3 text-sm font-semibold text-gray-700 transition hover:bg-gray-200"
+              >
+                <span>Send Another Request</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDEBAR: DIRECT TWO-SHOP CONTACTS -->
+      <aside class="space-y-5 lg:col-span-4">
+        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-pcs-red">
+            <Wrench class="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Mechanic Shop &bull; 13920 Triskett</span>
+          </span>
+          <h2 class="mt-1.5 font-display text-2xl font-extrabold uppercase text-pcs-black">
+            PCS Automotive Inc
+          </h2>
+          <p class="mt-1.5 text-xs leading-relaxed text-gray-600">
+            Oil changes ($50/$75), brake pads &amp; rotors ($375/$475), $150 alignments (drop-off req.), new tires, mufflers, diagnostics, suspension &amp; fleets.
+          </p>
+          <div class="mt-4 space-y-2.5">
+            <a
+              href={business.locations.autoRepair.phoneHref}
+              data-track-shop="auto_repair"
+              data-track-placement="contact_sidebar"
+              class="flex w-full items-center justify-center gap-2 rounded-lg bg-pcs-red px-4 py-2.5 text-sm font-bold text-white transition hover:bg-pcs-red-dark"
+            >
+              <Phone class="h-4 w-4" aria-hidden="true" />
+              <span>{business.locations.autoRepair.phoneDisplay}</span>
+            </a>
+            <a
+              href={business.locations.autoRepair.directionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-shop="auto_repair"
+              data-track-placement="contact_sidebar"
+              class="flex w-full items-center justify-center gap-2 rounded-lg border border-gray-300 bg-pcs-light px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-pcs-black transition hover:border-pcs-red"
+            >
+              <MapPin class="h-3.5 w-3.5 text-pcs-red" aria-hidden="true" />
+              <span>13920 Triskett Rd, Cleveland 44111</span>
+            </a>
+          </div>
+          <p id="pcs-13920-financing-note" class="mt-3 text-xs text-gray-600">
+            Unexpected mechanical repair over $300?{' '}
+            <a href="/financing/" class="font-semibold text-pcs-red underline hover:text-pcs-black">
+              View 13920 Snap Loan Financing
+            </a>
+            .
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-pcs-red">
+            <ShieldCheck class="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Auto Body Shop &bull; 13801 Triskett</span>
+          </span>
+          <h2 class="mt-1.5 font-display text-2xl font-extrabold uppercase text-pcs-black">
+            PCS Auto Body Shop
+          </h2>
+          <p class="mt-1.5 text-xs leading-relaxed text-gray-600">
+            Collision repair, structural frame shop, box truck &amp; van body work, Ohio Right to Choose insurance claims, undercoating ($800+ cars) &amp; detailing ($250+ cars).
+          </p>
+          <div class="mt-4 space-y-2.5">
+            <a
+              href={business.locations.autoBody.phoneHref}
+              data-track-shop="auto_body"
+              data-track-placement="contact_sidebar"
+              class="flex w-full items-center justify-center gap-2 rounded-lg bg-pcs-black px-4 py-2.5 text-sm font-bold text-white transition hover:bg-pcs-gunmetal"
+            >
+              <Phone class="h-4 w-4 text-pcs-red-light" aria-hidden="true" />
+              <span>{business.locations.autoBody.phoneDisplay}</span>
+            </a>
+            <a
+              href={business.locations.autoBody.directionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-shop="auto_body"
+              data-track-placement="contact_sidebar"
+              class="flex w-full items-center justify-center gap-2 rounded-lg border border-gray-300 bg-pcs-light px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-pcs-black transition hover:border-pcs-red"
+            >
+              <MapPin class="h-3.5 w-3.5 text-pcs-red" aria-hidden="true" />
+              <span>13801 Triskett Rd, Cleveland 44111</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-gray-200 bg-pcs-charcoal p-5 text-white">
+          <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-pcs-red-light">
+            <Clock class="h-4 w-4" aria-hidden="true" />
+            <span>Shop Hours &amp; Direct Email</span>
+          </p>
+          <p class="mt-2 text-sm font-semibold">{business.hours.summary}</p>
+          <p class="text-xs text-gray-300">{business.hours.weekend} &bull; {business.dropOffNote}</p>
+          <a
+            href={`mailto:${business.email}`}
+            class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-white underline decoration-pcs-red underline-offset-4 hover:text-pcs-red-light"
+          >
+            <Mail class="h-4 w-4 text-pcs-red-light" aria-hidden="true" />
+            <span>{business.email}</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script id="pcs-contact-config" type="application/json" set:html={contactConfigJson}></script>
+  <script>
+    import { getAttribution } from '@/lib/tracking';
+
+    interface ServiceOption {
+      slug: string;
+      label: string;
+    }
+
+    interface ContactConfig {
+      endpoint: string;
+      turnstileSiteKey: string;
+      mechanicServices: ServiceOption[];
+      autoBodyServices: ServiceOption[];
+      shops: Record<
+        'auto_repair' | 'auto_body',
+        { label: string; street: string; phoneDisplay: string; phoneHref: string; directionsUrl: string }
+      >;
+    }
+
+    declare global {
+      interface Window {
+        turnstile?: {
+          render: (
+            el: HTMLElement | string,
+            opts: {
+              sitekey: string;
+              theme?: 'light' | 'dark' | 'auto';
+              callback?: (token: string) => void;
+              'expired-callback'?: () => void;
+              'error-callback'?: () => void;
+            }
+          ) => string;
+          reset?: (widgetId?: string) => void;
+        };
+      }
+    }
+
+    const configEl = document.getElementById('pcs-contact-config');
+    const form = document.getElementById('pcs-contact-form') as HTMLFormElement | null;
+    if (configEl && form) {
+      const cfg = JSON.parse(configEl.textContent || '{}') as ContactConfig;
+      const mountedAt = Date.now();
+      let turnstileToken = '';
+      let turnstileLoaded = false;
+      let turnstileWidgetId: string | undefined;
+
+      const shopRadios = Array.from(
+        form.querySelectorAll<HTMLInputElement>('input[name="shop"]')
+      );
+      const cardMech = document.getElementById('shop-card-auto_repair');
+      const cardBody = document.getElementById('shop-card-auto_body');
+      const serviceSelect = document.getElementById('service_category') as HTMLSelectElement | null;
+      const insuranceWrap = document.getElementById('pcs-insurance-field');
+      const insuranceInput = document.getElementById('insurance_carrier') as HTMLInputElement | null;
+      const turnstileSlot = document.getElementById('pcs-turnstile-slot');
+      const errorBox = document.getElementById('pcs-form-error');
+      const submitBtn = document.getElementById('pcs-submit-btn') as HTMLButtonElement | null;
+      const submitLabel = document.getElementById('pcs-submit-label');
+      const formContainer = document.getElementById('pcs-form-container');
+      const successBox = document.getElementById('pcs-form-success');
+      const successDetail = document.getElementById('pcs-success-detail');
+      const successRef = document.getElementById('pcs-success-ref');
+      const successCall = document.getElementById('pcs-success-call') as HTMLAnchorElement | null;
+      const successCallLabel = document.getElementById('pcs-success-call-label');
+      const successDirections = document.getElementById(
+        'pcs-success-directions'
+      ) as HTMLAnchorElement | null;
+      const sendAnotherBtn = document.getElementById('pcs-send-another');
+
+      function getSelectedShop(): 'auto_repair' | 'auto_body' {
+        const checked = shopRadios.find((r) => r.checked)?.value;
+        return checked === 'auto_body' ? 'auto_body' : 'auto_repair';
+      }
+
+      function populateServices(shop: 'auto_repair' | 'auto_body', preferredSlug = '') {
+        if (!serviceSelect) return;
+        const list = shop === 'auto_body' ? cfg.autoBodyServices : cfg.mechanicServices;
+        serviceSelect.innerHTML = '';
+        for (const item of list) {
+          const opt = document.createElement('option');
+          opt.value = item.label;
+          opt.textContent = item.label;
+          opt.dataset.slug = item.slug;
+          if (preferredSlug && item.slug === preferredSlug) {
+            opt.selected = true;
+          }
+          serviceSelect.appendChild(opt);
+        }
+      }
+
+      function syncShopUi(preferredSlug = '') {
+        const shop = getSelectedShop();
+        const isBody = shop === 'auto_body';
+
+        if (cardMech && cardBody) {
+          cardMech.classList.toggle('border-pcs-red', !isBody);
+          cardMech.classList.toggle('bg-pcs-red/5', !isBody);
+          cardMech.classList.toggle('border-gray-200', isBody);
+          cardMech.classList.toggle('bg-white', isBody);
+
+          cardBody.classList.toggle('border-pcs-red', isBody);
+          cardBody.classList.toggle('bg-pcs-red/5', isBody);
+          cardBody.classList.toggle('border-gray-200', !isBody);
+          cardBody.classList.toggle('bg-white', !isBody);
+        }
+
+        if (insuranceWrap) {
+          insuranceWrap.classList.toggle('hidden', !isBody);
+        }
+        if (!isBody && insuranceInput) {
+          insuranceInput.value = '';
+        }
+
+        populateServices(shop, preferredSlug);
+      }
+
+      function renderTurnstileWidget() {
+        if (!turnstileSlot || !cfg.turnstileSiteKey || !window.turnstile || turnstileWidgetId) return;
+        turnstileWidgetId = window.turnstile.render(turnstileSlot, {
+          sitekey: cfg.turnstileSiteKey,
+          theme: 'light',
+          callback: (token: string) => {
+            turnstileToken = token;
+          },
+          'expired-callback': () => {
+            turnstileToken = '';
+          },
+          'error-callback': () => {
+            turnstileToken = '';
+          },
+        });
+      }
+
+      function ensureTurnstileLoaded() {
+        if (turnstileLoaded || !cfg.turnstileSiteKey) return;
+        turnstileLoaded = true;
+        if (window.turnstile) {
+          renderTurnstileWidget();
+          return;
+        }
+        const script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true;
+        script.defer = true;
+        script.onload = () => renderTurnstileWidget();
+        document.head.appendChild(script);
+      }
+
+      // Lazy-load Turnstile on first interaction or when form enters viewport
+      form.addEventListener('focusin', ensureTurnstileLoaded, { once: true });
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              ensureTurnstileLoaded();
+              observer.disconnect();
+            }
+          },
+          { rootMargin: '200px 0px' }
+        );
+        observer.observe(form);
+      } else {
+        ensureTurnstileLoaded();
+      }
+
+      // Pre-select shop & service from ?shop= & ?service= URL parameters
+      const params = new URLSearchParams(window.location.search);
+      const urlShop = (params.get('shop') || '').toLowerCase();
+      const urlService = (params.get('service') || '').toLowerCase();
+      if (urlShop === 'auto-body' || urlShop === 'auto_body' || urlShop === 'body') {
+        const bodyRadio = shopRadios.find((r) => r.value === 'auto_body');
+        if (bodyRadio) bodyRadio.checked = true;
+      }
+      syncShopUi(urlService);
+
+      shopRadios.forEach((radio) => {
+        radio.addEventListener('change', () => syncShopUi());
+      });
+
+      function showError(msg: string) {
+        if (!errorBox) return;
+        errorBox.textContent = msg;
+        errorBox.classList.remove('hidden');
+      }
+
+      function clearError() {
+        if (!errorBox) return;
+        errorBox.textContent = '';
+        errorBox.classList.add('hidden');
+      }
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        clearError();
+        ensureTurnstileLoaded();
+
+        const data = new FormData(form);
+        const shop = getSelectedShop();
+        const customerName = String(data.get('customer_name') || '').trim();
+        const customerPhone = String(data.get('customer_phone') || '').trim();
+        const customerEmail = String(data.get('customer_email') || '').trim();
+        const vehicleInfo = String(data.get('vehicle_info') || '').trim();
+        const serviceCategory = String(data.get('service_category') || '').trim();
+        const preferredContact = String(data.get('preferred_contact') || 'phone').trim();
+        const preferredDropoff = String(data.get('preferred_dropoff') || '').trim();
+        const insuranceCarrier =
+          shop === 'auto_body' ? String(data.get('insurance_carrier') || '').trim() : '';
+        const message = String(data.get('message') || '').trim();
+        const websiteUrl = String(data.get('website_url') || '').trim();
+        const marketingOptIn = form.querySelector<HTMLInputElement>('#marketing_opt_in')?.checked === true;
+
+        if (customerName.length < 2) return showError('Please enter your name.');
+        if (customerPhone.replace(/\D/g, '').length < 7) {
+          return showError('Please enter a valid phone number so we can reach you.');
+        }
+        if (preferredContact === 'email' && !customerEmail) {
+          return showError('Please enter your email address if you prefer an email reply.');
+        }
+        if (vehicleInfo.length < 2) {
+          return showError('Please include your vehicle year, make, and model.');
+        }
+        if (message.length < 3) {
+          return showError('Please include a brief note about the repair or estimate you need.');
+        }
+        if (cfg.turnstileSiteKey && !turnstileToken) {
+          return showError('Please complete the verification check above before submitting.');
+        }
+
+        if (submitBtn) submitBtn.disabled = true;
+        if (submitLabel) submitLabel.textContent = 'Sending Request...';
+
+        try {
+          const attr = getAttribution();
+          const res = await fetch(cfg.endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              shop,
+              customer_name: customerName,
+              customer_phone: customerPhone,
+              customer_email: customerEmail,
+              vehicle_info: vehicleInfo,
+              service_category: serviceCategory,
+              preferred_contact: preferredContact,
+              preferred_dropoff: preferredDropoff,
+              insurance_carrier: insuranceCarrier,
+              message,
+              marketing_opt_in: marketingOptIn,
+              website_url: websiteUrl,
+              turnstile_token: turnstileToken,
+              form_elapsed_ms: Date.now() - mountedAt,
+              page_path: window.location.pathname,
+              click_id: attr.click_id,
+              code: attr.code,
+              utm_source: attr.utm_source,
+              utm_medium: attr.utm_medium,
+              utm_campaign: attr.utm_campaign,
+              utm_content: attr.utm_content,
+              gclid: attr.gclid,
+              gbraid: attr.gbraid,
+              wbraid: attr.wbraid,
+              fbclid: attr.fbclid,
+            }),
+          });
+
+          const json = (await res.json().catch(() => ({}))) as {
+            ok?: boolean;
+            id?: string;
+            error?: string;
+          };
+
+          if (!res.ok || !json.ok) {
+            showError(
+              json.error ||
+                'Unable to send right now. Please call our shop directly or email info@pcsautomotive.com.'
+            );
+            return;
+          }
+
+          // Emit strictly non-PII conversion event to GA4 / GTM
+          try {
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'quote_request', {
+                shop,
+                service_category: serviceCategory,
+                page_path: window.location.pathname,
+              });
+            }
+          } catch {
+            // Never block confirmation UI
+          }
+
+          const shopMeta = cfg.shops[shop];
+          if (successDetail) {
+            successDetail.textContent = `Thank you! Your request has been routed to ${shopMeta.label} (${shopMeta.street}). A real team member will follow up during business hours (Mon–Fri 7:30 AM – 5:00 PM).`;
+          }
+          if (successRef && json.id) {
+            successRef.textContent = `Reference ID: ${json.id}`;
+          }
+          if (successCall && successCallLabel) {
+            successCall.href = shopMeta.phoneHref;
+            successCall.setAttribute('data-track-shop', shop);
+            successCallLabel.textContent = `Call ${shopMeta.phoneDisplay}`;
+          }
+          if (successDirections) {
+            successDirections.href = shopMeta.directionsUrl;
+            successDirections.setAttribute('data-track-shop', shop);
+          }
+
+          formContainer?.classList.add('hidden');
+          successBox?.classList.remove('hidden');
+          successBox?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } catch {
+          showError(
+            'Network issue while sending your request. Please call us directly or email info@pcsautomotive.com.'
+          );
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+          if (submitLabel) submitLabel.textContent = 'Send Request to Shop';
+        }
+      });
+
+      sendAnotherBtn?.addEventListener('click', () => {
+        form.reset();
+        turnstileToken = '';
+        if (window.turnstile && typeof window.turnstile.reset === 'function' && turnstileWidgetId) {
+          window.turnstile.reset(turnstileWidgetId);
+        }
+        syncShopUi();
+        clearError();
+        successBox?.classList.add('hidden');
+        formContainer?.classList.remove('hidden');
+      });
+    }
+  </script>
+</BaseLayout>
