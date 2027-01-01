@@ -173,7 +173,7 @@ assertFile('llms.txt', (c) => {
   }
 });
 
-// Flat single-file dist/sitemap.xml (<urlset> with all 13 canonical URLs)
+// Flat single-file dist/sitemap.xml (<urlset> with all 19 canonical URLs)
 assertFile('sitemap.xml', (c) => {
   if (/<sitemapindex\b/i.test(c)) {
     errors.push('dist/sitemap.xml must be a flat <urlset>, NOT a <sitemapindex>');
@@ -243,7 +243,16 @@ const cssBundleText = fs.existsSync(astroDir)
       .join('\n')
   : '';
 
-// 2. Banned copy rules (blocking)
+// 2. Banned copy rules & secret leak patterns (blocking)
+const SECRET_LEAK_PATTERNS = [
+  /cfat_|PCS_TRACKING_ADMIN_KEY|RESEND_API_KEY|TURNSTILE_SECRET_KEY=/i,
+  /\bre_[A-Za-z0-9_]{20,}\b/,
+];
+
+function hasSecretLeak(text) {
+  return SECRET_LEAK_PATTERNS.some((re) => re.test(text));
+}
+
 const BANNED_COPY_RULES = [
   { id: 'legacy-typo', pattern: /\b(deductables|collison|comeplete\s+tune|qualityn|serivce)\b/i },
   { id: 'retired-uncoating', pattern: /\buncoating\b/i },
@@ -275,11 +284,12 @@ const BANNED_COPY_RULES = [
   },
   { id: 'customer-supplied-parts', pattern: /\bcustomer[- ]supplied\s+parts?\b/i },
   { id: 'retired-employee-photo', pattern: /03-mechanic-service-bay/i },
+  { id: 'legacy-gmail', pattern: /pcsauto1@gmail\.com/i },
 ];
 
 const WARN_COPY_RULES = [];
 
-// Enforce BANNED_COPY_RULES on dist/llms.txt as well as HTML pages
+// Enforce BANNED_COPY_RULES & secret leak rules on dist/llms.txt as well as HTML pages
 const llmsDistPath = path.join(distDir, 'llms.txt');
 if (fs.existsSync(llmsDistPath)) {
   const llmsContent = fs.readFileSync(llmsDistPath, 'utf8');
@@ -287,6 +297,19 @@ if (fs.existsSync(llmsDistPath)) {
     const match = llmsContent.match(rule.pattern);
     if (match) {
       errors.push(`Banned copy [${rule.id}] "${match[0]}" found in dist/llms.txt`);
+    }
+  }
+  if (hasSecretLeak(llmsContent)) {
+    errors.push('Potential secret leak detected in dist/llms.txt');
+  }
+}
+
+// Enforce secret leak rules across emitted client JS bundles (never matching public 0x4AAA... Turnstile sitekey)
+if (fs.existsSync(astroDir)) {
+  for (const file of fs.readdirSync(astroDir).filter((f) => f.endsWith('.js'))) {
+    const jsContent = fs.readFileSync(path.join(astroDir, file), 'utf8');
+    if (hasSecretLeak(jsContent)) {
+      errors.push(`Potential secret leak detected in dist/_astro/${file}`);
     }
   }
 }
@@ -321,8 +344,11 @@ for (const [page, html] of Object.entries(pageContents)) {
   ) {
     errors.push(`Missing Google Ads conversion labels in dist/${page}`);
   }
-  if (/cfat_|PCS_TRACKING_ADMIN_KEY/i.test(html)) {
+  if (hasSecretLeak(html)) {
     errors.push(`Potential secret leak detected in dist/${page}`);
+  }
+  if (/pcsauto1@gmail\.com/i.test(html)) {
+    errors.push(`Banned copy [legacy-gmail] "pcsauto1@gmail.com" found in raw HTML of dist/${page}`);
   }
 
   // Strictly isolate web form to /contact/ only (#56 amended 2027-01-01)

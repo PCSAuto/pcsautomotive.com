@@ -521,7 +521,7 @@ const contactConfigJson = JSON.stringify({
 
   <script id="pcs-contact-config" type="application/json" set:html={contactConfigJson}></script>
   <script>
-    import { getAttribution } from '@/lib/tracking';
+    import { emitThirdPartyConversion, getAttribution } from '@/lib/tracking';
 
     interface ServiceOption {
       slug: string;
@@ -788,18 +788,19 @@ const contactConfigJson = JSON.stringify({
             return;
           }
 
-          // Emit strictly non-PII conversion event to GA4 / GTM
-          try {
-            if (typeof window.gtag === 'function') {
-              window.gtag('event', 'quote_request', {
-                shop,
-                service_category: serviceCategory,
-                page_path: window.location.pathname,
-              });
+          // Emit strictly non-PII conversion event to GA4 / GTM / configured Ads / Zaraz
+          // (Worker POST /contact already persisted the D1 quote_request event — no double-POST to /e)
+          emitThirdPartyConversion(
+            'quote_request',
+            {
+              shop,
+              placement: 'contact_form',
+              target_value: shop,
+            },
+            {
+              service_category: serviceCategory,
             }
-          } catch {
-            // Never block confirmation UI
-          }
+          );
 
           const shopMeta = cfg.shops[shop];
           if (successDetail) {

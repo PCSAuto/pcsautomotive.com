@@ -24,6 +24,7 @@ declare global {
   interface Window {
     __pcsTrackEndpoint?: string;
     __pcsTrackEvent?: (eventName: string, payload?: TrackingEventPayload) => void;
+    __pcsGoogleAdsConversions?: Record<string, string>;
     gtag?: (...args: unknown[]) => void;
     dataLayer?: Record<string, unknown>[];
     zaraz?: { track?: (name: string, props?: Record<string, unknown>) => void };
@@ -183,19 +184,35 @@ function inferPlacement(el: Element): string {
   return 'page_body';
 }
 
-export function trackEvent(eventName: string, payload: TrackingEventPayload = {}): void {
-  const shop = payload.shop ?? '';
-  const targetValue = payload.target_value ?? '';
-  if (shouldSkipDuplicateEvent(eventName, shop, targetValue)) {
-    return;
+function getGoogleAdsConversions(): Record<string, string> {
+  if (Object.keys(googleAdsConversions).length > 0) return googleAdsConversions;
+  if (window.__pcsGoogleAdsConversions) return window.__pcsGoogleAdsConversions;
+  try {
+    const raw = document
+      .querySelector('meta[name="pcs-gads-conversions"]')
+      ?.getAttribute('content');
+    if (raw) {
+      const parsed = JSON.parse(raw) as Record<string, string>;
+      googleAdsConversions = { ...parsed };
+      window.__pcsGoogleAdsConversions = { ...parsed };
+      return googleAdsConversions;
+    }
+  } catch {
+    // Ignore malformed conversion metadata
   }
+  return {};
+}
 
+function buildEventData(
+  eventName: string,
+  payload: TrackingEventPayload = {}
+): Record<string, string | number | boolean> {
   const attr = getAttribution();
-  const data = {
+  return {
     event_name: eventName,
-    shop,
+    shop: payload.shop ?? '',
     placement: payload.placement ?? '',
-    target_value: targetValue,
+    target_value: payload.target_value ?? '',
     page_path: window.location.pathname,
     click_id: attr.click_id,
     code: attr.code,
@@ -208,6 +225,54 @@ export function trackEvent(eventName: string, payload: TrackingEventPayload = {}
     wbraid: attr.wbraid,
     fbclid: attr.fbclid,
   };
+}
+
+function fanOutThirdParty(
+  eventName: string,
+  data: Record<string, string | number | boolean>
+): void {
+  // GA4 / GTM / Google Ads Conversions / Cloudflare Zaraz fan-out (if enabled)
+  try {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, data);
+      const sendTo = getGoogleAdsConversions()[eventName];
+      if (sendTo) {
+        window.gtag('event', 'conversion', {
+          send_to: sendTo,
+          value: 1.0,
+          currency: 'USD',
+          transport_type: 'beacon',
+        });
+      }
+    } else if (Array.isArray(window.dataLayer)) {
+      window.dataLayer.push({ event: eventName, ...data });
+    }
+    window.zaraz?.track?.(eventName, data);
+  } catch {
+    // Ignore third-party script errors
+  }
+}
+
+export function emitThirdPartyConversion(
+  eventName: string,
+  payload: TrackingEventPayload = {},
+  extraParams: Record<string, string | number | boolean> = {}
+): void {
+  const data = {
+    ...buildEventData(eventName, payload),
+    ...extraParams,
+  };
+  fanOutThirdParty(eventName, data);
+}
+
+export function trackEvent(eventName: string, payload: TrackingEventPayload = {}): void {
+  const shop = payload.shop ?? '';
+  const targetValue = payload.target_value ?? '';
+  if (shouldSkipDuplicateEvent(eventName, shop, targetValue)) {
+    return;
+  }
+
+  const data = buildEventData(eventName, { ...payload, shop, target_value: targetValue });
 
   // 1. First-party Cloudflare Worker beacon (zero ad-blocker loss, $0/mo)
   // Use CORS-safelisted text/plain so sendBeacon avoids a credentialed OPTIONS preflight.
@@ -235,25 +300,7 @@ export function trackEvent(eventName: string, payload: TrackingEventPayload = {}
   }
 
   // 2. GA4 / GTM / Google Ads Conversions / Cloudflare Zaraz fan-out (if enabled)
-  try {
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', eventName, data);
-      const sendTo = googleAdsConversions[eventName];
-      if (sendTo) {
-        window.gtag('event', 'conversion', {
-          send_to: sendTo,
-          value: 1.0,
-          currency: 'USD',
-          transport_type: 'beacon',
-        });
-      }
-    } else if (Array.isArray(window.dataLayer)) {
-      window.dataLayer.push({ event: eventName, ...data });
-    }
-    window.zaraz?.track?.(eventName, data);
-  } catch {
-    // Ignore third-party script errors
-  }
+  fanOutThirdParty(eventName, data);
 }
 
 export function initTracking(
@@ -263,6 +310,7 @@ export function initTracking(
   window.__pcsTrackEndpoint = eventEndpoint;
   window.__pcsTrackEvent = trackEvent;
   googleAdsConversions = { ...conversions };
+  window.__pcsGoogleAdsConversions = { ...conversions };
 
   // Capture & persist incoming campaign attribution silently
   const incoming = readUrlAttribution();

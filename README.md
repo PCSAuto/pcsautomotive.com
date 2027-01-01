@@ -40,7 +40,7 @@ Replace files in `src/assets/brand/` keeping the same filename:
 
 ## DNS & Deployment Docs
 
-Both `pcsautomotive.com` and `pcsautobody.com` are managed on **Cloudflare authoritative DNS** (with unproxied Google Workspace mail records, edge `301` redirects to canonical service pages, `410 Gone` for retired pre-2026 paths, HSTS & CSP response header transform rules including Snap Finance `img-src`, Early Hints, immutable `/_astro/*` edge caching, and first-party Google Tag Gateway `/metrics/gtm.js`). See **[docs/DNS-SETUP.md](./docs/DNS-SETUP.md)** for the historical pre-Cloudflare GitHub Pages onboarding record (`A`, `AAAA`, `CNAME`, and mail preservation invariants).
+Both `pcsautomotive.com` and `pcsautobody.com` are managed on **Cloudflare authoritative DNS** (with unproxied Google Workspace root mail records and unproxied Resend transactional mail records on `mail.pcsautomotive.com`, edge `301` redirects to canonical service pages with `/contact*` unblocked, `410 Gone` for retired pre-2026 paths, HSTS & CSP response header transform rules including Snap Finance `img-src`, Cloudflare Turnstile `challenges.cloudflare.com` `script-src`/`frame-src`, and `https://*.doubleclick.net` `img-src`, Early Hints, immutable `/_astro/*` edge caching, and first-party Google Tag Gateway `/metrics/gtm.js`). See **[docs/DNS-SETUP.md](./docs/DNS-SETUP.md)** for the historical pre-Cloudflare GitHub Pages onboarding record (`A`, `AAAA`, `CNAME`, and mail preservation invariants).
 
 ---
 
