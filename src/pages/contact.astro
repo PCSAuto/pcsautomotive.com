@@ -337,7 +337,11 @@ const contactConfigJson = JSON.stringify({
 
               <!-- Zero-CLS Reserved Cloudflare Turnstile Container -->
               <div class="min-h-[68px]">
-                <div id="pcs-turnstile-slot" class="flex min-h-[68px] items-center"></div>
+                <div id="pcs-turnstile-slot" class="flex min-h-[68px] items-center">
+                  <p id="pcs-turnstile-hint" class="text-xs text-gray-500">
+                    Quick spam check loads automatically as soon as you start filling out the form.
+                  </p>
+                </div>
               </div>
 
               <!-- Inline Error Alert -->
@@ -634,6 +638,8 @@ const contactConfigJson = JSON.stringify({
 
       function renderTurnstileWidget() {
         if (!turnstileSlot || !cfg.turnstileSiteKey || !window.turnstile || turnstileWidgetId) return;
+        const hint = document.getElementById('pcs-turnstile-hint');
+        if (hint) hint.remove();
         turnstileWidgetId = window.turnstile.render(turnstileSlot, {
           sitekey: cfg.turnstileSiteKey,
           theme: 'light',
@@ -664,22 +670,9 @@ const contactConfigJson = JSON.stringify({
         document.head.appendChild(script);
       }
 
-      // Lazy-load Turnstile on first interaction or when form enters viewport
+      // Load Turnstile on first user interaction inside the form so initial load stays fast & networkidle-clean
       form.addEventListener('focusin', ensureTurnstileLoaded, { once: true });
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            if (entries.some((e) => e.isIntersecting)) {
-              ensureTurnstileLoaded();
-              observer.disconnect();
-            }
-          },
-          { rootMargin: '200px 0px' }
-        );
-        observer.observe(form);
-      } else {
-        ensureTurnstileLoaded();
-      }
+      form.addEventListener('pointerdown', ensureTurnstileLoaded, { once: true });
 
       // Pre-select shop & service from ?shop= & ?service= URL parameters
       const params = new URLSearchParams(window.location.search);
