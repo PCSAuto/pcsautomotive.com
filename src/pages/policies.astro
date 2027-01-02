@@ -11,6 +11,8 @@ import {
   Clock,
   ArrowRight,
   CircleCheck,
+  HeartHandshake,
+  KeyRound,
 } from '@lucide/astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import business from '@/data/business.json';
@@ -23,8 +25,9 @@ const breadcrumbs = [
 const sections = [
   { id: 'payment', label: 'Payment & Card Fees' },
   { id: 'pricing-estimates', label: 'Pricing & Estimates' },
+  { id: 'first-responder-discount', label: '10% Hero Discount' },
   { id: 'warranty', label: 'Warranty' },
-  { id: 'free-services', label: 'Free Amenities & Loaners' },
+  { id: 'free-services', label: 'Free Amenities, Key Drop & Towing' },
   { id: 'collision-insurance', label: 'Collision & Insurance' },
   { id: 'privacy', label: 'Privacy & Cookies' },
 ];
@@ -248,6 +251,37 @@ const sections = [
         </div>
       </section>
 
+      <!-- 2B. FIRST RESPONDERS, HEALTHCARE & MILITARY 10% DISCOUNT -->
+      <section
+        id="first-responder-discount"
+        class="scroll-mt-28 overflow-hidden rounded-2xl border border-pcs-red/30 bg-white shadow-md"
+      >
+        <div class="border-b border-pcs-red/20 bg-pcs-red/5 px-6 py-5 sm:px-8">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-pcs-red">
+            <HeartHandshake class="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Community Appreciation &bull; Both 13920 &amp; 13801 Triskett Rd</span>
+          </span>
+          <h2 class="mt-1 font-display text-3xl font-extrabold uppercase tracking-tight text-pcs-black sm:text-4xl">
+            10% First Responders, Healthcare &amp; Military Discount
+          </h2>
+        </div>
+        <div class="space-y-4 p-6 text-sm leading-relaxed text-gray-700 sm:p-8 sm:text-base">
+          <p>
+            To thank those who serve our community, PCS Automotive offers <strong>10% off total invoice</strong> (<strong>no dollar cap</strong>) for all <strong>first responders, police, fire, EMS, nurses, doctors, and military personnel</strong> presenting a <strong>valid ID or badge at drop-off</strong>.
+          </p>
+          <ul class="space-y-2.5 text-sm">
+            <li class="flex items-start gap-2.5">
+              <CircleCheck class="mt-0.5 h-4 w-4 shrink-0 text-pcs-red" aria-hidden="true" />
+              <span><strong>Eligible Facilities &amp; Customer-Pay Invoices:</strong> Applies across both <strong>13920 Mechanic Shop</strong> and <strong>13801 Auto Body Shop</strong> on all customer-pay invoices &mdash; including fixed-price oil changes ($50/$75), brake pads &amp; rotors ($375/$475), and tires (as well as customer-pay undercoating, detailing, and body work).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CircleCheck class="mt-0.5 h-4 w-4 shrink-0 text-pcs-red" aria-hidden="true" />
+              <span><strong>Statutory Insurance Exclusion (ORC &sect; 2913.47):</strong> Strictly excludes insurance deductibles and insurance-paid collision claims.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
       <!-- 3. WARRANTY POLICY -->
       <section
         id="warranty"
@@ -327,6 +361,32 @@ const sections = [
                 Free Standard Bulb Replacement (standard incandescent/halogen bulbs only; excludes specialty LED/HID assemblies and bumper/housing removal) at our 13920 Triskett Rd Mechanic Shop.
               </p>
             </div>
+            <div class="rounded-xl border border-gray-200 bg-pcs-light p-4">
+              <h3 class="font-display text-xl font-bold uppercase text-pcs-black">
+                Free Pre-Purchase Used-Car Inspection
+              </h3>
+              <p class="mt-1.5 text-sm text-gray-600">
+                Complimentary 2-shop inspection before you buy: a mechanical lift underside inspection at <strong>13920 Triskett Rd</strong> plus a body, frame, and rust check at <strong>13801 Triskett Rd</strong>. <strong>Call ahead / appointment required</strong> Mon&ndash;Fri 7:30 AM &ndash; 5:00 PM at <a href={business.locations.autoRepair.phoneHref} class="font-semibold text-pcs-red underline hover:text-pcs-black">{business.locations.autoRepair.phoneDisplay}</a>.
+              </p>
+            </div>
+            <div class="rounded-xl border border-gray-200 bg-pcs-light p-4">
+              <h3 class="flex items-center gap-1.5 font-display text-xl font-bold uppercase text-pcs-black">
+                <KeyRound class="h-4 w-4 text-pcs-red" aria-hidden="true" />
+                <span>Night Drop-Box / Key Drop</span>
+              </h3>
+              <p class="mt-1.5 text-sm text-gray-600">
+                After-hours <strong>night drop-box / key drop</strong> available at <strong>both 13920 and 13801 Triskett Rd</strong> for early-morning or evening vehicle drop-offs.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-gray-200 bg-pcs-light p-5">
+            <h3 class="font-display text-xl font-bold uppercase text-pcs-black">
+              Independent Third-Party Towing Referral: Kufner Towing Inc.
+            </h3>
+            <p class="mt-1.5 text-sm text-gray-700">
+              PCS Automotive does not provide company-operated or complimentary towing. For both <strong>13920 Mechanic</strong> and <strong>13801 Auto Body</strong>, we provide a clearly labeled independent third-party referral to <strong>Kufner Towing Inc. &mdash; <a href={business.towingReferral.phoneHref} class="font-bold text-pcs-red underline hover:text-pcs-black">(216) 529-3320</a> (24/7, 3775 Ridge Rd, Cleveland, OH 44144)</strong>. Customers call and pay Kufner Towing Inc. directly or coordinate delivery with our shop during business hours (Mon&ndash;Fri 7:30 AM &ndash; 5:00 PM).
+            </p>
           </div>
 
           <div class="rounded-xl border border-pcs-red/25 bg-pcs-red/5 p-5">
@@ -377,7 +437,7 @@ const sections = [
             <strong>Transparent Billing &amp; Statutory Compliance:</strong> Consistent with Ohio law (including <strong>ORC &sect; 2913.47</strong> and <strong>Ohio SB 306 / R.C. 1345.82</strong>), PCS Auto Body bills insurance and customer-pay repairs transparently at standard shop rates, does not advertise insurance deductible discounts or rebates, does not require Assignments of Benefits, Claims, or Powers of Attorney, grants prompt insurer inspection access during business hours, and ceases storage charges upon official total-loss notification.
           </p>
           <p class="text-sm text-gray-600">
-            Need to bring in an undrivable vehicle? Have your roadside assistance or preferred towing company deliver it directly to <strong>13801 Triskett Rd</strong> during business hours (Mon–Fri 7:30 AM – 5:00 PM) and call <a href={business.locations.autoBody.phoneHref} class="font-semibold text-pcs-red underline hover:text-pcs-red-dark">{business.locations.autoBody.phoneDisplay}</a> ahead of time so our team is ready.
+            Need to bring in an undrivable vehicle? We provide an independent third-party referral to <strong>Kufner Towing Inc. &mdash; <a href={business.towingReferral.phoneHref} class="font-semibold text-pcs-red underline hover:text-pcs-red-dark">(216) 529-3320</a> (24/7, 3775 Ridge Rd, Cleveland, OH 44144)</strong>. Customers call and pay Kufner Towing Inc. directly or coordinate delivery with <strong>13801 Triskett Rd</strong> during business hours (Mon–Fri 7:30 AM – 5:00 PM), or use our after-hours <strong>night drop-box / key drop</strong>. Call <a href={business.locations.autoBody.phoneHref} class="font-semibold text-pcs-red underline hover:text-pcs-red-dark">{business.locations.autoBody.phoneDisplay}</a> ahead of time so our team is ready.
           </p>
         </div>
       </section>

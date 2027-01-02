@@ -6,6 +6,7 @@
 - Home: https://pcsautomotive.com/
 - Complete Mechanic Services (13920 Triskett Rd): https://pcsautomotive.com/services/
 - PCS Auto Body, Undercoating & Detailing (13801 Triskett Rd): https://pcsautomotive.com/auto-body/ (also canonical destination for pcsautobody.com)
+- About Us (Family-Owned Since 1990): https://pcsautomotive.com/about/
 - Auto Repair Financing (Snap Loan — 13920 Triskett Rd ONLY): https://pcsautomotive.com/financing/
 - Contact & Request a Quote (13920 Mechanic & 13801 Auto Body): https://pcsautomotive.com/contact/
 - Service Policies, Warranty & Privacy: https://pcsautomotive.com/policies/
@@ -30,7 +31,9 @@
 - **PCS Auto Body & Detailing**: 13801 Triskett Rd, Cleveland, OH 44111 — Phone: (216) 251-4242
 - **Email**: info@pcsautomotive.com
 - **Hours**: Monday – Friday, 7:30 AM – 5:00 PM (Closed Saturday & Sunday)
-- **Scheduling Note**: Walk-ins limited — drop-off recommended (wheel alignments require drop-off; no walk-in waits)
+- **Scheduling Note**: Walk-ins limited — drop-off recommended (wheel alignments require drop-off; no walk-in waits); after-hours night drop-box / key drop available at both 13920 and 13801 Triskett Rd
+- **Third-Party Towing Referral**: Kufner Towing Inc. — (216) 529-3320 (24/7, 3775 Ridge Rd, Cleveland, OH 44144) — independent third-party referral for both 13920 Mechanic and 13801 Auto Body; customers call and pay Kufner Towing Inc. directly or coordinate delivery with the shop during business hours (Mon–Fri 7:30 AM – 5:00 PM); PCS Automotive does not provide company-operated or complimentary towing
+- **First Responders, Healthcare & Military Discount**: 10% off total invoice (no dollar cap) for all first responders, police, fire, EMS, nurses, doctors, and military presenting valid ID or badge at drop-off across both 13920 Mechanic and 13801 Auto Body on all customer-pay invoices (including fixed-price $50/$75 oil, $375/$475 brakes, and tires; strictly excludes insurance deductibles and insurance-paid collision claims per ORC § 2913.47)
 - **Payment Policy**: 3% credit card surcharge; no surcharge (0%) on debit cards, prepaid cards, cash, or Snap Loan financing invoices (13920 Triskett Rd)
 - **Warranty**: 12-month / 12,000-mile parts & labor warranty
 - **Facebook**: https://www.facebook.com/PCSAutoCleveland
@@ -47,6 +50,7 @@
 
 ## Mechanic Shop Services (13920 Triskett Rd)
 - Free check-engine diagnostics and initial inspections (extended electrical or teardown diagnostics, if needed, are quoted in advance)
+- Free Pre-Purchase Used-Car Inspection (2-shop inspection: mechanical lift underside check at 13920 Triskett Rd + body, frame, and rust check at 13801 Triskett Rd; call (216) 251-3130 ahead — appointment required Mon–Fri 7:30 AM – 5:00 PM)
 - Standard Oil Change ($50) & Full Synthetic Oil Change ($75) — up to 5 quarts; +$10 per additional quart over 5 quarts; specialty oil/filters, Ohio sales tax, and 3% credit card surcharge (0% on debit/cash) extra where applicable; drop-off recommended
 - Brake pads & rotors ($375 per axle most cars; $475 per axle most SUVs & trucks — front or rear disc brakes; excludes rear drums, 3/4-ton+/heavy-duty/commercial, European/luxury/performance, captive rotors, EPB service if applicable, and calipers/lines/hardware; Ohio sales tax & 3% credit card fee extra, 0% debit/cash), shocks, struts, CV axles, and hub bearings
 - Muffler & exhaust repair: exhaust leaks, rusted pipes, mufflers, flex pipes, welded exhaust work, and catalytic converter diagnostics with free check-engine scanning

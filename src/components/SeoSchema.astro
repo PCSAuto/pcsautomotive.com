@@ -21,6 +21,7 @@ const pathname = Astro.url.pathname;
 const isAutoBody = pathname.startsWith('/auto-body');
 const isPolicies = pathname.startsWith('/policies');
 const isContact = pathname.startsWith('/contact');
+const isAbout = pathname.startsWith('/about');
 const pageUrl = new URL(pathname, business.siteUrl).toString();
 
 const orgId = `${business.siteUrl}/#organization`;
@@ -88,7 +89,7 @@ if (!noindex) {
       : autoRepairId
     : isAutoBody
       ? autoBodyId
-      : isPolicies || isContact
+      : isPolicies || isContact || isAbout
         ? orgId
         : autoRepairId;
 
@@ -197,6 +198,17 @@ if (!noindex) {
               '@type': 'Service',
               name: 'Free Check-Engine Diagnostics',
               description: 'Check-engine code scans and initial inspections; extended electrical or teardown diagnostics quoted in advance.',
+            },
+          },
+          {
+            '@type': 'Offer',
+            price: '0.00',
+            priceCurrency: 'USD',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Free Pre-Purchase Used-Car Inspection',
+              description:
+                'Free 2-shop pre-purchase used-car inspection combining a mechanical lift underside inspection at 13920 Triskett Rd with a body, frame, and rust check at 13801 Triskett Rd. Call (216) 251-3130 ahead — appointment required Mon–Fri 7:30 AM – 5:00 PM.',
             },
           },
           {

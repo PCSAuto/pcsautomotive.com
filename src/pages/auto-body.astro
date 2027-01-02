@@ -11,6 +11,8 @@ import {
   Navigation,
   ArrowRight,
   ChevronDown,
+  HeartHandshake,
+  KeyRound,
 } from '@lucide/astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HeroSlideshow from '@/components/HeroSlideshow.astro';
@@ -79,7 +81,7 @@ const collisionCapabilities = [
     icon: BadgeCheck,
     title: 'Free Collision Estimates & Inspections',
     description:
-      'All collision estimates and damage inspections are free with zero obligation Mon–Fri 7:30 AM – 5:00 PM. If your vehicle is not drivable, call (216) 251-4242 ahead of time to coordinate drop-off with your tow provider.',
+      'All collision estimates and damage inspections are free with zero obligation Mon–Fri 7:30 AM – 5:00 PM. An after-hours night drop-box / key drop is available at 13801 Triskett Rd, and if you need a tow we refer you to independent third-party Kufner Towing Inc. — (216) 529-3320 (24/7, 3775 Ridge Rd).',
   },
 ];
 
@@ -268,6 +270,42 @@ const breadcrumbs = [
           <span>Explore Dedicated Collision &amp; Frame Repair Guide</span>
           <ArrowRight class="h-4 w-4" aria-hidden="true" />
         </a>
+      </div>
+
+      <!-- R1 (10% Customer-Pay Hero Discount) & R2 (Night Key Drop & Kufner Towing Referral) -->
+      <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <article class="rounded-2xl border border-pcs-red/30 bg-white p-6 shadow-md sm:p-8">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-pcs-red">
+            <HeartHandshake class="h-4 w-4" aria-hidden="true" />
+            <span>13801 Auto Body Shop &bull; Customer-Pay Invoices</span>
+          </span>
+          <h3 class="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-pcs-black">
+            10% First Responders, Healthcare &amp; Military Discount
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-gray-700">
+            All <strong>first responders, police, fire, EMS, nurses, doctors, and military personnel</strong> receive <strong>10% off total invoice</strong> (<strong>no dollar cap</strong>) with a valid ID or badge at drop-off on all <strong>customer-pay invoices</strong> &mdash; including out-of-pocket body work, undercoating, and inside &amp; outside detailing at 13801 Triskett Rd.
+          </p>
+          <p class="mt-2 text-xs text-gray-600">
+            <strong>Statutory Exclusion (ORC &sect; 2913.47):</strong> Strictly excludes insurance deductibles and insurance-paid collision claims.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-gray-200 bg-white p-6 shadow-md sm:p-8">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-pcs-red">
+            <KeyRound class="h-4 w-4" aria-hidden="true" />
+            <span>13801 Triskett Rd &bull; Drop-Off &amp; Towing Info</span>
+          </span>
+          <h3 class="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-pcs-black">
+            Night Key Drop &amp; Kufner Towing Referral
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-gray-700">
+            <strong>After-Hours Night Drop-Box / Key Drop:</strong> Available right at 13801 Triskett Rd for early-morning or evening drop-offs.
+          </p>
+          <p class="mt-2 text-sm leading-relaxed text-gray-700">
+            <strong>Independent Third-Party Towing Referral:</strong>{' '}
+            <strong>Kufner Towing Inc. &mdash; <a href={business.towingReferral.phoneHref} class="font-bold text-pcs-red underline hover:text-pcs-black">(216) 529-3320</a></strong> (24/7, 3775 Ridge Rd, Cleveland, OH 44144). Customers call and pay Kufner Towing Inc. directly or coordinate delivery with our shop during business hours (Mon&ndash;Fri 7:30 AM &ndash; 5:00 PM). PCS Automotive does not provide company-operated or complimentary towing.
+          </p>
+        </article>
       </div>
     </div>
   </section>

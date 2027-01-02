@@ -11,6 +11,8 @@ import {
   Sparkles,
   BadgeCheck,
   ArrowRight,
+  HeartHandshake,
+  KeyRound,
 } from '@lucide/astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HeroSlideshow from '@/components/HeroSlideshow.astro';
@@ -123,6 +125,13 @@ const heroPreloadImage = heroSlide0Webp
               class="inline-flex items-center gap-1.5 font-semibold text-white underline decoration-pcs-chrome/60 decoration-2 underline-offset-4 transition hover:text-pcs-red-light"
             >
               <span>Auto Body &amp; Detailing Page</span>
+              <ArrowRight class="h-4 w-4 text-pcs-red-light" aria-hidden="true" />
+            </a>
+            <a
+              href="/about/"
+              class="inline-flex items-center gap-1.5 font-semibold text-white underline decoration-pcs-chrome/60 decoration-2 underline-offset-4 transition hover:text-pcs-red-light"
+            >
+              <span>About Us (Since 1990)</span>
               <ArrowRight class="h-4 w-4 text-pcs-red-light" aria-hidden="true" />
             </a>
             <span class="inline-flex items-center gap-2 text-gray-400">
@@ -310,6 +319,45 @@ const heroPreloadImage = heroSlide0Webp
             </div>
           </div>
         </article>
+      </div>
+
+      <!-- COMMUNITY 10% DISCOUNT & AFTER-HOURS CONVENIENCE CALLOUTS -->
+      <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div class="rounded-2xl border border-pcs-red/30 bg-pcs-charcoal p-6 text-white shadow-lg sm:p-8 lg:col-span-7">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-pcs-red-light">
+            <HeartHandshake class="h-4 w-4" aria-hidden="true" />
+            <span>Both 13920 Mechanic &amp; 13801 Auto Body</span>
+          </span>
+          <h3 class="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-white">
+            10% Off Total Invoice for First Responders, Healthcare &amp; Military
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-gray-200">
+            All <strong>first responders, police, fire, EMS, nurses, doctors, and military personnel</strong> receive <strong>10% off total invoice</strong> (<strong>no dollar cap</strong>) with valid ID or badge at drop-off across both <strong>13920 Mechanic</strong> and <strong>13801 Auto Body</strong> on all customer-pay invoices &mdash; including fixed-price oil ($50/$75), brakes ($375/$475), and tires. Strictly excludes insurance deductibles and insurance-paid collision claims (ORC &sect; 2913.47).
+          </p>
+          <div class="mt-4 flex flex-wrap gap-4 text-xs font-bold uppercase tracking-wider">
+            <a href="/policies/#first-responder-discount" class="inline-flex items-center gap-1 text-pcs-red-light hover:text-white">
+              <span>Full Discount Policy</span>
+              <ArrowRight class="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            <a href="/about/" class="inline-flex items-center gap-1 text-gray-300 hover:text-white">
+              <span>Family-Owned Since 1990</span>
+              <ArrowRight class="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-gray-200 bg-white p-6 text-pcs-black shadow-md sm:p-8 lg:col-span-5">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-pcs-red">
+            <KeyRound class="h-4 w-4" aria-hidden="true" />
+            <span>Night Key Drop &amp; Towing Referral</span>
+          </span>
+          <h3 class="mt-2 font-display text-2xl font-extrabold uppercase tracking-tight text-pcs-black">
+            Night Drop-Box &amp; Kufner Towing Referral
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-gray-700">
+            After-hours <strong>night drop-box / key drop</strong> available at both <strong>13920 &amp; 13801 Triskett Rd</strong>. Need a tow? Independent third-party referral: <strong>Kufner Towing Inc. &mdash; <a href={business.towingReferral.phoneHref} class="font-bold text-pcs-red underline hover:text-pcs-black">(216) 529-3320</a></strong> (24/7, 3775 Ridge Rd, Cleveland, OH 44144); customers call and pay Kufner directly or coordinate shop delivery Mon&ndash;Fri 7:30 AM &ndash; 5:00 PM.
+          </p>
+        </div>
       </div>
     </div>
   </section>

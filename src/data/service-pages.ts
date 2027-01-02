@@ -1013,7 +1013,7 @@ export const collisionRepairPage: ServiceLandingData = {
   termsHeading: 'Ohio Right to Choose, SB 306 Compliance & Undrivable Vehicle Drop-Off',
   termsParagraphs: [
     'Under Ohio OAC 3901-1-54, you have the legal right to choose any licensed collision shop regardless of which facility an insurer suggests. Consistent with Ohio law (including ORC § 2913.47 and Ohio SB 306 / R.C. 1345.82), PCS Auto Body Shop bills insurance and customer-pay repairs transparently at standard shop rates, does not require Assignments of Benefits, Claims, or Powers of Attorney, provides prompt insurer inspection access during business hours, and ceases storage charges upon official total-loss notification.',
-    'If your vehicle is not drivable after an accident, have your roadside assistance or preferred tow company deliver it directly to 13801 Triskett Rd during business hours (Mon–Fri 7:30 AM – 5:00 PM) and call (216) 251-4242 ahead of time so our team is ready. Payment options include cash, debit cards, prepaid cards (0% fee), major credit cards (3% credit card surcharge), and insurance claim checks.',
+    'If your vehicle is not drivable after an accident, we offer an independent third-party referral to Kufner Towing Inc. — (216) 529-3320 (24/7, 3775 Ridge Rd, Cleveland, OH 44144). Customers call and pay Kufner Towing Inc. directly or coordinate delivery with our shop during business hours (Mon–Fri 7:30 AM – 5:00 PM) at 13801 Triskett Rd, and an after-hours night drop-box / key drop is also available (PCS Automotive does not provide company-operated or complimentary towing). Call (216) 251-4242 ahead of time so our team is ready. Payment options include cash, debit cards, prepaid cards (0% fee), major credit cards (3% credit card surcharge), and insurance claim checks.',
   ],
   relatedHeading: 'Other Services at PCS Auto Body (13801 Triskett Rd)',
   relatedLinks: [
@@ -1063,7 +1063,7 @@ export const collisionRepairPage: ServiceLandingData = {
     {
       question: 'What should I do if my car is not drivable after an accident?',
       answer:
-        'Have your roadside assistance or preferred tow company deliver your vehicle directly to 13801 Triskett Rd, Cleveland, OH 44111 during business hours (Mon–Fri 7:30 AM – 5:00 PM), and call (216) 251-4242 ahead of time so our staff is ready to receive it.',
+        'Call (216) 251-4242 during business hours (Mon–Fri 7:30 AM – 5:00 PM) to coordinate delivery to 13801 Triskett Rd, Cleveland, OH 44111, or use our after-hours night drop-box / key drop. For towing, we provide an independent third-party referral to Kufner Towing Inc. — (216) 529-3320 (24/7, 3775 Ridge Rd, Cleveland, OH 44144); customers call and pay Kufner directly or coordinate delivery with our shop (PCS Automotive does not provide company-operated or complimentary towing).',
     },
     {
       question: 'How does PCS Auto Body handle transparent billing and Ohio SB 306 compliance?',
@@ -1461,13 +1461,13 @@ export const checkEngineDiagnosticsPage: ServiceLandingData = {
   ],
   directAnswerHeading: 'Where Can I Get Free Check-Engine Light Diagnostics in Cleveland?',
   directAnswerBody:
-    'At PCS Automotive (13920 Triskett Rd, Cleveland, OH 44111), initial check-engine code scanning and visual inspections are free Monday through Friday, 7:30 AM – 5:00 PM. Our experienced technicians read fault codes, inspect obvious mechanical or vacuum issues, and give you a clear repair plan — and if extended electrical troubleshooting or component teardown is required, we quote that upfront before doing any billable work. Call (216) 251-3130 to coordinate drop-off.',
+    'At PCS Automotive (13920 Triskett Rd, Cleveland, OH 44111), initial check-engine code scanning and visual inspections are free Monday through Friday, 7:30 AM – 5:00 PM — and we also offer a Free Pre-Purchase Used-Car Inspection covering both shops (a mechanical lift underside check at 13920 Triskett Rd plus a body, frame, and rust check at 13801 Triskett Rd; call ahead / appointment required). Our experienced technicians read fault codes, inspect mechanical or vacuum issues, and give you a clear repair plan — and if extended electrical troubleshooting or component teardown is required, we quote that upfront before doing any billable work. Call (216) 251-3130.',
   summaryRows: [
     { label: 'Initial Code Scan', value: 'FREE check-engine code scan & initial visual inspection' },
+    { label: 'Pre-Purchase Inspection', value: 'FREE 2-shop used-car inspection (13920 lift + 13801 body/rust; appt. req.)' },
     { label: 'Extended Diagnostics', value: 'Electrical or teardown testing quoted upfront in advance' },
     { label: 'Common Fault Codes', value: 'Misfires, O2 sensors, P0420 catalytic, EVAP, battery & ABS' },
     { label: 'Location & Direct Phone', value: '13920 Triskett Rd, Cleveland 44111 • (216) 251-3130' },
-    { label: 'Warranty Coverage', value: '12-Month / 12,000-Mile parts & labor on qualifying repairs' },
     { label: 'Loaners & Financing', value: 'Free loaner cars* & 13920 Snap Loan financing (0% CC fee)' },
   ],
   featuresEyebrow: 'Root-Cause Troubleshooting — Not Parts Guessing',
@@ -1493,14 +1493,15 @@ export const checkEngineDiagnosticsPage: ServiceLandingData = {
       badge: 'Emissions Ready',
     },
     {
-      title: 'EVAP Leaks, Sensors & Cooling System Codes',
+      title: 'EVAP, Cooling, Battery & Charging Diagnostics',
       description:
-        'Loose gas-cap seals, purge valves, thermostat codes, and mass airflow sensor issues diagnosed cleanly to restore fuel economy and pass Ohio E-Check readiness.',
+        'Gas-cap EVAP leaks, purge valves, thermostat codes, airflow sensors, and slow winter cranking — we load-test batteries, starters, and alternators to restore reliability and Ohio E-Check readiness.',
     },
     {
-      title: 'Battery, Alternator & Charging Diagnostics',
+      title: 'Free Pre-Purchase Used-Car Inspection (2 Shops)',
       description:
-        'Dashboard battery light or slow cold-morning cranking in Cleveland winters? We load-test batteries, starters, and alternators to keep you from getting stranded.',
+        'Evaluating a used car before buying? Schedule our Free Pre-Purchase Used-Car Inspection: a mechanical lift underside inspection at 13920 Triskett Rd paired with a body, frame, and rust check at 13801 Triskett Rd. Call (216) 251-3130 ahead — appointment required Mon–Fri 7:30 AM – 5:00 PM.',
+      badge: 'FREE • Appt Req.',
     },
     {
       title: 'Upfront Quotes & Free Loaner Vehicles*',
@@ -1558,6 +1559,11 @@ export const checkEngineDiagnosticsPage: ServiceLandingData = {
       question: 'Do I need to drop off my car for diagnostics and repairs?',
       answer:
         'Because our bays stay busy with full mechanical work, walk-ins are limited and weekday drop-off is recommended. Call (216) 251-3130 Monday through Friday, 7:30 AM – 5:00 PM so we can coordinate a quick scan or drop-off time.',
+    },
+    {
+      question: 'Do you offer a Free Pre-Purchase Used-Car Inspection before I buy a used vehicle?',
+      answer:
+        'Yes. PCS Automotive provides a Free Pre-Purchase Used-Car Inspection combining a mechanical lift underside check at 13920 Triskett Rd with a body, frame, and rust inspection at 13801 Triskett Rd. Please call (216) 251-3130 ahead — an appointment is required Monday through Friday, 7:30 AM – 5:00 PM.',
     },
     {
       question: 'Are diagnostic repairs covered by your warranty and eligible for loaners or financing?',
@@ -1994,7 +2000,7 @@ export const ohioRightToChoosePage: ServiceLandingData = {
   ],
   termsHeading: 'What to Do Immediately After an Accident in Cleveland',
   termsParagraphs: [
-    'Once everyone is safe and you have exchanged information or filed a police report, call PCS Auto Body Shop at (216) 251-4242 Monday through Friday, 7:30 AM – 5:00 PM. If your car is drivable, stop by 13801 Triskett Rd for a free written estimate. If your vehicle is not drivable, ask your roadside assistance or preferred tow company to deliver it directly to 13801 Triskett Rd during business hours and call us ahead of time so our bays are ready.',
+    'Once everyone is safe and you have exchanged information or filed a police report, call PCS Auto Body Shop at (216) 251-4242 Monday through Friday, 7:30 AM – 5:00 PM. If your car is drivable, stop by 13801 Triskett Rd for a free written estimate, or use our after-hours night drop-box / key drop. If your vehicle is not drivable, we provide an independent third-party referral to Kufner Towing Inc. — (216) 529-3320 (24/7, 3775 Ridge Rd, Cleveland, OH 44144); customers call and pay Kufner Towing Inc. directly or coordinate delivery to 13801 Triskett Rd during business hours (PCS Automotive does not provide company-operated or complimentary towing).',
     'You only need one estimate to start your repair — even if an insurer asks you to visit a drive-in claims center first, you still retain the right under OAC 3901-1-54 to have repairs performed at PCS Auto Body Shop. Accepted payment methods include insurance claim checks, cash, debit cards, prepaid cards (0% surcharge), and major credit cards (3% credit card surcharge).',
   ],
   relatedHeading: 'Other Services at PCS Auto Body (13801 Triskett Rd)',
@@ -2168,7 +2174,7 @@ export const boxTruckCollisionPage: ServiceLandingData = {
   termsHeading: 'Commercial Collision Estimates, Scope & Undrivable Truck Drop-Off',
   termsParagraphs: [
     'All commercial box truck and work van collision estimates are free at 13801 Triskett Rd Monday through Friday, 7:30 AM – 5:00 PM. Call (216) 251-4242 ahead of bringing in a tall box truck so our team can confirm dimensions and bay clearance. We do not perform collision repair on heavy Class 8 semi-trucks or 53-foot commercial trailers.',
-    'Consistent with Ohio law (OAC 3901-1-54, ORC § 2913.47, and Ohio SB 306 / R.C. 1345.82), you choose your licensed collision shop, we bill transparently at standard shop rates without requiring Assignments of Benefits or Powers of Attorney, and we coordinate directly with your commercial carrier. If your vehicle is not drivable, have your preferred commercial tow provider deliver it to 13801 Triskett Rd during business hours and call ahead.',
+    'Consistent with Ohio law (OAC 3901-1-54, ORC § 2913.47, and Ohio SB 306 / R.C. 1345.82), you choose your licensed collision shop, we bill transparently at standard shop rates without requiring Assignments of Benefits or Powers of Attorney, and we coordinate directly with your commercial carrier. If your vehicle is not drivable, we offer an independent third-party referral to Kufner Towing Inc. — (216) 529-3320 (24/7, 3775 Ridge Rd, Cleveland, OH 44144) — customers call and pay Kufner directly or coordinate delivery to 13801 Triskett Rd during business hours, and an after-hours night drop-box / key drop is also available (PCS Automotive does not provide company-operated or complimentary towing).',
   ],
   relatedHeading: 'Other Services at PCS Auto Body (13801 Triskett Rd)',
   relatedLinks: [

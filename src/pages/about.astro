@@ -1,0 +1,374 @@
+---
+import {
+  Phone,
+  Wrench,
+  ShieldCheck,
+  Award,
+  HeartHandshake,
+  KeyRound,
+  Truck,
+  SearchCheck,
+  CircleCheck,
+  ArrowRight,
+  Navigation,
+  Users,
+} from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import OpenStatusBadge from '@/components/OpenStatusBadge.astro';
+import AfterHoursBar from '@/components/AfterHoursBar.astro';
+import LocationsSection from '@/components/LocationsSection.astro';
+import business from '@/data/business.json';
+
+const breadcrumbs = [
+  { name: 'Home', url: `${business.siteUrl}/` },
+  { name: 'About Us', url: `${business.siteUrl}/about/` },
+];
+
+const milestones = [
+  {
+    year: '1990',
+    title: 'Started Out of Paul\u2019s Garage',
+    detail:
+      'Founded in Cleveland\u2019s West Side on a straightforward promise: honest diagnostics, fair pricing, and repairs done right the first time.',
+  },
+  {
+    year: '1999',
+    title: 'Incorporated in Ohio (Sept 28, 1999)',
+    detail:
+      'PCS Automotive Inc. formalized its Triskett Road operations, growing alongside West Park, Kamm\u2019s Corners, Lakewood, and Rocky River families.',
+  },
+  {
+    year: 'Today',
+    title: 'Two Dedicated Triskett Rd Shops (37 Years Strong)',
+    detail:
+      'Operating 13920 Triskett Rd (Mechanic Shop) and 13801 Triskett Rd (Auto Body, Frame, Undercoating & Detailing) with 100% direct human service — zero AI.',
+  },
+];
+---
+
+<BaseLayout
+  title="About Us | Family-Owned Since 1990 | PCS Automotive Cleveland"
+  description="Family-owned on Triskett Rd in Cleveland since 1990. Meet PCS Automotive (13920) & PCS Auto Body (13801) — direct human service, 10% hero discount & zero AI."
+  breadcrumbs={breadcrumbs}
+>
+  <!-- HERO -->
+  <section id="top" class="pcs-mesh-bg relative overflow-hidden text-white">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
+      <div class="max-w-4xl">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-pcs-red/40 bg-pcs-red/15 px-3 py-1 text-xs font-bold uppercase tracking-widest text-pcs-red-light">
+            <Award class="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Family-Owned Since 1990 &bull; Cleveland, OH</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-pcs-chrome">
+            <span>13920 &amp; 13801 Triskett Rd</span>
+          </span>
+        </div>
+
+        <OpenStatusBadge variant="hero" />
+
+        <h1 class="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-7xl">
+          Where Quality <span class="text-pcs-red-light">&amp;</span> Service Meet Since 1990
+        </h1>
+
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-gray-300 sm:text-lg">
+          What Paul started out of a neighborhood garage in 1990 (incorporated in Ohio on September 28, 1999) has grown into two dedicated facilities right across Triskett Road in Cleveland&rsquo;s West Park / Kamm&rsquo;s Corners neighborhood &mdash; still family-owned, still direct human service with zero AI, and 37 years strong.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3.5">
+          <a
+            href={business.locations.autoRepair.phoneHref}
+            data-track-shop="auto_repair"
+            data-track-placement="about_hero"
+            class="inline-flex items-center gap-2 rounded-xl bg-pcs-red px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-pcs-red/25 transition hover:bg-pcs-red-dark"
+          >
+            <Phone class="h-4 w-4" aria-hidden="true" />
+            <span>Mechanic (13920): {business.locations.autoRepair.phoneDisplay}</span>
+          </a>
+          <a
+            href={business.locations.autoBody.phoneHref}
+            data-track-shop="auto_body"
+            data-track-placement="about_hero"
+            class="inline-flex items-center gap-2 rounded-xl border border-pcs-chrome/25 bg-pcs-charcoal px-5 py-3.5 text-sm font-bold text-white transition hover:border-pcs-red hover:bg-pcs-gunmetal"
+          >
+            <Phone class="h-4 w-4 text-pcs-red-light" aria-hidden="true" />
+            <span>Auto Body (13801): {business.locations.autoBody.phoneDisplay}</span>
+          </a>
+          <a
+            href="/contact/"
+            class="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3.5 text-sm font-bold text-white transition hover:border-pcs-red hover:bg-pcs-red"
+          >
+            <span>Request a Quote</span>
+            <ArrowRight class="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        <AfterHoursBar shop="both" />
+      </div>
+    </div>
+    <div class="pcs-pinstripe" aria-hidden="true"></div>
+  </section>
+
+  <!-- HERITAGE TIMELINE + DIRECT HUMAN SERVICE -->
+  <section class="bg-white py-14 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="mx-auto max-w-3xl text-center">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-pcs-red">
+          <Users class="h-4 w-4" aria-hidden="true" />
+          <span>Built in West Park &bull; Direct Human Service</span>
+        </span>
+        <h2 class="mt-2 font-display text-4xl font-extrabold uppercase tracking-tight text-pcs-black sm:text-5xl">
+          Three Decades on Triskett Road
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-gray-600 sm:text-lg">
+          When you call either Triskett Road shop or stop by our counter Monday through Friday (7:30 AM &ndash; 5:00 PM), you speak directly with experienced local staff &mdash; never an automated phone tree, call center, or AI receptionist.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        {milestones.map((m) => (
+          <article class="rounded-2xl border border-gray-200 bg-pcs-light p-6 shadow-sm">
+            <span class="inline-block rounded bg-pcs-red px-3 py-1 font-display text-lg font-extrabold uppercase tracking-wider text-white">
+              {m.year}
+            </span>
+            <h3 class="mt-4 font-display text-2xl font-extrabold uppercase text-pcs-black">
+              {m.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-700">{m.detail}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TWO DEDICATED SHOPS (STRICT TWO-SHOP ISOLATION) -->
+  <section class="bg-pcs-light py-14 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="mx-auto max-w-3xl text-center">
+        <span class="text-xs font-bold uppercase tracking-widest text-pcs-red">
+          Two Specialized Facilities &bull; Across the Street From Each Other
+        </span>
+        <h2 class="mt-2 font-display text-4xl font-extrabold uppercase tracking-tight text-pcs-black sm:text-5xl">
+          13920 Mechanic Shop &amp; 13801 Auto Body Shop
+        </h2>
+        <p class="mt-3 text-base text-gray-600">
+          Each building has its own dedicated bays, specialized equipment, direct phone line, and team so your vehicle goes straight to the right technicians.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <!-- 13920 Mechanic Shop -->
+        <article class="flex flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-md sm:p-8">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 rounded bg-pcs-red px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
+                <Wrench class="h-3.5 w-3.5" aria-hidden="true" />
+                <span>13920 Triskett Rd</span>
+              </span>
+              <h3 class="mt-3 font-display text-3xl font-extrabold uppercase text-pcs-black">
+                PCS Automotive (Mechanic Shop)
+              </h3>
+            </div>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-gray-700">
+            Everyday maintenance, diagnostics, tires, alignments, exhaust, and heavy-use commercial fleet &amp; wheelchair-lift mechanical repair backed by our 12-month / 12,000-mile parts &amp; labor warranty.
+          </p>
+          <ul class="mt-5 space-y-2.5 text-sm text-gray-800">
+            <li class="flex items-start gap-2.5">
+              <CircleCheck class="mt-0.5 h-4 w-4 shrink-0 text-pcs-red" aria-hidden="true" />
+              <span>$50 Standard &amp; $75 Full Synthetic oil changes (up to 5 qts; +$10/qt over 5)</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CircleCheck class="mt-0.5 h-4 w-4 shrink-0 text-pcs-red" aria-hidden="true" />
+              <span>Brake pads &amp; rotors ($375/axle most cars; $475/axle most SUVs &amp; trucks)</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CircleCheck class="mt-0.5 h-4 w-4 shrink-0 text-pcs-red" aria-hidden="true" />
+              <span>$150 wheel alignments (drop-off required), new tires (all major brands), free flat repair &amp; free standard bulb replacement</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CircleCheck class="mt-0.5 h-4 w-4 shrink-0 text-pcs-red" aria-hidden="true" />
+              <span>Snap Loan financing available for qualifying $300+ mechanical repairs (0% CC surcharge)</span>
+            </li>
+          </ul>
+          <div class="mt-auto flex flex-wrap gap-3 border-t border-gray-200 pt-6">
+            <a
+              href="/services/"
+              class="inline-flex items-center gap-2 rounded-lg bg-pcs-red px-5 py-2.5 text-sm font-bold text-white transition hover:bg-pcs-red-dark"
+            >
+              <span>Explore Mechanic Services</span>
+              <ArrowRight class="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href={business.locations.autoRepair.phoneHref}
+              class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-pcs-light px-4 py-2.5 text-sm font-bold text-pcs-black transition hover:border-pcs-red"
+            >
+              <Phone class="h-4 w-4 text-pcs-red" aria-hidden="true" />
+              <span>{business.locations.autoRepair.phoneDisplay}</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 13801 Auto Body Shop -->
+        <article class="flex flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-md sm:p-8">
+          <div>
+            <span class="inline-flex items-center gap-1.5 rounded bg-pcs-black px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-white ring-1 ring-pcs-red">
+              <ShieldCheck class="h-3.5 w-3.5 text-pcs-red-light" aria-hidden="true" />
+              <span>13801 Triskett Rd</span>
+            </span>
+            <h3 class="mt-3 font-display text-3xl font-extrabold uppercase text-pcs-black">
+              PCS Auto Body Shop
+            </h3>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-gray-700">
+            Dedicated collision restoration, structural frame straightening, commercial box truck &amp; van body work (with our heavy-duty lift bay), Ohio road-salt undercoating, and full inside &amp; outside detailing.
+          </p>
+          <ul class="mt-5 space-y-2.5 text-sm text-gray-800">
+            <li class="flex items-start gap-2.5">
+              <CircleCheck class="mt-0.5 h-4 w-4 shrink-0 text-pcs-red" aria-hidden="true" />
+              <span>All major insurance carriers welcome &mdash; Ohio Right to Choose (OAC 3901-1-54) &amp; SB 306 compliant</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CircleCheck class="mt-0.5 h-4 w-4 shrink-0 text-pcs-red" aria-hidden="true" />
+              <span>Free collision estimates &amp; inspections plus free loaner cars* (first-come, first-served)</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CircleCheck class="mt-0.5 h-4 w-4 shrink-0 text-pcs-red" aria-hidden="true" />
+              <span>Ohio road-salt undercoating (cars from $800+; trucks &amp; SUVs quoted on inspection)</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CircleCheck class="mt-0.5 h-4 w-4 shrink-0 text-pcs-red" aria-hidden="true" />
+              <span>Inside &amp; outside detailing (cars starting at $250; trucks &amp; SUVs $350&ndash;$500)</span>
+            </li>
+          </ul>
+          <div class="mt-auto flex flex-wrap gap-3 border-t border-gray-200 pt-6">
+            <a
+              href="/auto-body/"
+              class="inline-flex items-center gap-2 rounded-lg bg-pcs-black px-5 py-2.5 text-sm font-bold text-white transition hover:bg-pcs-gunmetal"
+            >
+              <span>Visit PCS Auto Body</span>
+              <ArrowRight class="h-4 w-4 text-pcs-red-light" aria-hidden="true" />
+            </a>
+            <a
+              href={business.locations.autoBody.phoneHref}
+              class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-pcs-light px-4 py-2.5 text-sm font-bold text-pcs-black transition hover:border-pcs-red"
+            >
+              <Phone class="h-4 w-4 text-pcs-red" aria-hidden="true" />
+              <span>{business.locations.autoBody.phoneDisplay}</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY COMMITMENTS: R1 (10% DISCOUNT), R2 (NIGHT KEY DROP & KUFNER TOWING), R3 (PRE-PURCHASE INSPECTION) -->
+  <section class="bg-pcs-charcoal py-14 text-white sm:py-16">
+    <div class="mx-auto max-w-7xl space-y-6 px-4 sm:px-6">
+      <!-- R1: 10% First Responders, Healthcare & Military Discount -->
+      <article
+        id="first-responder-discount"
+        class="rounded-2xl border border-pcs-red/40 bg-pcs-black p-6 shadow-lg sm:p-8"
+      >
+        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          <div class="max-w-3xl">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-pcs-red-light">
+              <HeartHandshake class="h-4 w-4" aria-hidden="true" />
+              <span>Both 13920 Mechanic &amp; 13801 Auto Body</span>
+            </span>
+            <h2 class="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-white sm:text-4xl">
+              10% Off Total Invoice for First Responders, Healthcare &amp; Military
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-gray-200 sm:text-base">
+              All <strong>first responders, police, fire, EMS, nurses, doctors, and military personnel</strong> receive <strong>10% off total invoice</strong> (<strong>no dollar cap</strong>) when presenting a <strong>valid ID or badge at drop-off</strong>. Valid across both <strong>13920 Mechanic Shop</strong> and <strong>13801 Auto Body Shop</strong> on all customer-pay invoices &mdash; including fixed-price oil changes ($50/$75), brake pads &amp; rotors ($375/$475), and tires (plus customer-pay undercoating, detailing, and body work).
+            </p>
+            <p class="mt-2 text-xs leading-relaxed text-gray-400">
+              Statutory exclusion (ORC &sect; 2913.47): Strictly excludes insurance deductibles and insurance-paid collision claims.
+            </p>
+          </div>
+          <a
+            href="/policies/#first-responder-discount"
+            class="inline-flex shrink-0 items-center gap-2 rounded-lg bg-pcs-red px-5 py-3 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-pcs-red-dark"
+          >
+            <span>See Discount Terms</span>
+            <ArrowRight class="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+      </article>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <!-- R3: Free Pre-Purchase Used-Car Inspection -->
+        <article class="flex flex-col rounded-2xl border border-white/15 bg-pcs-black p-6 shadow-md sm:p-8">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-pcs-red-light">
+            <SearchCheck class="h-4 w-4" aria-hidden="true" />
+            <span>2-Shop Evaluation &bull; Appointment Required</span>
+          </span>
+          <h3 class="mt-2 font-display text-3xl font-extrabold uppercase text-white">
+            Free Pre-Purchase Used-Car Inspection
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-gray-300">
+            Buying a used car, SUV, or truck in Northeast Ohio? Bring it to Triskett Road for a <strong>Free Pre-Purchase Used-Car Inspection</strong> across both shops: a <strong>mechanical lift underside check</strong> at 13920 Triskett Rd plus a <strong>body, frame, and rust inspection</strong> at 13801 Triskett Rd.
+          </p>
+          <p class="mt-3 text-xs text-gray-400">
+            Call ahead / appointment required Monday through Friday, 7:30 AM &ndash; 5:00 PM at{' '}
+            <a href={business.locations.autoRepair.phoneHref} class="font-semibold text-white underline hover:text-pcs-red-light">
+              {business.locations.autoRepair.phoneDisplay}
+            </a>.
+          </p>
+          <div class="mt-auto pt-5">
+            <a
+              href="/services/check-engine-diagnostics/"
+              class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-pcs-red-light hover:text-white"
+            >
+              <span>Inspection &amp; Diagnostics Details</span>
+              <ArrowRight class="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        </article>
+
+        <!-- R2: Night Key Drop & Kufner Towing Third-Party Referral -->
+        <article class="flex flex-col rounded-2xl border border-white/15 bg-pcs-black p-6 shadow-md sm:p-8">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-pcs-red-light">
+            <KeyRound class="h-4 w-4" aria-hidden="true" />
+            <span>After-Hours Drop-Off &amp; Towing Referral</span>
+          </span>
+          <h3 class="mt-2 font-display text-3xl font-extrabold uppercase text-white">
+            Night Key Drop &amp; Kufner Towing Referral
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-gray-300">
+            <strong>After-Hours Night Drop-Box / Key Drop:</strong> Available at <strong>both 13920 and 13801 Triskett Rd</strong> for early-morning or evening vehicle drop-offs.
+          </p>
+          <p class="mt-2.5 text-sm leading-relaxed text-gray-300">
+            <strong class="inline-flex items-center gap-1 text-white"><Truck class="h-4 w-4 text-pcs-red-light" aria-hidden="true" /> Independent Third-Party Towing Referral:</strong>{' '}
+            <strong>Kufner Towing Inc.</strong> &mdash;{' '}
+            <a href={business.towingReferral.phoneHref} class="font-bold text-pcs-red-light underline hover:text-white">
+              (216) 529-3320
+            </a>{' '}
+            (24/7, 3775 Ridge Rd, Cleveland, OH 44144). Customers call and pay Kufner Towing Inc. directly or coordinate delivery with our shop during business hours (Mon&ndash;Fri 7:30 AM &ndash; 5:00 PM). PCS Automotive does not provide company-operated or complimentary towing.
+          </p>
+          <div class="mt-auto flex flex-wrap gap-4 pt-5">
+            <a
+              href="/policies/#free-services"
+              class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-pcs-red-light hover:text-white"
+            >
+              <span>Drop-Off &amp; Policies</span>
+              <ArrowRight class="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href={business.locations.autoRepair.directionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-white"
+            >
+              <Navigation class="h-3.5 w-3.5 text-pcs-red-light" aria-hidden="true" />
+              <span>Triskett Rd Directions</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATIONS & DIRECTIONS -->
+  <LocationsSection highlightShop="autoRepair" />
+</BaseLayout>

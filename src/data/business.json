@@ -22,6 +22,16 @@
     }
   },
   "dropOffNote": "Walk-ins limited — drop-off recommended",
+  "nightDropNote": "After-hours night drop-box / key drop available at both 13920 & 13801 Triskett Rd",
+  "firstResponderDiscount": "10% off total invoice (no dollar cap) for all first responders, police, fire, EMS, nurses, doctors, and military with valid ID or badge at drop-off on customer-pay invoices (excludes insurance deductibles & insurance-paid collision claims per ORC § 2913.47)",
+  "towingReferral": {
+    "name": "Kufner Towing Inc.",
+    "phoneDisplay": "(216) 529-3320",
+    "phoneHref": "tel:+12165293320",
+    "hours": "24/7",
+    "address": "3775 Ridge Rd, Cleveland, OH 44144",
+    "note": "Independent third-party towing referral — customers call and pay Kufner Towing Inc. directly or coordinate delivery with the shop during business hours (Mon–Fri 7:30 AM – 5:00 PM)."
+  },
   "paymentNote": "3% credit card surcharge; no surcharge (0%) on debit cards, prepaid cards, cash, or Snap Loan financing invoices",
   "warrantyNote": "12-month / 12,000-mile parts & labor warranty",
   "loanerFootnote": "Full-coverage insurance covering loaner use required (PCS Automotive is not responsible for insurance); first-come, first-served; strictly no smoking or vaping; prompt return when vehicle is ready. Posted prices exclude Ohio sales tax, specialty oil/filters, and a 3% credit card surcharge (no fee on debit cards or cash). Extended electrical/teardown diagnostics quoted in advance. 12-month / 12,000-mile parts & labor warranty.",
@@ -83,7 +93,7 @@
       "heading": "Complete Automotive Repair",
       "intro": "With fast turnaround times and honest pricing, our Mechanic Shop handles everyday maintenance, major repairs, and commercial fleets. Walk-ins are limited — drop-off is recommended.",
       "items": [
-        "FREE check-engine diagnostics & inspections*",
+        "FREE check-engine diagnostics & 2-shop pre-purchase used-car inspections (call ahead)*",
         "Standard ($50) & full synthetic ($75) oil changes (up to 5 qts; +$10/qt over 5 qts)*",
         "Brakes, pads & rotors ($375/axle most cars, $475/axle most SUVs & trucks)*, shocks, struts, CV axles & hub bearings",
         "New Tire Sales & Installation — all major brands ordered via distributors, rotations, $150 wheel alignments (drop-off required)*, FREE air & FREE flat tire repair",

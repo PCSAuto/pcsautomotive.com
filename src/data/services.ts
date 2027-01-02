@@ -131,6 +131,14 @@ export const serviceCategories: ServiceCategory[] = [
         detailLabel: 'Check-Engine Diagnostics Guide',
       },
       {
+        name: 'Free Pre-Purchase Used-Car Inspection',
+        description:
+          'Buying a used car, SUV, or truck? Get a FREE 2-shop Pre-Purchase Used-Car Inspection combining a mechanical lift underside check at 13920 Triskett Rd with a body, frame, and rust check across the street at 13801 Triskett Rd. Call (216) 251-3130 ahead — appointment required Mon–Fri 7:30 AM – 5:00 PM.',
+        highlight: 'FREE • 2-Shop Check',
+        detailHref: '/services/check-engine-diagnostics/',
+        detailLabel: 'Pre-Purchase Inspection Details',
+      },
+      {
         name: 'Muffler, Exhaust & Catalytic Converter Repair',
         description:
           'Exhaust leak repair, rusted pipe replacement, mufflers, flex pipes, welded exhaust work, and catalytic converter diagnostics with free check-engine scanning.',
@@ -228,6 +236,21 @@ export const servicesFaqs: FaqItem[] = [
     answer:
       'Yes. Free loaner vehicles are available on a first-come, first-served basis while your vehicle is in our shop (active full-coverage insurance covering loaner use required — PCS Automotive is not responsible for insurance; strictly no smoking or vaping; prompt return when your vehicle is ready). Flexible Snap Loan financing is also available for qualifying repairs at 13920 Triskett Rd, with 0% credit card surcharge on Snap Loan invoices.',
   },
+  {
+    question: 'How does the Free Pre-Purchase Used-Car Inspection work?',
+    answer:
+      'Before you buy a used vehicle, PCS Automotive offers a Free Pre-Purchase Used-Car Inspection covering both shops: a mechanical lift underside inspection at 13920 Triskett Rd plus a body, frame, and rust check at 13801 Triskett Rd. Please call (216) 251-3130 ahead — an appointment is required Monday through Friday, 7:30 AM – 5:00 PM.',
+  },
+  {
+    question: 'Do you offer a First Responders, Healthcare, or Military discount?',
+    answer:
+      'Yes. First responders, police, fire, EMS, nurses, doctors, and military personnel receive 10% off total invoice (no dollar cap) when presenting a valid ID or badge at drop-off. Applies across both 13920 Mechanic and 13801 Auto Body on all customer-pay invoices — including fixed-price oil changes ($50/$75), brake pads & rotors ($375/$475), and tires. Strictly excludes insurance deductibles and insurance-paid collision claims (ORC § 2913.47).',
+  },
+  {
+    question: 'Do you offer an after-hours night key drop or towing referrals?',
+    answer:
+      'Yes. Both 13920 and 13801 Triskett Rd have an after-hours night drop-box / key drop for early or evening drop-offs. If your vehicle needs a tow, we provide an independent third-party referral to Kufner Towing Inc. — (216) 529-3320 (24/7, 3775 Ridge Rd, Cleveland, OH 44144). Customers call and pay Kufner Towing Inc. directly or coordinate delivery with our shop during business hours (Mon–Fri 7:30 AM – 5:00 PM); PCS Automotive does not provide company-operated or complimentary towing.',
+  },
 ];
 
 export const autoBodyFaqs: FaqItem[] = [
@@ -259,6 +282,11 @@ export const autoBodyFaqs: FaqItem[] = [
   {
     question: 'Can you help if my vehicle is not drivable after an accident?',
     answer:
-      'If your vehicle is not drivable after an accident, have your roadside assistance or preferred tow company deliver it directly to 13801 Triskett Rd during business hours (Mon–Fri 7:30 AM – 5:00 PM) and call us at (216) 251-4242 ahead of time so our team is ready for your vehicle.',
+      'If your vehicle is not drivable after an accident, call us at (216) 251-4242 during business hours (Mon–Fri 7:30 AM – 5:00 PM) to coordinate delivery to 13801 Triskett Rd, or use our after-hours night drop-box / key drop. For towing, we offer an independent third-party referral to Kufner Towing Inc. — (216) 529-3320 (24/7, 3775 Ridge Rd, Cleveland, OH 44144). Customers call and pay Kufner Towing Inc. directly or coordinate delivery with our shop during business hours; PCS Automotive does not provide company-operated or complimentary towing.',
+  },
+  {
+    question: 'Do you offer a First Responders, Healthcare, or Military discount on body shop work?',
+    answer:
+      'Yes. First responders, police, fire, EMS, nurses, doctors, and military personnel with a valid ID or badge at drop-off receive 10% off total invoice (no dollar cap) on all customer-pay invoices — including out-of-pocket body work, undercoating, and detailing at 13801 Triskett Rd. In compliance with ORC § 2913.47, this discount strictly excludes insurance deductibles and insurance-paid collision claims.',
   },
 ];

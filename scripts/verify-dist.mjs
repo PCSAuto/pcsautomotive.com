@@ -38,6 +38,9 @@ function stripTagsAndScripts(html) {
     .replace(/&rsquo;/g, "'")
     .replace(/&ldquo;|&rdquo;/g, '"')
     .replace(/&bull;/g, '•')
+    .replace(/&sect;/g, '§')
+    .replace(/&mdash;/g, '—')
+    .replace(/&ndash;/g, '–')
     .replace(/\s+/g, ' ');
 }
 
@@ -53,7 +56,7 @@ function collectCopySurface(html) {
   return `${visible}\n${attrs.join('\n')}`;
 }
 
-// 1. Required routes & static files (19 canonical routes + 404.html)
+// 1. Required routes & static files (20 canonical routes + 404.html)
 const mechanicServicePages = [
   'services/oil-change/index.html',
   'services/brake-repair/index.html',
@@ -85,6 +88,7 @@ const htmlPages = [
   'auto-body/index.html',
   ...autoBodyServicePages,
   'financing/index.html',
+  'about/index.html',
   'contact/index.html',
   'policies/index.html',
   '404.html',
@@ -108,6 +112,7 @@ const pageRouteMap = {
   'auto-body/undercoating/index.html': '/auto-body/undercoating/',
   'auto-body/detailing/index.html': '/auto-body/detailing/',
   'financing/index.html': '/financing/',
+  'about/index.html': '/about/',
   'contact/index.html': '/contact/',
   'policies/index.html': '/policies/',
   '404.html': '/404.html',
@@ -166,6 +171,12 @@ assertFile('llms.txt', (c) => {
     'Free Standard Bulb Replacement (standard incandescent/halogen bulbs only; excludes specialty LED/HID assemblies and bumper/housing removal)',
     'New Tire Sales & Installation — all major brands ordered via distributors',
     'Snap Loan financing invoices',
+    '10% off total invoice',
+    'ORC § 2913.47',
+    'Kufner Towing Inc.',
+    '(216) 529-3320',
+    'night drop-box / key drop',
+    'Free Pre-Purchase Used-Car Inspection',
   ]) {
     if (!c.includes(req)) {
       errors.push(`dist/llms.txt missing required service/policy copy: "${req}"`);
@@ -173,7 +184,7 @@ assertFile('llms.txt', (c) => {
   }
 });
 
-// Flat single-file dist/sitemap.xml (<urlset> with all 19 canonical URLs)
+// Flat single-file dist/sitemap.xml (<urlset> with all 20 canonical URLs)
 assertFile('sitemap.xml', (c) => {
   if (/<sitemapindex\b/i.test(c)) {
     errors.push('dist/sitemap.xml must be a flat <urlset>, NOT a <sitemapindex>');
@@ -268,9 +279,10 @@ const BANNED_COPY_RULES = [
   { id: 'wrong-oil-price', pattern: /(?:\$29\.95|\$30\b[^.]{0,30}\boil\b|\boil\b[^.]{0,30}\$30\b)/i },
   {
     id: 'unverified-promo',
-    pattern: /\b(?:smart\s*tv|raffle|free\s+all\s+bulbs|lowest\s+price|first\s+responder|nurse\s+discount|tractor[- ]trailer)\b/i,
+    pattern: /\b(?:smart\s*tv|raffle|free\s+all\s+bulbs|lowest\s+price|tractor[- ]trailer)\b/i,
   },
   { id: 'retired-75-off-coupon', pattern: /\$75\s+off\b/i },
+  { id: 'retired-free-oil-change', pattern: /\bfree\s+oil\s+change\b/i },
   {
     id: 'unverified-tire-brand-exclusivity',
     pattern: /\b(?:authorized|exclusive)\s+(?:goodyear|firestone)\b/i,
@@ -280,7 +292,7 @@ const BANNED_COPY_RULES = [
   { id: 'retired-phone', pattern: /952[-\s]?3625/ },
   {
     id: 'unverified-towing',
-    pattern: /\b(?:towing\s*(?:&|and)\s*pick-?up\s*\/\s*drop-?off|towing\s+(?:is\s+)?available\s+(?:upon|on)\s+request)\b/i,
+    pattern: /\b(?:towing\s*(?:&|and)\s*pick-?up\s*\/\s*drop-?off|towing\s+(?:is\s+)?available\s+(?:upon|on)\s+request|(?:in-?house|free)\s+towing)\b/i,
   },
   { id: 'customer-supplied-parts', pattern: /\bcustomer[- ]supplied\s+parts?\b/i },
   { id: 'retired-employee-photo', pattern: /03-mechanic-service-bay/i },
@@ -324,6 +336,7 @@ for (const [page, html] of Object.entries(pageContents)) {
   const isAutoBody = route.startsWith('/auto-body');
   const isMechanicRoute = route.startsWith('/services') || route.startsWith('/financing');
   const isFinancing = page === 'financing/index.html';
+  const isAbout = page === 'about/index.html';
   const isContact = page === 'contact/index.html';
   const isPolicies = page === 'policies/index.html';
   const isDedicatedService = dedicatedServicePages.has(page);
@@ -438,7 +451,7 @@ for (const [page, html] of Object.entries(pageContents)) {
     if (!html.includes('data-pcs-open-status')) {
       errors.push(`dist/${page} missing fixed-height OpenStatusBadge (data-pcs-open-status)`);
     }
-    if ((page === 'index.html' || page === 'services/index.html' || page === 'auto-body/index.html' || isDedicatedService) && !html.includes('data-pcs-after-hours-bar')) {
+    if ((page === 'index.html' || page === 'services/index.html' || page === 'auto-body/index.html' || isAbout || isDedicatedService) && !html.includes('data-pcs-after-hours-bar')) {
       errors.push(`dist/${page} missing zero-form AfterHoursBar (data-pcs-after-hours-bar)`);
     }
   }
@@ -483,7 +496,7 @@ for (const [page, html] of Object.entries(pageContents)) {
       }
       for (const [, href, inner] of telLinks) {
         const label = stripTagsAndScripts(inner).trim();
-        if (/^(Home|Services|Auto Body|Shop Photos|Locations|Directions)$/i.test(label)) {
+        if (/^(Home|Services|Auto Body|About|About Us|Shop Photos|Locations|Directions)$/i.test(label)) {
           errors.push(`dist/${page} nav->tel: bug on link "${label}" -> ${href}`);
         }
       }
@@ -494,7 +507,7 @@ for (const [page, html] of Object.entries(pageContents)) {
   for (const navMatch of html.matchAll(/<nav\b[\s\S]*?<\/nav>/gi)) {
     for (const aMatch of navMatch[0].matchAll(/<a\b[^>]*href="(tel:[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
       const label = stripTagsAndScripts(aMatch[2]).trim();
-      if (/^(Home|Services|Auto Body|Shop Photos|Locations|Directions)$/i.test(label)) {
+      if (/^(Home|Services|Auto Body|About|About Us|Shop Photos|Locations|Directions)$/i.test(label)) {
         errors.push(`dist/${page} nav->tel: bug on link "${label}" -> ${aMatch[1]}`);
       }
     }
@@ -648,9 +661,51 @@ for (const [page, html] of Object.entries(pageContents)) {
       'drop-off required',
       'Free Standard Bulb Replacement (standard incandescent/halogen bulbs only; excludes specialty LED/HID assemblies and bumper/housing removal)',
       'New Tire Sales & Installation — all major brands ordered via distributors',
+      '10% off total invoice',
+      'Free Pre-Purchase Used-Car Inspection',
+      'Kufner Towing Inc.',
+      'night drop-box / key drop',
     ]) {
       if (!copyText.toLowerCase().includes(req.toLowerCase())) {
         errors.push(`dist/${page} missing required service disclosure: "${req}"`);
+      }
+    }
+  }
+
+  if (page === 'auto-body/index.html') {
+    for (const req of [
+      '10% off total invoice',
+      'orc § 2913.47',
+      'kufner towing inc.',
+      '(216) 529-3320',
+      'night drop-box / key drop',
+    ]) {
+      if (!copyText.toLowerCase().includes(req.toLowerCase())) {
+        errors.push(`dist/${page} missing required auto-body disclosure: "${req}"`);
+      }
+    }
+  }
+
+  if (isAbout) {
+    for (const req of [
+      '1990',
+      '10% off total invoice',
+      'orc § 2913.47',
+      'kufner towing inc.',
+      '(216) 529-3320',
+      'night drop-box / key drop',
+      'free pre-purchase used-car inspection',
+    ]) {
+      if (!copyText.toLowerCase().includes(req.toLowerCase())) {
+        errors.push(`dist/${page} missing required about disclosure: "${req}"`);
+      }
+    }
+  }
+
+  if (isContact) {
+    for (const req of ['kufner towing inc.', '(216) 529-3320', 'night drop-box / key drop']) {
+      if (!copyText.toLowerCase().includes(req.toLowerCase())) {
+        errors.push(`dist/${page} missing required contact disclosure: "${req}"`);
       }
     }
   }
@@ -669,6 +724,12 @@ for (const [page, html] of Object.entries(pageContents)) {
       '$150',
       'drop-off required',
       'Free Standard Bulb Replacement (standard incandescent/halogen bulbs only; excludes specialty LED/HID assemblies and bumper/housing removal)',
+      '10% off total invoice',
+      'orc § 2913.47',
+      'kufner towing inc.',
+      '(216) 529-3320',
+      'night drop-box / key drop',
+      'free pre-purchase used-car inspection',
     ]) {
       if (!copyText.toLowerCase().includes(req.toLowerCase()) && !html.toLowerCase().includes(req.toLowerCase())) {
         errors.push(`dist/${page} missing required policy disclosure: "${req}"`);
@@ -789,7 +850,7 @@ for (const [page, html] of Object.entries(pageContents)) {
         } else {
           const expectedMainEntity = isAutoBody
             ? 'https://pcsautomotive.com/auto-body/#auto-body'
-            : isPolicies || isContact
+            : isPolicies || isContact || isAbout
               ? 'https://pcsautomotive.com/#organization'
               : 'https://pcsautomotive.com/#auto-repair';
           if (!webPage || webPage.mainEntity?.['@id'] !== expectedMainEntity) {

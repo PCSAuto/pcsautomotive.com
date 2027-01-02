@@ -9,6 +9,7 @@ import {
   Send,
   CircleCheck,
   MapPin,
+  KeyRound,
 } from '@lucide/astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import OpenStatusBadge from '@/components/OpenStatusBadge.astro';
@@ -26,6 +27,7 @@ const mechanicServices = [
   { slug: 'tires', label: 'New Tires & Free Flat Tire Repair' },
   { slug: 'muffler-exhaust', label: 'Muffler & Exhaust Repair' },
   { slug: 'check-engine-diagnostics', label: 'Free Check-Engine Diagnostics' },
+  { slug: 'pre-purchase-inspection', label: 'Free 2-Shop Pre-Purchase Used-Car Inspection (Appt. Req.)' },
   { slug: 'steering-suspension', label: 'Steering & Suspension (Shocks, Struts, Bearings)' },
   { slug: 'fleet-commercial', label: 'Commercial Fleet, Box Truck or Mobility Van' },
   { slug: 'general-mechanic', label: 'Transmission, A/C, Heating or General Mechanical' },
@@ -498,6 +500,23 @@ const contactConfigJson = JSON.stringify({
               <span>13801 Triskett Rd, Cleveland 44111</span>
             </a>
           </div>
+        </div>
+
+        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-pcs-red">
+            <KeyRound class="h-3.5 w-3.5" aria-hidden="true" />
+            <span>After-Hours Drop-Off &amp; Towing</span>
+          </span>
+          <h2 class="mt-1.5 font-display text-2xl font-extrabold uppercase text-pcs-black">
+            Night Key Drop &amp; Towing Referral
+          </h2>
+          <p class="mt-1.5 text-xs leading-relaxed text-gray-700">
+            <strong>Night Drop-Box / Key Drop:</strong> Available after hours at <strong>both 13920 &amp; 13801 Triskett Rd</strong>.
+          </p>
+          <p class="mt-2 text-xs leading-relaxed text-gray-700">
+            <strong>Independent Third-Party Towing Referral:</strong>{' '}
+            <strong>Kufner Towing Inc. &mdash; <a href={business.towingReferral.phoneHref} class="font-bold text-pcs-red underline hover:text-pcs-black">(216) 529-3320</a></strong> (24/7, 3775 Ridge Rd, Cleveland, OH 44144). Customers call and pay Kufner directly or coordinate delivery with our shop Mon&ndash;Fri 7:30 AM &ndash; 5:00 PM.
+          </p>
         </div>
 
         <div class="rounded-2xl border border-gray-200 bg-pcs-charcoal p-5 text-white">

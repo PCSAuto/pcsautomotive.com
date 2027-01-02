@@ -9,9 +9,10 @@ const pathname = Astro.url.pathname;
 const isAutoBody = pathname.startsWith('/auto-body');
 const isServices = pathname.startsWith('/services');
 const isFinancing = pathname.startsWith('/financing');
+const isAbout = pathname.startsWith('/about');
 const isContact = pathname.startsWith('/contact');
 const isHome = pathname === '/' || pathname === '/index.html';
-const hasLocations = isHome || isServices || isAutoBody || isFinancing;
+const hasLocations = isHome || isServices || isAutoBody || isFinancing || isAbout;
 const locationsHref = hasLocations ? '#locations' : '/#locations';
 const contactHref = isAutoBody ? '/contact/?shop=auto-body' : '/contact/';
 
@@ -24,6 +25,7 @@ const navLinks = [
   { label: 'Services', href: '/services/', active: isServices },
   { label: 'Auto Body', href: '/auto-body/', active: isAutoBody },
   ...(!isAutoBody ? [{ label: 'Financing', href: '/financing/', active: isFinancing }] : []),
+  { label: 'About', href: '/about/', active: isAbout },
   { label: 'Contact', href: contactHref, active: isContact },
   { label: 'Locations', href: locationsHref, active: false },
 ];
@@ -75,19 +77,19 @@ const navLinks = [
         widths={[480, 900]}
         sizes="(max-width: 640px) 220px, (max-width: 1024px) 260px, 340px"
         alt="PCS Automotive — Where Quality and Service Meet"
-        class="h-16 w-auto object-contain sm:h-20 lg:h-[96px] xl:h-[108px]"
+        class="h-16 w-auto object-contain sm:h-20 lg:h-[76px] xl:h-[104px]"
         loading="eager"
       />
     </a>
 
     <!-- Desktop Navigation -->
-    <nav aria-label="Primary" class="hidden shrink-0 items-center gap-5 xl:gap-7 lg:flex">
+    <nav aria-label="Primary" class="hidden shrink-0 items-center gap-3.5 xl:gap-6 lg:flex">
       {navLinks.map((link) => (
         <a
           href={link.href}
           aria-current={link.active ? 'page' : undefined}
           class:list={[
-            'font-display text-lg font-bold uppercase tracking-wide transition',
+            'whitespace-nowrap font-display text-base font-bold uppercase tracking-wide transition xl:text-lg',
             link.active
               ? 'text-white underline decoration-pcs-red decoration-2 underline-offset-8'
               : 'text-gray-300 hover:text-white',
@@ -98,7 +100,7 @@ const navLinks = [
       ))}
       <a
         href={primaryCall.href}
-        class="inline-flex items-center gap-2 rounded-md bg-pcs-red px-4 py-2.5 text-sm font-bold uppercase tracking-wide text-white shadow-md shadow-pcs-red/30 transition hover:bg-pcs-red-dark"
+        class="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-md bg-pcs-red px-3.5 py-2 text-xs font-bold uppercase tracking-wide text-white shadow-md shadow-pcs-red/30 transition hover:bg-pcs-red-dark xl:px-4 xl:py-2.5 xl:text-sm"
       >
         <Phone class="h-4 w-4" aria-hidden="true" />
         <span>{primaryCall.label}</span>

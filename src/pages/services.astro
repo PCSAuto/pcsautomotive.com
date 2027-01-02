@@ -12,6 +12,9 @@ import {
   CircleCheck,
   ChevronDown,
   Navigation,
+  HeartHandshake,
+  KeyRound,
+  SearchCheck,
 } from '@lucide/astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import OpenStatusBadge from '@/components/OpenStatusBadge.astro';
@@ -311,6 +314,39 @@ const dedicatedGuides = [
           </h2>
           <p class="mt-2 text-sm leading-relaxed text-gray-300">
             First-come, first-served while your car is in our bays. *Full-coverage insurance covering loaner use req.; no smoking/vaping; prompt return on completion.
+          </p>
+        </div>
+      </div>
+
+      <!-- R1 (10% Discount), R2 (Night Key Drop & Kufner Towing), R3 (Free Pre-Purchase Used-Car Inspection) -->
+      <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div class="rounded-2xl border border-pcs-red/40 bg-pcs-black p-6">
+          <HeartHandshake class="h-7 w-7 text-pcs-red-light" aria-hidden="true" />
+          <h2 class="mt-3 font-display text-2xl font-bold uppercase text-white">
+            10% First Responders, Healthcare &amp; Military
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-gray-300">
+            <strong>10% off total invoice</strong> (no dollar cap) for all first responders, police, fire, EMS, nurses, doctors, and military with valid ID or badge at drop-off on all customer-pay invoices &mdash; including fixed-price oil ($50/$75), brakes ($375/$475), and tires. Strictly excludes insurance deductibles and insurance-paid claims (ORC &sect; 2913.47).
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-pcs-black p-6">
+          <SearchCheck class="h-7 w-7 text-pcs-red-light" aria-hidden="true" />
+          <h2 class="mt-3 font-display text-2xl font-bold uppercase text-white">
+            Free Pre-Purchase Used-Car Inspection
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-gray-300">
+            Complimentary 2-shop inspection before you buy: mechanical lift underside check at 13920 Triskett Rd + body, frame, and rust check at 13801 Triskett Rd. Call (216) 251-3130 ahead &mdash; appointment required Mon&ndash;Fri 7:30 AM &ndash; 5:00 PM.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-pcs-black p-6">
+          <KeyRound class="h-7 w-7 text-pcs-red-light" aria-hidden="true" />
+          <h2 class="mt-3 font-display text-2xl font-bold uppercase text-white">
+            Night Key Drop &amp; Kufner Towing Referral
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-gray-300">
+            After-hours <strong>night drop-box / key drop</strong> available at 13920 Triskett Rd. Independent third-party towing referral: <strong>Kufner Towing Inc. &mdash; (216) 529-3320</strong> (24/7, 3775 Ridge Rd, Cleveland, OH 44144). Customers call and pay Kufner directly or coordinate delivery Mon&ndash;Fri 7:30 AM &ndash; 5:00 PM.
           </p>
         </div>
       </div>
