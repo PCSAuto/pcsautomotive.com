@@ -62,41 +62,19 @@ const bodyHref = `/contact/?shop=auto-body${serviceSuffix}`;
 </div>
 
 <script>
+  import { getShopStatus } from '@/lib/shop-hours';
+
   function updateAfterHoursBars() {
     const bars = document.querySelectorAll<HTMLElement>('[data-pcs-after-hours-bar]');
     if (bars.length === 0) return;
 
-    try {
-      const parts = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'America/New_York',
-        weekday: 'short',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false,
-      }).formatToParts(new Date());
-
-      const map: Record<string, string> = {};
-      for (const part of parts) {
-        map[part.type] = part.value;
-      }
-
-      const day = map.weekday || '';
-      const hour = Number.parseInt(map.hour || '0', 10) % 24;
-      const minute = Number.parseInt(map.minute || '0', 10);
-      const mins = hour * 60 + minute;
-      const isWeekday = day !== 'Sat' && day !== 'Sun';
-      const isOpen = isWeekday && mins >= 450 && mins < 1020;
-
-      if (!isOpen) {
-        bars.forEach((bar) => {
-          const label = bar.querySelector('[data-pcs-after-hours-label]');
-          if (label) label.textContent = 'Closed now \u00b7 Request a callback';
-          bar.classList.remove('border-white/15', 'bg-pcs-charcoal/85');
-          bar.classList.add('border-amber-400/45', 'bg-amber-500/10');
-        });
-      }
-    } catch {
-      // Keep SSR default text if Intl timeZone is unavailable
+    if (!getShopStatus().isOpen) {
+      bars.forEach((bar) => {
+        const label = bar.querySelector('[data-pcs-after-hours-label]');
+        if (label) label.textContent = 'Closed now \u00b7 Request a callback';
+        bar.classList.remove('border-white/15', 'bg-pcs-charcoal/85');
+        bar.classList.add('border-amber-400/45', 'bg-amber-500/10');
+      });
     }
   }
 

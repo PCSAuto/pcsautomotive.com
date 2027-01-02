@@ -65,7 +65,6 @@ const gtmId = (business as { tracking?: { gtmContainerId?: string } }).tracking?
         fetchpriority="high"
       />
     )}
-    <TrackingScripts />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
@@ -98,6 +97,7 @@ const gtmId = (business as { tracking?: { gtmContainerId?: string } }).tracking?
     <meta name="twitter:image:alt" content="PCS Automotive Inc. &amp; PCS Auto Body on Triskett Rd in Cleveland, Ohio" />
 
     <SeoSchema breadcrumbs={breadcrumbs} faqs={faqs} service={service} noindex={noindex} />
+    <TrackingScripts />
   </head>
   <body class="bg-pcs-black text-gray-900 antialiased pb-16 md:pb-0">
     {gtmId && (

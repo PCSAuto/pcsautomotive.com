@@ -116,6 +116,12 @@ function readUrlAttribution(): AttributionData | null {
   );
   if (!hasSignal) return null;
 
+  // Sitelink Final URLs without any paid click ID are often crawled by ad-verification/headless bots;
+  // do not persist paid cpc attribution or emit attributed_landing for sitelink hits lacking gclid/gbraid/wbraid.
+  if (utm_campaign.toLowerCase() === 'sitelink' && !hasGoogleClickId) {
+    return null;
+  }
+
   return {
     click_id,
     code,
@@ -220,6 +226,7 @@ function buildEventData(
     utm_medium: attr.utm_medium,
     utm_campaign: attr.utm_campaign,
     utm_content: attr.utm_content,
+    utm_term: attr.utm_term,
     gclid: attr.gclid,
     gbraid: attr.gbraid,
     wbraid: attr.wbraid,

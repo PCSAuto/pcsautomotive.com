@@ -20,7 +20,7 @@ const googleAdsConversions = tracking.googleAdsConversions ?? {};
 
 {gtmId && (
   <>
-    <script async src={`/metrics/gtm.js?id=${gtmId}`}></script>
+    <script async fetchpriority="low" src={`/metrics/gtm.js?id=${gtmId}`}></script>
     <script is:inline define:vars={{ googleAdsId }}>
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });

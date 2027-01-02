@@ -99,6 +99,9 @@ export default defineConfig({
   site: 'https://pcsautomotive.com',
   trailingSlash: 'always',
   output: 'static',
+  build: {
+    inlineStylesheets: 'always',
+  },
   integrations: [
     sitemap({
       filter: (page) => !page.endsWith('/404/') && !page.endsWith('/404.html'),

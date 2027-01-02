@@ -517,6 +517,9 @@ for (const [page, html] of Object.entries(pageContents)) {
   }
 
   // .woff2 preload hash checks
+  const inlineStyleText = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)]
+    .map((m) => m[1])
+    .join('\n');
   const preloadMatches = [...html.matchAll(/<link\b[^>]*rel="preload"[^>]*as="font"[^>]*href="([^"]+\.woff2)"[^>]*>/gi)];
   if (preloadMatches.length < 3) {
     errors.push(`dist/${page} expected at least 3 .woff2 font preloads, found ${preloadMatches.length}`);
@@ -528,7 +531,7 @@ for (const [page, html] of Object.entries(pageContents)) {
       errors.push(`dist/${page} preloaded font does not exist: ${href}`);
     }
     const baseName = path.basename(href);
-    if (cssBundleText && !cssBundleText.includes(baseName)) {
+    if ((cssBundleText || inlineStyleText) && !cssBundleText.includes(baseName) && !inlineStyleText.includes(baseName)) {
       errors.push(`dist/${page} preloaded font hash not referenced in emitted CSS: ${baseName}`);
     }
   }

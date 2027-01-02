@@ -75,6 +75,12 @@
   }
 }
 
+/* Defer layout/paint of offscreen sections until near viewport (zero CLS with intrinsic sizing) */
+.pcs-below-fold {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 500px;
+}
+
 /* Subtle metallic carbon-mesh texture echoing the PCS logo background */
 .pcs-mesh-bg {
   background-color: var(--color-pcs-black);
